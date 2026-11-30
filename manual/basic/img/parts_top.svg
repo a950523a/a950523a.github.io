@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <!-- 上蓋示意（接頭排朝下）。位置照基礎款外殼的排列：Logo／電感窗在後，OLED 左、三燈一排右上、按鍵在燈下，接頭排在前 -->
+  <g transform="translate(40,10)">
+    <text x="150" y="20" font-size="22" font-weight="700" text-anchor="middle" fill="#1f2a29">OLED 版</text>
+    <rect x="0" y="34" width="300" height="390" rx="16" fill="#23292b"/>
+    <circle cx="80" cy="95" r="30" fill="none" stroke="#b7a578" stroke-width="5"/><text x="80" y="140" font-size="14" fill="#b7a578" text-anchor="middle">Logo</text>
+    <rect x="172" y="66" width="66" height="76" fill="#0b0d0e"/><circle cx="205" cy="104" r="22" fill="none" stroke="#b87333" stroke-width="9"/>
+    <rect x="36" y="190" width="134" height="72" fill="#05070a" stroke="#555"/><text x="103" y="232" font-size="16" fill="#cfe" text-anchor="middle">OLED</text>
+    <circle cx="196" cy="188" r="8" fill="#facc15"/><circle cx="224" cy="188" r="8" fill="#22c55e"/><circle cx="252" cy="188" r="8" fill="#ef4444"/>
+    <circle cx="224" cy="232" r="22" fill="#0d1011" stroke="#667" stroke-width="3"/>
+    <rect x="14" y="348" width="140" height="76" fill="#1f5a3c"/><rect x="26" y="366" width="34" height="42" fill="#eee"/><rect x="74" y="378" width="68" height="34" fill="#eee"/>
+    <rect x="182" y="362" width="104" height="62" fill="#2563eb"/><circle cx="202" cy="386" r="9" fill="#ccc"/><circle cx="234" cy="386" r="9" fill="#ccc"/><circle cx="266" cy="386" r="9" fill="#ccc"/>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <g fill="#fff" stroke="#0f766e" stroke-width="2.5">
+        <circle cx="196" cy="160" r="13"/><circle cx="224" cy="160" r="13"/><circle cx="252" cy="160" r="13"/>
+        <circle cx="103" cy="286" r="13"/><circle cx="224" cy="280" r="13"/><circle cx="268" cy="104" r="13"/>
+        <circle cx="40" cy="448" r="13"/><circle cx="110" cy="448" r="13"/><circle cx="234" cy="448" r="13"/>
+      </g>
+      <g fill="#0f766e">
+        <text x="196" y="166">1</text><text x="224" y="166">2</text><text x="252" y="166">3</text>
+        <text x="103" y="292">4</text><text x="224" y="286">5</text><text x="268" y="110">6</text>
+        <text x="40" y="454">7</text><text x="110" y="454">8</text><text x="234" y="454">9</text>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(420,10)">
+    <text x="150" y="20" font-size="22" font-weight="700" text-anchor="middle" fill="#1f2a29">一般版</text>
+    <rect x="0" y="34" width="300" height="390" rx="16" fill="#23292b"/>
+    <rect x="172" y="66" width="66" height="76" fill="#0b0d0e"/><circle cx="205" cy="104" r="22" fill="none" stroke="#b87333" stroke-width="9"/>
+    <circle cx="103" cy="222" r="34" fill="none" stroke="#b7a578" stroke-width="5"/><text x="103" y="272" font-size="14" fill="#b7a578" text-anchor="middle">Logo</text>
+    <circle cx="196" cy="188" r="8" fill="#facc15"/><circle cx="224" cy="188" r="8" fill="#22c55e"/><circle cx="252" cy="188" r="8" fill="#ef4444"/>
+    <circle cx="224" cy="232" r="22" fill="#0d1011" stroke="#667" stroke-width="3"/>
+    <rect x="14" y="348" width="140" height="76" fill="#1f5a3c"/><rect x="26" y="366" width="34" height="42" fill="#eee"/><rect x="74" y="378" width="68" height="34" fill="#eee"/>
+    <rect x="182" y="362" width="104" height="62" fill="#2563eb"/><circle cx="202" cy="386" r="9" fill="#ccc"/><circle cx="234" cy="386" r="9" fill="#ccc"/><circle cx="266" cy="386" r="9" fill="#ccc"/>
+  </g>
+  <text x="380" y="520" font-size="15" fill="#5b6b69" text-anchor="middle">示意圖（接頭排朝下擺放），比例與實品略有差異</text>
+</svg>

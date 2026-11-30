@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <!-- 接頭排：腳位左右順序照主板腳位座標（接頭排朝向自己）：J2 → J3 → J1 -->
+  <rect x="20" y="40" width="720" height="120" rx="12" fill="#23292b"/>
+  <text x="130" y="30" font-size="20" font-weight="700" text-anchor="middle" fill="#1f2a29">J2</text>
+  <text x="340" y="30" font-size="20" font-weight="700" text-anchor="middle" fill="#1f2a29">J3</text>
+  <text x="600" y="30" font-size="20" font-weight="700" text-anchor="middle" fill="#1f2a29">J1（螺絲端子）</text>
+  <rect x="75" y="65" width="110" height="70" fill="#eee"/>
+  <rect x="92" y="82" width="24" height="36" fill="#555"/><rect x="144" y="82" width="24" height="36" fill="#555"/>
+  <rect x="245" y="65" width="190" height="70" fill="#eee"/>
+  <rect x="258" y="82" width="24" height="36" fill="#555"/><rect x="303" y="82" width="24" height="36" fill="#555"/><rect x="348" y="82" width="24" height="36" fill="#555"/><rect x="393" y="82" width="24" height="36" fill="#555"/>
+  <rect x="495" y="60" width="210" height="80" fill="#2563eb"/>
+  <circle cx="530" cy="100" r="20" fill="#ccc"/><circle cx="600" cy="100" r="20" fill="#ccc"/><circle cx="670" cy="100" r="20" fill="#ccc"/>
+  <g font-size="16" text-anchor="middle" fill="#1f2a29">
+    <text x="104" y="190">GND</text><text x="156" y="190">VP</text>
+    <text x="270" y="190">CANL</text><text x="315" y="212">CANH</text><text x="360" y="190">GND</text><text x="405" y="212">CP</text>
+    <text x="530" y="190">120V</text><text x="530" y="212">(電源＋)</text>
+    <text x="600" y="190">PSU−</text><text x="600" y="212">(電源－)</text>
+    <text x="670" y="190">GUN−</text><text x="670" y="212">(槍 DC－)</text>
+  </g>
+  <text x="380" y="242" font-size="14" fill="#5b6b69" text-anchor="middle">由左到右，接頭排朝向自己</text>
+</svg>
