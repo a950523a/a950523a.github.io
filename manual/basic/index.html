@@ -271,7 +271,7 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
 <ul>
   <li>充滿、到充電上限、或車子要求停止時會自己結束，<span class="dot g"></span><b>綠燈恆亮</b>（到下一次開始或關掉電源為止）。</li>
   <li>要提早停止：<span class="ver">一般版</span><b>按下</b>按鍵就停；<span class="ver o">OLED 版</span>充電中<b>短按、放開時</b>停止。</li>
-  <li>結束後先關掉電源，再拔充電槍。</li>
+  <li>停止充電、回到待機後再拔充電槍。</li>
 </ul>
 <div class="oleds">
   <figure><img class="oled" src="img/oled/ending.png" alt="ENDING" width="512" height="256"><figcaption>結束中</figcaption></figure>
@@ -279,7 +279,7 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
 </div>
 <div class="box danger">
   <b class="t">充電中不要拔槍</b>
-  直流電在有電流時拔開會拉出電弧、燒壞端子。請先按鍵停止，等回到待機、關掉電源，再拔。
+  直流電在有電流時拔開會拉出電弧、燒壞端子。請先按鍵停止，等回到待機再拔。
 </div>
 
 <h3>4.4 按鍵一覽</h3>
@@ -392,11 +392,11 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
   <tr><td><img class="oled" src="img/oled/f_no_permit.png" alt="No CAN permit" width="512" height="256"></td><td>按了開始，15 秒內沒收到車子的充電許可</td><td>確認槍插好、車子狀態；檢查 CAN 線</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_can_lost.png" alt="Car CAN lost" width="512" height="256"></td><td>充電流程中超過 1 秒收不到車子訊號</td><td>檢查充電槍與 CAN 線</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_voltage.png" alt="PSU volt too low" width="512" height="256"></td><td>車子要的電壓比電源高</td><td>換輸出電壓更高的電源，改完重開</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_precharge.png" alt="Pre-charge timeout" width="512" height="256"></td><td>20 秒內沒完成準備充電</td><td>關電源、重新插好再試</td><td>10 秒</td></tr>
+  <tr><td><img class="oled" src="img/oled/f_precharge.png" alt="Pre-charge timeout" width="512" height="256"></td><td>20 秒內沒完成準備充電</td><td>重新插好再試</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_contactor.png" alt="Car contactor open" width="512" height="256"></td><td>車上的接觸器沒有閉合</td><td>車輛端問題，重試；持續發生請聯絡我</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_bms_supply.png" alt="Car blames charger" width="512" height="256"></td><td>車子回報供電端異常</td><td>檢查電源與接線，重試</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_bms_batt.png" alt="Vehicle battery fault" width="512" height="256"></td><td>車子的電池回報故障</td><td>看車輛儀表，必要時找車廠</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_cp_lost.png" alt="Connector loose" width="512" height="256"></td><td>充電中 CP 訊號斷了（槍鬆脫）</td><td>關電源、重新插好並鎖緊</td><td>1 秒</td></tr>
+  <tr><td><img class="oled" src="img/oled/f_cp_lost.png" alt="Connector loose" width="512" height="256"></td><td>充電中 CP 訊號斷了（槍鬆脫）</td><td>重新插好並鎖緊</td><td>1 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_overcurrent.png" alt="Over current" width="512" height="256"></td><td>電流超過上限＋1.5 A 連續 5 秒（<a href="#oc">5.4</a>）</td><td>把電源電流調低，按一下清除，再按一下開始</td><td>10 秒（紅燈續閃）</td></tr>
   <tr><td><img class="oled" src="img/oled/f_estop.png" alt="E-STOP pressed" width="512" height="256"></td><td>按住按鍵 3 秒緊急停止</td><td>確認安全後按一下（放開就重新開始）</td><td>按鍵</td></tr>
   <tr><td><img class="oled" src="img/oled/f_vehicle_estop.png" alt="Vehicle E-stop" width="512" height="256"></td><td>車子送出緊急停止</td><td>剛充完時出現屬正常</td><td>5 秒</td></tr>
@@ -414,8 +414,8 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
 <div class="box danger">
   <b class="t">一定要知道的事</b>
   <ul>
-    <li><b>電源開著，充電槍的直流端子就帶電。</b>不要碰槍頭端子；接線、拆線、拔槍前先關掉電源。</li>
-    <li><b>充電中不要拔槍。</b></li>
+    <li><b>電源開著，充電槍的直流端子就帶電。</b>不要碰槍頭端子；接線、拆線前先關掉電源。</li>
+    <li><b>充電中不要拔槍，停止充電後再拔。</b></li>
     <li><b>槍線、槍頭有焦痕或變色就不要使用，先更換。</b></li>
     <li><b>沒有防水。</b>不要放在戶外或會淋到雨的地方，注意溫度與濕度。</li>
     <li><b>未經 BSMI、UL 等安規認證。</b>這是個人研發的技術方案，不是通過認證的量產商品。</li>
