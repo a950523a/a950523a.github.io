@@ -137,6 +137,10 @@ table.stview td:first-child{width:30%}
 table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
 @media print{figure img{max-height:90mm}.oleds figure{max-width:100%}table.stview img{max-height:24mm;width:100%}img[src="img/wiring.svg"]{max-height:76mm}}
 @media screen and (max-width:600px){table.stview,table.stview tbody{display:block}table.stview tr{display:block;margin-bottom:12px}table.stview tr:first-child{display:none}table.stview td,table.stview td:first-child,table.stview td:nth-child(2),table.stview td:nth-child(3){display:block;width:auto}table.stview td:first-child img{max-width:260px}table.stview td:nth-child(4)::before{content:"回到待機："}}
+
+td.ledimg{white-space:nowrap}
+td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
+@media screen and (max-width:600px){td.ledimg{white-space:normal}td.ledimg img{height:44px;display:block;margin:0 0 4px}}
 </style>
 </head>
 <body>
@@ -163,7 +167,6 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
   <span class="ver">一般版</span>三顆指示燈＋一顆按鍵。
   <span class="ver o">OLED 版</span>多一塊螢幕，另外可以設定充到 80／95／100 % 就停。
   充電流程與安全保護兩版完全一樣。沒有標示的段落兩版都適用。
-  標著 <span class="tbc">未上機驗證</span> 的功能是照韌體寫的，還沒在實車上逐項確認過。
 </div>
 
 <nav class="toc" aria-label="目錄">
@@ -194,7 +197,6 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
 <table>
   <tr><th>品項</th><th>數量</th></tr>
   <tr><td>基礎款控制盒（上蓋、底座已組好）</td><td>1</td></tr>
-  <tr><td>接線用端子、線材 <span class="tbc">待確認：實際附哪些</span></td><td>—</td></tr>
   <tr><td>說明書（本文件，線上提供）</td><td>—</td></tr>
 </table>
 <p class="sub">單買控制盒不含電源和充電槍。原廠充電器改裝另依訂單內容交付。收到後請先看外殼有沒有破裂、按鍵能不能正常按下回彈。</p>
@@ -263,7 +265,7 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
   <figure><img class="oled" src="img/oled/precharge.png" alt="PRE-CHARGE" width="512" height="256"><figcaption>準備充電</figcaption></figure>
   <figure><img class="oled" src="img/oled/charging.png" alt="CHARGING" width="512" height="256"><figcaption>充電中</figcaption></figure>
 </div>
-<p><span class="ver o">OLED 版</span>充電畫面：第二行是電壓、<b>實際電流／這台的上限</b>；第三行是目前電量／充電上限、剩餘時間；底行是車子要求的電壓與電流。剩餘時間是估計值，一開始可能不準，之後會自己修正 <span class="tbc">未上機驗證</span>。</p>
+<p><span class="ver o">OLED 版</span>充電畫面：第二行是電壓、<b>實際電流／這台的上限</b>；第三行是目前電量／充電上限、剩餘時間；底行是車子要求的電壓與電流。剩餘時間是估計值，一開始可能不準，之後會自己修正。</p>
 
 <h3>4.3 結束充電</h3>
 <ul>
@@ -288,12 +290,12 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
   <tr><td>準備充電（PRE-CHARGE）</td><td>按下</td><td>取消，經過結束流程回到待機</td></tr>
   <tr><td>充電中 <span class="ver">一般版</span></td><td>按下</td><td>停止</td></tr>
   <tr><td>充電中 <span class="ver o">OLED 版</span></td><td>短按後放開</td><td>停止</td></tr>
-  <tr><td>握手到結束的任何時候</td><td><b>按住 3 秒</b></td><td><b>緊急停止</b> <span class="tbc">未上機驗證</span></td></tr>
+  <tr><td>握手到結束的任何時候</td><td><b>按住 3 秒</b></td><td><b>緊急停止</b></td></tr>
   <tr><td>緊急停止後</td><td>按一下</td><td>清除，<b>放開就直接重新開始充電</b></td></tr>
   <tr><td>故障停止、已回到待機</td><td>按一下</td><td>清除畫面上的原因並開始下一次</td></tr>
   <tr><td>過電流提醒亮著</td><td>按一下</td><td>只清除提醒，<b>要再按一下</b>才開始</td></tr>
   <tr><td>待機中 <span class="ver o">OLED 版</span></td><td>按住 1 秒</td><td>切換充電上限</td></tr>
-  <tr><td>充電中 <span class="ver o">OLED 版</span></td><td>按住滿 1 秒、3 秒內放開</td><td>切換充電上限（不停止充電） <span class="tbc">未上機驗證</span></td></tr>
+  <tr><td>充電中 <span class="ver o">OLED 版</span></td><td>按住滿 1 秒、3 秒內放開</td><td>切換充電上限（不停止充電）</td></tr>
 </table></div>
 <div class="box warn">
   <b class="t">緊急停止後的下一下會直接開始充電</b>
@@ -324,7 +326,7 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
 <ul>
   <li>控制盒開機時自動量電源電壓，用它告訴車子「電源最高多少伏」。可用範圍 60–120 V。</li>
   <li>待機中電壓變高會自動跟上；<b>把電壓調低之後，請關掉電源重開</b>。</li>
-  <li>高於 120 V（讀值 122 V 以上）不會採用：<span class="dot r"></span>紅燈每秒慢閃，<span class="ver o">OLED 版</span>顯示 <code>!PSU …V&gt;120V</code>。把旋鈕轉低就恢復 <span class="tbc">未上機驗證</span>。</li>
+  <li>高於 120 V（讀值 122 V 以上）不會採用：<span class="dot r"></span>紅燈每秒慢閃，<span class="ver o">OLED 版</span>顯示 <code>!PSU …V&gt;120V</code>。把旋鈕轉低就恢復。</li>
   <li>沒量到電源電壓時按鍵沒有作用，<span class="ver o">OLED 版</span>顯示 <code>No PSU voltage</code>，按了顯示 <code>Turn PSU on</code>。</li>
   <li>車子要求的電壓比電源高，會停止並顯示 <code>PSU volt too low</code>：換輸出電壓更高的電源。</li>
 </ul>
@@ -334,27 +336,28 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
   <figure><img class="oled" src="img/oled/turn_psu_on.png" alt="Turn PSU on" width="512" height="256"><figcaption>沒量到電壓時按了按鍵</figcaption></figure>
 </div>
 <h3 id="current">5.3 電流</h3>
-<p>實際電流由電源上的<b>電流旋鈕</b>決定，充電中也可以調。控制盒上限是 <b>15 A</b>（約 1.5 kW）。</p>
+<p>實際電流由電源上的<b>電流旋鈕</b>決定，充電中也可以調。控制盒的電流上限<b>出廠設定為 10 A</b>（約 1 kW），建議維持 10 A。</p>
 <ul>
-  <li><b>用 iE125 原廠充電槍，請把電源電流調在 10 A 以下</b>（原廠槍線材額定 10 A）。原廠充電器改裝出廠就調在 10 A。</li>
-  <li>超過 10 A 屬於超過原廠槍額定，風險自行承擔；因此造成的槍、插座、線路損壞不在保固範圍。電流調高後定期摸摸槍頭與插頭，燙手、有焦味或變色就立刻調回來。</li>
-  <li><b>插家用 110 V 插座開到 15 A</b>：插座容量上限約 1650 W，長時間接近滿載有過熱風險，<b>建議改插 220 V</b>（電源切到 220 V 檔位），不要用延長線。</li>
-  <li>超過上限 1.5 A（16.5 A）時<span class="dot r"></span>紅燈快閃、<span class="ver o">OLED 版</span>顯示 <code>Over current!</code>；<b>5 秒內調回來就繼續充電</b>，超過 5 秒停止充電 <span class="tbc">未上機驗證</span>。</li>
+  <li><b>電源電流請調在 10 A 以下</b>（iE125 原廠充電槍線材額定 10 A）。</li>
+  <li>超過 10 A 屬於超過原廠槍額定，風險自行承擔；因此造成的槍、插座、線路損壞不在保固範圍。</li>
+  <li><b>槍線、槍頭有焦痕或變色就不要使用，先更換。</b>使用中定期摸摸槍頭與插頭，燙手或有焦味就停止充電、關掉電源。</li>
+  <li>插家用 110 V 插座長時間充電時，不要用延長線；插座或插頭發熱就停用，高功率使用建議改插 220 V（電源切到 220 V 檔位）。</li>
+  <li>超過上限 1.5 A（出廠設定下是 11.5 A）時<span class="dot r"></span>紅燈快閃、<span class="ver o">OLED 版</span>顯示 <code>Over current!</code>；<b>5 秒內調回來就繼續充電</b>，超過 5 秒停止充電。</li>
 </ul>
 <div class="oleds"><figure><img class="oled" src="img/oled/oc_warning.png" alt="Over current 警示" width="512" height="256"><figcaption>超過上限的警示</figcaption></figure></div>
 
 <h2 id="led" class="keep"><span class="n">6</span>指示燈與 OLED 畫面</h2>
 <div class="tablewrap"><table>
-  <tr><th>燈</th><th>閃法</th><th>意思</th></tr>
-  <tr><td><span class="dot y"></span>黃</td><td>恆亮</td><td>控制盒有電</td></tr>
-  <tr><td><span class="dot g"></span>綠</td><td>亮半秒、滅半秒</td><td>充電中</td></tr>
-  <tr><td><span class="dot g"></span>綠</td><td>恆亮</td><td>充電完成（含你按鍵停止）</td></tr>
-  <tr><td><span class="dot r"></span>紅</td><td>恆亮</td><td>故障停止或緊急停止。多數故障 10 秒後自動回到待機、紅燈熄滅（充電槍鬆脫只亮 1 秒）；按鍵觸發的緊急停止要按一下才會熄</td></tr>
-  <tr><td><span class="dot r"></span>紅</td><td>快閃（每秒 4 下）</td><td>電流超過上限；停止後會一直閃到按鍵清除</td></tr>
-  <tr><td><span class="dot r"></span>紅</td><td>慢閃（每秒 1 下）</td><td>待機中：電源電壓高於 120 V，不能開始</td></tr>
-  <tr><td><span class="dot r"></span>紅</td><td>每秒短閃一下</td><td>量不到電流：檢查 J1 接線，或電源有沒有輸出</td></tr>
+  <tr><th>燈</th><th>閃法</th><th>意思</th><th>樣子</th></tr>
+  <tr><td><span class="dot y"></span>黃</td><td>恆亮</td><td>控制盒有電</td><td class="ledimg"><img src="img/led_yellow.png" alt="黃燈恆亮" width="480" height="366"></td></tr>
+  <tr><td><span class="dot g"></span>綠</td><td>亮半秒、滅半秒</td><td>充電中</td><td class="ledimg"><img src="img/led_green.png" alt="綠燈亮" width="480" height="366"><img src="img/led_yellow.png" alt="綠燈滅" width="480" height="366"></td></tr>
+  <tr><td><span class="dot g"></span>綠</td><td>恆亮</td><td>充電完成（含你按鍵停止）</td><td class="ledimg"><img src="img/led_green.png" alt="綠燈恆亮" width="480" height="366"></td></tr>
+  <tr><td><span class="dot r"></span>紅</td><td>恆亮</td><td>故障停止或緊急停止。多數故障 10 秒後自動回到待機、紅燈熄滅（充電槍鬆脫只亮 1 秒）；按鍵觸發的緊急停止要按一下才會熄</td><td class="ledimg"><img src="img/led_red.png" alt="紅燈恆亮" width="480" height="366"></td></tr>
+  <tr><td><span class="dot r"></span>紅</td><td>快閃（每秒 4 下）</td><td>電流超過上限；停止後會一直閃到按鍵清除</td><td class="ledimg"><img src="img/led_red.png" alt="紅燈亮" width="480" height="366"><img src="img/led_yellow.png" alt="紅燈滅" width="480" height="366"></td></tr>
+  <tr><td><span class="dot r"></span>紅</td><td>慢閃（每秒 1 下）</td><td>待機中：電源電壓高於 120 V，不能開始</td><td class="ledimg"><img src="img/led_red.png" alt="紅燈亮" width="480" height="366"><img src="img/led_yellow.png" alt="紅燈滅" width="480" height="366"></td></tr>
+  <tr><td><span class="dot r"></span>紅</td><td>每秒短閃一下</td><td>量不到電流：檢查 J1 接線，或電源有沒有輸出</td><td class="ledimg"><img src="img/led_red.png" alt="紅燈亮" width="480" height="366"><img src="img/led_yellow.png" alt="紅燈滅" width="480" height="366"></td></tr>
 </table></div>
-<p class="sub">指示燈實拍圖：<span class="tbc">缺圖</span></p>
+<p class="sub">「樣子」是渲染圖；會閃的燈左邊一格是亮、右邊一格是滅。</p>
 <h3>OLED 畫面怎麼看 <span class="ver o">OLED 版</span></h3>
 <p>最上面一行是狀態：STANDBY 待機、CONNECTING 連線中、PRE-CHARGE 準備充電、CHARGING 充電中、ENDING 結束中、FAULT STOP 故障停止、EMERGENCY 緊急停止。右下角是按鍵現在的作用（BTN:start／stop／retry／clear）。</p>
 
@@ -363,24 +366,24 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
 <div class="tablewrap"><table class="stview">
   <tr><th>OLED 畫面</th><th>意思</th><th>怎麼處理</th><th>回到待機</th></tr>
   <tr><td><img class="oled" src="img/oled/f_no_permit.png" alt="No CAN permit" width="512" height="256"></td><td>按了開始，15 秒內沒收到車子的充電許可</td><td>確認槍插好、車子狀態；檢查 CAN 線</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_can_lost.png" alt="Car CAN lost" width="512" height="256"></td><td>充電流程中超過 1 秒收不到車子訊號 <span class="tbc">未上機驗證</span></td><td>檢查充電槍與 CAN 線</td><td>10 秒</td></tr>
+  <tr><td><img class="oled" src="img/oled/f_can_lost.png" alt="Car CAN lost" width="512" height="256"></td><td>充電流程中超過 1 秒收不到車子訊號</td><td>檢查充電槍與 CAN 線</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_voltage.png" alt="PSU volt too low" width="512" height="256"></td><td>車子要的電壓比電源高</td><td>換輸出電壓更高的電源，改完重開</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_precharge.png" alt="Pre-charge timeout" width="512" height="256"></td><td>20 秒內沒完成準備充電</td><td>關電源、重新插好再試</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_contactor.png" alt="Car contactor open" width="512" height="256"></td><td>車上的接觸器沒有閉合</td><td>車輛端問題，重試；持續發生請聯絡我</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_bms_supply.png" alt="Car blames charger" width="512" height="256"></td><td>車子回報供電端異常</td><td>檢查電源與接線，重試</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_bms_batt.png" alt="Vehicle battery fault" width="512" height="256"></td><td>車子的電池回報故障</td><td>看車輛儀表，必要時找車廠</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_cp_lost.png" alt="Connector loose" width="512" height="256"></td><td>充電中 CP 訊號斷了（槍鬆脫） <span class="tbc">未上機驗證：防誤判的 0.15 秒確認</span></td><td>關電源、重新插好並鎖緊</td><td>1 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_overcurrent.png" alt="Over current" width="512" height="256"></td><td>電流超過上限 5 秒 <span class="tbc">未上機驗證</span></td><td>把電源電流調低，按一下清除，再按一下開始</td><td>10 秒（紅燈續閃）</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_estop.png" alt="E-STOP pressed" width="512" height="256"></td><td>按住按鍵 3 秒緊急停止 <span class="tbc">未上機驗證</span></td><td>確認安全後按一下（放開就重新開始）</td><td>按鍵</td></tr>
+  <tr><td><img class="oled" src="img/oled/f_cp_lost.png" alt="Connector loose" width="512" height="256"></td><td>充電中 CP 訊號斷了（槍鬆脫）</td><td>關電源、重新插好並鎖緊</td><td>1 秒</td></tr>
+  <tr><td><img class="oled" src="img/oled/f_overcurrent.png" alt="Over current" width="512" height="256"></td><td>電流超過上限 5 秒</td><td>把電源電流調低，按一下清除，再按一下開始</td><td>10 秒（紅燈續閃）</td></tr>
+  <tr><td><img class="oled" src="img/oled/f_estop.png" alt="E-STOP pressed" width="512" height="256"></td><td>按住按鍵 3 秒緊急停止</td><td>確認安全後按一下（放開就重新開始）</td><td>按鍵</td></tr>
   <tr><td><img class="oled" src="img/oled/f_vehicle_estop.png" alt="Vehicle E-stop" width="512" height="256"></td><td>車子送出緊急停止</td><td>剛充完時出現屬正常</td><td>5 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/check_j1.png" alt="Check J1 wire" width="512" height="256"></td><td>車子要電流、控制盒卻連續 10 秒讀到 0（不停止充電，但<b>這段期間沒有過電流保護</b>）<span class="tbc">未上機驗證：讀到電流後自動解除</span></td><td>停止、關電源，檢查 J1 的 PSU−／GUN− 有沒有接反，電源電壓、電流旋鈕有沒有開</td><td>讀到電流後自動解除</td></tr>
+  <tr><td><img class="oled" src="img/oled/check_j1.png" alt="Check J1 wire" width="512" height="256"></td><td>車子要電流、控制盒卻連續 10 秒讀到 0（不停止充電，但<b>這段期間沒有過電流保護</b>）</td><td>停止、關電源，檢查 J1 的 PSU−／GUN− 有沒有接反，電源電壓、電流旋鈕有沒有開</td><td>讀到電流後自動解除</td></tr>
 </table></div>
 <h3>其他狀況</h3>
 <div class="tablewrap"><table>
   <tr><th>狀況</th><th>檢查</th></tr>
   <tr><td>黃燈不亮</td><td>電源有沒有開、J1 的 120V 與 PSU− 有沒有接好；剛開機要等約 3–10 秒</td></tr>
   <tr><td>按了沒反應 <span class="ver">一般版</span></td><td>紅燈慢閃＝電壓太高；沒有燈號可能是沒量到電源電壓（60–120 V），確認電源後重開</td></tr>
-  <tr><td>自己重新開機</td><td>控制盒有看門狗，程式卡住會在約 1 秒內重開並斷開輸出控制 <span class="tbc">未上機驗證</span>；重複發生請聯絡我</td></tr>
+  <tr><td>自己重新開機</td><td>控制盒有看門狗，程式卡住會在約 1 秒內重開並斷開輸出控制；重複發生請聯絡我</td></tr>
 </table></div>
 
 <h2 id="safety"><span class="n">8</span>安全注意事項</h2>
@@ -389,6 +392,7 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
   <ul>
     <li><b>電源開著，充電槍的直流端子就帶電。</b>不要碰槍頭端子；接線、拆線、拔槍前先關掉電源。</li>
     <li><b>充電中不要拔槍。</b></li>
+    <li><b>槍線、槍頭有焦痕或變色就不要使用，先更換。</b></li>
     <li><b>沒有防水。</b>不要放在戶外或會淋到雨的地方，注意溫度與濕度。</li>
     <li><b>未經 BSMI、UL 等安規認證。</b>這是個人研發的技術方案，不是通過認證的量產商品。</li>
     <li>只能接直流 60–120 V 電源，<b>不能直接接 110／220 V 交流電</b>。</li>
@@ -398,7 +402,7 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
   </ul>
 </div>
 <h3>電流超過額定</h3>
-<p>超過 10 A 就超過原廠充電槍的線材額定；110 V 插座開到 15 A 建議改用 220 V。詳見 <a href="#current">5.3</a>。</p>
+<p>電流出廠設定 10 A，建議維持。超過 10 A 就超過原廠充電槍的線材額定，風險自行承擔、不在保固範圍。詳見 <a href="#current">5.3</a>。</p>
 <h3>安全保護（兩版相同）</h3>
 <ul>
   <li>照 TES 規範跟車子交握，車子同意才開始充。</li>
@@ -412,7 +416,7 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
   <tr><th>項目</th><th>內容</th></tr>
   <tr><td>適用規格</td><td>TES-0D-02-01（台灣電動機車 TES 直流充電）</td></tr>
   <tr><td>電源輸入</td><td>DC 60–120 V</td></tr>
-  <tr><td>最大電流</td><td>15 A（約 1.5 kW），實際電流由電源決定</td></tr>
+  <tr><td>最大電流</td><td>出廠設定 10 A（約 1 kW），建議維持；實際電流由電源決定</td></tr>
   <tr><td>量測誤差（設計值）</td><td>電壓：120 V 時約 ±0.6 V；電流：約 ±1.1 % ＋ 0.015 A</td></tr>
   <tr><td>控制輸出</td><td>VP 12 V（J2）</td></tr>
   <tr><td>顯示與操作</td><td>1 顆按鍵、3 顆指示燈；OLED 版另有螢幕</td></tr>
