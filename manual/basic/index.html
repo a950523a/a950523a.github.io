@@ -336,13 +336,12 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
   <figure><img class="oled" src="img/oled/turn_psu_on.png" alt="Turn PSU on" width="512" height="256"><figcaption>沒量到電壓時按了按鍵</figcaption></figure>
 </div>
 <h3 id="current">5.3 電流</h3>
-<p>實際電流由電源上的<b>電流旋鈕</b>決定，充電中也可以調。控制盒的電流上限<b>出廠設定為 10 A</b>（約 1 kW），建議維持 10 A。</p>
+<p>實際電流由電源上的<b>電流旋鈕</b>決定，充電中也可以調。控制盒的最大電流是 <b>10 A</b>（約 1 kW）。</p>
 <ul>
   <li><b>電源電流請調在 10 A 以下</b>（iE125 原廠充電槍線材額定 10 A）。</li>
   <li>超過 10 A 屬於超過原廠槍額定，風險自行承擔；因此造成的槍、插座、線路損壞不在保固範圍。</li>
   <li><b>槍線、槍頭有焦痕或變色就不要使用，先更換。</b>使用中定期摸摸槍頭與插頭，燙手或有焦味就停止充電、關掉電源。</li>
-  <li>插家用 110 V 插座長時間充電時，不要用延長線；插座或插頭發熱就停用，高功率使用建議改插 220 V（電源切到 220 V 檔位）。</li>
-  <li>超過上限 1.5 A（出廠設定下是 11.5 A）時<span class="dot r"></span>紅燈快閃、<span class="ver o">OLED 版</span>顯示 <code>Over current!</code>；<b>5 秒內調回來就繼續充電</b>，超過 5 秒停止充電。</li>
+  <li>超過上限 1.5 A（11.5 A）時<span class="dot r"></span>紅燈快閃、<span class="ver o">OLED 版</span>顯示 <code>Over current!</code>；<b>5 秒內調回來就繼續充電</b>，超過 5 秒停止充電。</li>
 </ul>
 <div class="oleds"><figure><img class="oled" src="img/oled/oc_warning.png" alt="Over current 警示" width="512" height="256"><figcaption>超過上限的警示</figcaption></figure></div>
 
@@ -402,7 +401,7 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
   </ul>
 </div>
 <h3>電流超過額定</h3>
-<p>電流出廠設定 10 A，建議維持。超過 10 A 就超過原廠充電槍的線材額定，風險自行承擔、不在保固範圍。詳見 <a href="#current">5.3</a>。</p>
+<p>控制盒最大電流 10 A，電源電流請調在 10 A 以下。超過 10 A 就超過原廠充電槍的線材額定，風險自行承擔、不在保固範圍。詳見 <a href="#current">5.3</a>。</p>
 <h3>安全保護（兩版相同）</h3>
 <ul>
   <li>照 TES 規範跟車子交握，車子同意才開始充。</li>
@@ -416,7 +415,7 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
   <tr><th>項目</th><th>內容</th></tr>
   <tr><td>適用規格</td><td>TES-0D-02-01（台灣電動機車 TES 直流充電）</td></tr>
   <tr><td>電源輸入</td><td>DC 60–120 V</td></tr>
-  <tr><td>最大電流</td><td>出廠設定 10 A（約 1 kW），建議維持；實際電流由電源決定</td></tr>
+  <tr><td>最大電流</td><td>10 A（約 1 kW）；實際電流由電源決定</td></tr>
   <tr><td>量測誤差（設計值）</td><td>電壓：120 V 時約 ±0.6 V；電流：約 ±1.1 % ＋ 0.015 A</td></tr>
   <tr><td>控制輸出</td><td>VP 12 V（J2）</td></tr>
   <tr><td>顯示與操作</td><td>1 顆按鍵、3 顆指示燈；OLED 版另有螢幕</td></tr>
