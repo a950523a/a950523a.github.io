@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261126c">
+<link rel="stylesheet" href="style.css?v=20261203b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +28,7 @@
     {"@type":"Question","name":"我的車可以用嗎？","acceptedAnswer":{"@type":"Answer","text":"改裝的對象是 iE125 的原廠充電器；改裝後換成 TES 快充控制板，理論上只要是 TES 標準（TES-0D-02-01）的車、且充電器電源電壓高於電池電壓都能用，例如 eMoving iE125、ZAU ES-2000；其他車款尚未測試。"}},
     {"@type":"Question","name":"電源板已經燒掉的原廠充電器還能改嗎？","acceptedAnswer":{"@type":"Answer","text":"可以，只要充電槍完好。改裝只保留充電槍，主電源和控制板都會換成新的。"}},
     {"@type":"Question","name":"買了二手 iE125，沒有附充電器怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"目前的改裝需要原廠充電器（隨車充）的充電槍。可以先問賣家有沒有原廠充電器，壞掉的也可以，電源板燒掉沒關係，只要充電槍完好就能改。完全沒有原廠充電器的話，目前還沒有不用原廠槍的版本可以賣。"}},
-    {"@type":"Question","name":"改裝要多少錢？","acceptedAnswer":{"@type":"Answer","text":"需自備 iE125 原廠充電器（要用它的充電槍）。原廠充電器改裝是控制盒 NT$3,200 加鑽孔費 NT$300；不想鑽孔的話，XT90 版控制盒 NT$3,300、不收施工費。主電源另計，用的是 1.5 kW 的版本，依當時匯率以實價計算，請私訊洽詢。"}},
+    {"@type":"Question","name":"改裝要多少錢？","acceptedAnswer":{"@type":"Answer","text":"需自備 iE125 原廠充電器（要用它的充電槍）。控制盒有基礎款 NT$2,000、基礎款 OLED 版 NT$2,400、高階款 NT$3,200，改裝（鎖在電源上）另加鑽孔費 NT$300；XT90 版控制盒多 NT$100、不收施工費。主電源用 1.5 kW 的版本，代購約 NT$2,000～3,000（依當時匯率報實價）。合計大約 NT$4,100 起。"}},
     {"@type":"Question","name":"改裝後可以多快？","acceptedAnswer":{"@type":"Answer","text":"出廠設定 1 kW / 10 A，比原廠的 360～600 W 快；電流可以在設定裡自行調高，原廠充電槍理論上可承受約 15 A（約 1.5 kW），但超過線材標示的 10 A 就風險自負。兩種都做不到 30 分鐘等級的快充，因為保留下來的是原廠充電槍。"}},
     {"@type":"Question","name":"可以開到 15 A 嗎？","acceptedAnswer":{"@type":"Answer","text":"電流可以在設定裡自己調高，但出廠一律是 10 A，因為原廠充電槍線材標示的額定是 10 A。線芯是 2 mm²，理論上承受 15 A 沒問題，但超過標示額定：槍頭端子壓接處發熱約是 10 A 的 2.25 倍、長期可能劣化；插 110V 插座時會用到插座容量上限 1650 W 附近，老舊插座、延長線與室內線路有過熱起火的風險，可以的話請改插 220V。調到 10 A 以上風險自負，因此造成的充電槍、插座、線路損壞不在保固範圍；原廠槍超過 15 A 不建議。"}},
 {"@type":"Question","name":"iE125 可以在家快充嗎？","acceptedAnswer":{"@type":"Answer","text":"看家裡的電。只有一般 110V 插座時，原廠充電器改裝後出廠的 1 kW 是比較實際的用法（插座容量 1650 W，原廠充電槍線材標示 10 A）。如果家裡已裝汽車充電樁（J1772 / Type 2）或另外拉了專用迴路，在家快充是做得到的，例如 6 kW 研究平台轉接汽車 AC 慢充樁，iE125 實測 0→80% 約 30 分鐘。但整套快充設備目前不販售，有興趣的人可買控制板回去自行搭配整流模組與充電槍研究、組裝並自行負責；需要高壓直流經驗，配線請找合格電工。"}},
@@ -68,7 +68,7 @@
   <details><summary>車子要動到嗎？</summary>
     <p>不用。兩項服務都不動車，改的是充電器，接口一樣是 TES 規格。</p></details>
   <details><summary>改裝要多少錢？</summary>
-    <p>需自備 iE125 原廠充電器（要用它的充電槍）。原廠充電器改裝是控制盒 NT$3,200 加鑽孔費 NT$300；不想鑽孔的話，XT90 版控制盒 NT$3,300、不收施工費。主電源另計，用的是 1.5 kW 的版本，依當時匯率以實價計算，請私訊洽詢。詳見<a href="retrofit.html#price">改裝價格</a>。</p></details>
+    <p>需自備 iE125 原廠充電器（要用它的充電槍）。控制盒有基礎款 NT$2,000、基礎款 OLED 版 NT$2,400、高階款 NT$3,200，改裝（鎖在電源上）另加鑽孔費 NT$300；XT90 版控制盒多 NT$100、不收施工費。主電源用 1.5 kW 的版本，代購約 NT$2,000～3,000（依當時匯率報實價）。合計大約 NT$4,100 起。詳見<a href="retrofit.html#price">改裝價格</a>。</p></details>
   <details><summary>改裝後可以多快？</summary>
     <p>出廠設定 1 kW / 10 A，比原廠的 360～600 W 快。電流可以在設定裡自行調高，原廠充電槍理論上可承受約 15 A（約 1.5 kW），但超過線材標示的 10 A 就風險自負，見下一題。兩種都做不到 30 分鐘等級的快充，因為保留下來的是原廠充電槍。實際充電時間的比較見<a href="charging-time.html">iE125 充電要多久</a>。</p></details>
   <details><summary>可以開到 15 A 嗎？</summary>
@@ -112,6 +112,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261203"></script>
+<script src="site.js?v=20261203b"></script>
 </body>
 </html>

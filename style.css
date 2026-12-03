@@ -149,3 +149,30 @@ table.cmp .no{color:var(--muted)}
 table.cmp small{display:block;color:var(--muted);font-weight:400;font-size:13px;line-height:1.35}
 table.cmp tr.sec th{color:var(--text);padding-top:18px;border-bottom:2px solid var(--line)}
 @media (max-width:520px){table.cmp{font-size:14px}table.cmp th,table.cmp td{padding:8px 4px}table.cmp small{font-size:12px}}
+/* 填單互動化（2026-12-03）：卡片式選項＋即時預估金額 */
+form.order{gap:22px}
+form.order .step legend{display:flex;align-items:center;gap:8px;font-size:17px;margin-bottom:6px}
+form.order .step legend b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px}
+form.order .lbl2{font-weight:600;font-size:14px;color:var(--muted);margin-top:4px}
+.choices{display:grid;gap:10px}
+.choices.two{grid-template-columns:1fr 1fr}
+.choices.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){.choices.three{grid-template-columns:1fr}.choices.three:has(.sm){grid-template-columns:repeat(3,1fr)}}
+@media (max-width:380px){.choices.two{grid-template-columns:1fr}}
+.choice{position:relative;display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice .t{font-weight:700;font-size:16px}
+.choice .d{font-size:13px;color:var(--muted);line-height:1.4}
+.choice .p{margin-top:auto;padding-top:4px;font-weight:700;color:var(--accent);font-size:15px}
+.choice.sm{align-items:center;padding:10px 6px}
+.choice:hover{border-color:var(--accent)}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
+.choice:has(input:checked)::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--accent);font-weight:700}
+.choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.sum{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);display:grid;gap:6px}
+.sum-rows div{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:2px 0}
+.sum-rows div span:last-child{white-space:nowrap}
+.sum-total{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-weight:700}
+.sum-total b{color:var(--accent);font-size:20px;white-space:nowrap}
+.sumbar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -16px;padding:10px 16px;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(0,0,0,.08)}
+.sumbar b{color:var(--accent);font-size:18px;white-space:nowrap}

@@ -33,12 +33,40 @@
   // 控制盒兩種方案都要選；價格跟著方案變
   function syncOrderFields() {
     Array.prototype.forEach.call(form.querySelectorAll("[data-box]"), function (el) { el.textContent = boxPrice(el.getAttribute("data-box")); });
+    document.getElementById("ownHint").textContent = val("plan") === "retrofit" ? "必須是我指定的那款，先私訊確認型號" : "規格符合就能接，私訊附型號或照片";
+    renderSum();
     shipInfo.hidden = !isStore();
     heardWrap.hidden = heardEl.value !== "other";
     payFami.hidden = !isStore(); payCash.hidden = isStore();
     var hiddenPick = form.querySelector('input[name="pay"]:checked');
     if (!hiddenPick || hiddenPick.closest("label").hidden) form.querySelector('input[name="pay"][value="transfer"]').checked = true;
     document.getElementById("payHint").textContent = PAY_HINT[val("pay")] || "";
+  }
+  // 即時預估金額：電源代購用區間（約 NT$2,000～3,000，依匯率），其他是定價
+  var PSU_LO = 2000, PSU_HI = 3000;
+  var ADDONS = [["addGunHolder", "充電槍掛座", 200], ["addSensor", "輪速感應器", 500], ["addPlateLed", "牌照燈 LED", 50]];
+  function nt(n) { return "NT$" + n.toLocaleString("en-US"); }
+  function sumParts() {
+    var rows = [], fixed = 0, plan = val("plan");
+    var box = BOX_PRICE[plan][val("box")];
+    rows.push([BOX_NAME[val("box")] + "控制盒" + (plan === "xt90" ? "（XT90 版）" : ""), nt(box)]); fixed += box;
+    if (plan === "retrofit") { rows.push(["鑽孔費", nt(300)]); fixed += 300; }
+    ADDONS.forEach(function (a) { if (document.getElementById(a[0]).checked) { rows.push([a[1], nt(a[2])]); fixed += a[2]; } });
+    var buy = val("psu") === "buy";
+    rows.splice(1, 0, buy ? ["主電源（代購）", "約 " + nt(PSU_LO) + "～" + PSU_HI.toLocaleString("en-US")] : ["主電源（自備）", nt(0)]);
+    var total = buy ? "約 " + nt(fixed + PSU_LO) + "～" + (fixed + PSU_HI).toLocaleString("en-US") : nt(fixed);
+    return { rows: rows, total: total, buy: buy };
+  }
+  function renderSum() {
+    var r = sumParts(), box = document.getElementById("sumRows");
+    box.textContent = "";
+    r.rows.forEach(function (row) {
+      var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span");
+      a.textContent = row[0]; b.textContent = row[1]; d.appendChild(a); d.appendChild(b); box.appendChild(d);
+    });
+    document.getElementById("sumTotal").textContent = r.total;
+    document.getElementById("sumBarTotal").textContent = r.total;
+    document.getElementById("sumNote").textContent = (r.buy ? "電源依匯率，確認訂單時報實價。" : "") + (val("ship") === "店到店寄送" && val("pay") === "famistore" ? "另加寄回運費 NT$60。" : "") + (val("ship") === "店到店寄送" ? "原廠充電器寄來的運費自付。" : "");
   }
   form.addEventListener("change", syncOrderFields);
   syncOrderFields();
@@ -70,6 +98,7 @@
     if (document.getElementById("addGunHolder").checked) lines.push("加購：TES 充電槍掛座 NT$200");
     if (document.getElementById("addSensor").checked) lines.push("加購：iE125／勁炫125 輪速感應器 NT$500");
     if (document.getElementById("addPlateLed").checked) lines.push("加購：iE125 牌照燈 LED（T10，白光）NT$50");
+    lines.push("預估合計：" + sumParts().total + (val("psu") === "buy" ? "（電源待報價）" : ""));
     if (isStore()) lines.push("收件人：" + recv, "收件手機：" + phone, "取件門市：" + store);
     if (heard) lines.push("從哪裡知道我們：" + heard);
     if (note) lines.push("備註：" + note);

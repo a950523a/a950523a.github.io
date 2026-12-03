@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261126c">
+<link rel="stylesheet" href="style.css?v=20261203b">
 </head>
 <body>
 
@@ -67,56 +67,64 @@
 
 <section id="order">
   <h2>線上填單</h2>
-  <p>填完會產生一組<strong>單號</strong>和一段訂單內容，複製後到 Facebook 粉專私訊貼給我，我會回覆電源報價與交貨時間。之後保固、維修都用這組單號查詢，請自己留一份。</p>
+  <p>點選你要的組合，下面會即時算出預估金額。填完會產生一組<strong>單號</strong>和一段訂單內容，複製後到 Facebook 粉專私訊貼給我，我會回覆電源實價與交貨時間。之後保固、維修都用這組單號查詢，請自己留一份。</p>
   <form class="order" id="orderForm" novalidate>
-    <fieldset>
-      <legend>方案</legend>
-      <div class="opts">
-        <label><input type="radio" name="plan" value="retrofit"> 原廠充電器改裝（控制盒 ＋ 鑽孔費 NT$300 ＋ 主電源）</label>
-        <label><input type="radio" name="plan" value="xt90" checked> XT90 版（控制盒 ＋ 主電源，免鑽孔）</label>
+    <fieldset class="step">
+      <legend><b>1</b>怎麼接到電源</legend>
+      <div class="choices two">
+        <label class="choice"><input type="radio" name="plan" value="retrofit"><span class="t">改裝</span><span class="d">控制盒鎖在電源上，一整台好收納</span><span class="p">鑽孔費 NT$300</span></label>
+        <label class="choice"><input type="radio" name="plan" value="xt90" checked><span class="t">XT90 版</span><span class="d">充電槍接進控制盒，XT90 插到電源</span><span class="p">免鑽孔</span></label>
       </div>
+      <span class="hint"><a href="retrofit.html#price">兩種接法的差別</a></span>
     </fieldset>
-    <fieldset id="boxField">
-      <legend>控制盒</legend>
-      <div class="opts">
-        <label><input type="radio" name="box" value="hw" checked> 高階款 <span data-box="hw">NT$3,200</span>（手機監控、App）</label>
-        <label><input type="radio" name="box" value="basic"> 基礎款 <span data-box="basic">NT$2,000</span></label>
-        <label><input type="radio" name="box" value="basicOled"> 基礎款 OLED 版 <span data-box="basicOled">NT$2,400</span></label>
+    <fieldset class="step" id="boxField">
+      <legend><b>2</b>控制盒</legend>
+      <div class="choices three">
+        <label class="choice"><input type="radio" name="box" value="basic"><span class="t">基礎款</span><span class="d">一顆按鍵，三顆燈號</span><span class="p" data-box="basic">NT$2,000</span></label>
+        <label class="choice"><input type="radio" name="box" value="basicOled" checked><span class="t">基礎款 OLED 版</span><span class="d">螢幕看電量，可設充到幾 % 停</span><span class="p" data-box="basicOled">NT$2,400</span></label>
+        <label class="choice"><input type="radio" name="box" value="hw"><span class="t">高階款</span><span class="d">手機監控、App、推播、排程</span><span class="p" data-box="hw">NT$3,200</span></label>
       </div>
-      <span class="hint"><a href="retrofit.html#price">三款差在哪</a>。XT90 版的控制盒比改裝多 NT$100，但不收鑽孔費。基礎款目前缺貨，可先填單登記。</span>
+      <span class="hint"><a href="retrofit.html#price">三款功能對照</a>。基礎款目前缺貨，可先填單登記，到貨依序通知。</span>
     </fieldset>
-    <fieldset>
-      <legend>主電源</legend>
-      <div class="opts">
-        <label><input type="radio" name="psu" value="buy" checked> 代購 1.5 kW 電源（依匯率報價）</label>
-        <label><input type="radio" name="psu" value="own"> 自備電源</label>
+    <fieldset class="step">
+      <legend><b>3</b>主電源</legend>
+      <div class="choices two">
+        <label class="choice"><input type="radio" name="psu" value="buy" checked><span class="t">幫我代購</span><span class="d">1.5 kW，附 110V／220V 切換</span><span class="p">約 NT$2,000～3,000</span></label>
+        <label class="choice"><input type="radio" name="psu" value="own"><span class="t">自備電源</span><span class="d" id="ownHint">私訊時附上型號或照片</span><span class="p">NT$0</span></label>
       </div>
-      <span class="hint">原廠充電器改裝：必須是我指定的那款電源；XT90 版：規格符合就能接。私訊時請附上電源的型號或照片。</span>
+      <span class="hint">代購價依當時匯率，確認訂單時報實價。</span>
     </fieldset>
-    <fieldset>
-      <legend>你的原廠充電器</legend>
-      <div class="opts">
-        <label><input type="radio" name="charger" value="360 W"> 360 W</label>
-        <label><input type="radio" name="charger" value="600 W"> 600 W</label>
-        <label><input type="radio" name="charger" value="不確定" checked> 不確定</label>
+    <fieldset class="step">
+      <legend><b>4</b>你的原廠充電器</legend>
+      <div class="choices three">
+        <label class="choice sm"><input type="radio" name="charger" value="360 W"><span class="t">360 W</span></label>
+        <label class="choice sm"><input type="radio" name="charger" value="600 W"><span class="t">600 W</span></label>
+        <label class="choice sm"><input type="radio" name="charger" value="不確定" checked><span class="t">不確定</span></label>
       </div>
       <div class="opts"><label><input type="checkbox" id="chargerBroken"> 電源板已經燒掉（充電槍完好）</label></div>
+      <span class="hint">兩款都能改，燒掉也行，只要充電槍完好。</span>
     </fieldset>
-    <fieldset>
-      <legend>加購 <span class="hint">（選填）</span></legend>
-      <div class="opts"><label><input type="checkbox" id="addGunHolder"> TES 充電槍掛座 NT$200</label></div>
-      <div class="opts"><label><input type="checkbox" id="addSensor"> iE125／勁炫125 輪速感應器 NT$500</label></div>
-      <div class="opts"><label><input type="checkbox" id="addPlateLed"> iE125 牌照燈 LED（T10，白光）NT$50</label></div>
+    <fieldset class="step">
+      <legend><b>5</b>加購 <span class="hint">（選填）</span></legend>
+      <div class="choices three">
+        <label class="choice"><input type="checkbox" id="addGunHolder"><span class="t">充電槍掛座</span><span class="d">槍不用時有地方掛</span><span class="p">NT$200</span></label>
+        <label class="choice"><input type="checkbox" id="addSensor"><span class="t">輪速感應器</span><span class="d">iE125／勁炫125</span><span class="p">NT$500</span></label>
+        <label class="choice"><input type="checkbox" id="addPlateLed"><span class="t">牌照燈 LED</span><span class="d">iE125，T10 白光</span><span class="p">NT$50</span></label>
+      </div>
     </fieldset>
-    <fieldset>
-      <legend>交貨方式</legend>
+    <div class="sum" id="sumBox" aria-live="polite">
+      <div class="sum-rows" id="sumRows"></div>
+      <div class="sum-total"><span>預估合計</span><b id="sumTotal"></b></div>
+      <div class="hint" id="sumNote"></div>
+    </div>
+    <fieldset class="step">
+      <legend><b>6</b>交貨與付款</legend>
+      <span class="lbl2">交貨方式</span>
       <div class="opts">
         <label><input type="radio" name="ship" value="店到店寄送" checked> 店到店寄送</label>
         <label><input type="radio" name="ship" value="新北中和面交"> 新北中和面交</label>
       </div>
-    </fieldset>
-    <fieldset>
-      <legend>付款方式</legend>
+      <span class="lbl2">付款方式</span>
       <div class="opts">
         <label><input type="radio" name="pay" value="transfer" checked> 轉帳（寄回免運）</label>
         <label id="payFamiOpt"><input type="radio" name="pay" value="famistore"> 好賣+下單（寄回運費 NT$60）</label>
@@ -166,6 +174,7 @@
       <textarea id="oNote" maxlength="500" placeholder="例如：車款、想問的問題"></textarea>
     </div>
     <p class="hint" id="oErr" role="alert"></p>
+    <div class="sumbar" id="sumBar" aria-hidden="true"><span>預估合計</span><b id="sumBarTotal"></b></div>
     <div class="btns"><button type="submit" class="btn primary">產生單號</button></div>
     <p class="fine">這裡填的資料只在你自己的瀏覽器裡，網站不會送出或儲存；要私訊貼給我，我才會收到。訂單要等我回覆確認才算成立。</p>
   </form>
@@ -206,6 +215,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261203"></script>
+<script src="site.js?v=20261203b"></script>
 </body>
 </html>
