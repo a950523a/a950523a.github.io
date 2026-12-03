@@ -64,12 +64,23 @@
       var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span");
       a.textContent = row[0]; b.textContent = row[1]; d.appendChild(a); d.appendChild(b); box.appendChild(d);
     });
-    document.getElementById("sumTotal").textContent = r.total;
-    document.getElementById("sumBarTotal").textContent = r.total;
+    ["sumTotal", "sumBarTotal"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el.textContent && el.textContent !== r.total) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+      el.textContent = r.total;
+    });
     document.getElementById("sumNote").textContent = (r.buy ? "電源依匯率，確認訂單時報實價。" : "") + (val("ship") === "店到店寄送" && val("pay") === "famistore" ? "另加寄回運費 NT$60。" : "") + (val("ship") === "店到店寄送" ? "原廠充電器寄來的運費自付。" : "");
   }
   form.addEventListener("change", syncOrderFields);
   syncOrderFields();
+  // 步驟捲到畫面裡時淡入（沒有 IntersectionObserver 或偏好減少動態就不做）
+  if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    form.classList.add("anim");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    Array.prototype.forEach.call(form.querySelectorAll(".step"), function (el) { io.observe(el); });
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var nameEl = document.getElementById("oName"), name = nameEl.value.trim(), err = document.getElementById("oErr");

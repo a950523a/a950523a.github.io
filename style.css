@@ -159,7 +159,7 @@ form.order .lbl2{font-weight:600;font-size:14px;color:var(--muted);margin-top:4p
 .choices.three{grid-template-columns:repeat(3,1fr)}
 @media (max-width:560px){.choices.three{grid-template-columns:1fr}.choices.three:has(.sm){grid-template-columns:repeat(3,1fr)}}
 @media (max-width:380px){.choices.two{grid-template-columns:1fr}}
-.choice{position:relative;display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.choice{position:relative;display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--bg);transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
 .choice input{position:absolute;opacity:0;pointer-events:none}
 .choice .t{font-weight:700;font-size:16px}
 .choice .d{font-size:13px;color:var(--muted);line-height:1.4}
@@ -167,7 +167,7 @@ form.order .lbl2{font-weight:600;font-size:14px;color:var(--muted);margin-top:4p
 .choice.sm{align-items:center;padding:10px 6px}
 .choice:hover{border-color:var(--accent)}
 .choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
-.choice:has(input:checked)::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--accent);font-weight:700}
+.choice:has(input:checked)::after{content:"✓";position:absolute;top:8px;right:8px;z-index:2;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
 .choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .sum{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);display:grid;gap:6px}
 .sum-rows div{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:2px 0}
@@ -184,3 +184,37 @@ form.order .lbl2{font-weight:600;font-size:14px;color:var(--muted);margin-top:4p
 @media (max-width:520px){.vpics{gap:4px}.vpics a{font-size:12px}}
 .endcta{margin:32px 0 8px;padding:18px 20px;border-radius:14px;background:var(--accent-soft)}
 .endcta p{margin:0 0 4px}
+
+/* 填單：選項配圖與動畫（2026-12-03） */
+.choice.pc{padding:0;overflow:hidden}
+.choice.pc .pic{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;background:#111;transition:transform .35s ease,filter .35s}
+.choice.pc .pic.ph{display:grid;place-items:center;background:linear-gradient(135deg,var(--accent-soft),var(--line));color:var(--muted);font-weight:700;font-size:20px;letter-spacing:.05em}
+.choices.two .choice.pc .pic{aspect-ratio:16/9}
+.choice.pc .txt{display:flex;flex-direction:column;gap:3px;padding:10px 14px 12px;flex:1}
+.choice.pc:not(:has(input:checked)) .pic{filter:saturate(.75) brightness(.92)}
+.choice:has(input:checked){transform:translateY(-2px);box-shadow:0 0 0 1px var(--accent) inset,0 6px 16px rgba(0,0,0,.12)}
+.choice.pc:has(input:checked) .pic{transform:scale(1.04)}
+.choice:active{transform:scale(.98)}
+@media (max-width:560px){
+  .choices.three .choice.pc{flex-direction:row;align-items:stretch}
+  .choices.three .choice.pc .pic{width:120px;flex:none;aspect-ratio:auto;min-height:90px}
+}
+@media (max-width:380px){
+  .choices.two .choice.pc{flex-direction:row;align-items:stretch}
+  .choices.two .choice.pc .pic{width:120px;flex:none;aspect-ratio:auto;min-height:90px}
+}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+form.order.anim .step{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+form.order.anim .step.in{opacity:1;transform:none}
+.sum-total b,.sumbar b{display:inline-block}
+.bump{animation:bump .35s ease}
+.sum-rows div{animation:fadeUp .3s ease both}
+#shipInfo:not([hidden]),#oHeardOtherWrap:not([hidden]),.order-out:not([hidden]){animation:fadeUp .35s ease}
+@media (prefers-reduced-motion:reduce){
+  form.order.anim .step{opacity:1;transform:none;transition:none}
+  .choice,.choice.pc .pic{transition:none}
+  .choice:has(input:checked),.choice.pc:has(input:checked) .pic{transform:none}
+  .choice:has(input:checked)::after,.bump,.sum-rows div,#shipInfo:not([hidden]),#oHeardOtherWrap:not([hidden]),.order-out:not([hidden]){animation:none}
+}
