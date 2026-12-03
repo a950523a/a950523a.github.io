@@ -176,3 +176,11 @@ form.order .lbl2{font-weight:600;font-size:14px;color:var(--muted);margin-top:4p
 .sum-total b{color:var(--accent);font-size:20px;white-space:nowrap}
 .sumbar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -16px;padding:10px 16px;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(0,0,0,.08)}
 .sumbar b{color:var(--accent);font-size:18px;white-space:nowrap}
+/* 改裝頁：版本配圖、頁尾下單區（2026-12-03） */
+.vpics{display:grid;grid-template-columns:24% 1fr 1fr 1fr;gap:8px;margin:16px 0 -8px}
+.vpics::before{content:""}
+.vpics a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--accent);font-weight:600;font-size:14px;text-align:center}
+.vpics img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#0c1111;border:1px solid var(--line)}
+@media (max-width:520px){.vpics{gap:4px}.vpics a{font-size:12px}}
+.endcta{margin:32px 0 8px;padding:18px 20px;border-radius:14px;background:var(--accent-soft)}
+.endcta p{margin:0 0 4px}
