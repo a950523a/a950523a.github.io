@@ -140,3 +140,12 @@ a.newbar .t2{color:#e2c58c;font-weight:700;font-size:18px}
 a.newbar .t3{color:#c9d6d3;font-size:15px;margin-top:6px;display:block}
 a.newbar .go{display:inline-block;margin-top:10px;color:#5eead4;font-weight:700}
 .product .pill,a.newbar .pill{align-self:flex-start;width:max-content}
+/* 改裝頁版本對照（2026-12-03）：四欄要在手機上塞得下，字小一點、置中 */
+table.cmp{table-layout:fixed}
+table.cmp th:first-child{width:24%}
+table.cmp td,table.cmp thead th{text-align:center}
+table.cmp tbody th{white-space:normal}
+table.cmp .no{color:var(--muted)}
+table.cmp small{display:block;color:var(--muted);font-weight:400;font-size:13px;line-height:1.35}
+table.cmp tr.sec th{color:var(--text);padding-top:18px;border-bottom:2px solid var(--line)}
+@media (max-width:520px){table.cmp{font-size:14px}table.cmp th,table.cmp td{padding:8px 4px}table.cmp small{font-size:12px}}
