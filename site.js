@@ -7,7 +7,7 @@
   var BOX_NAME = { hw: "高階款", basic: "基礎款", basicOled: "基礎款 OLED 版" };
   var BOX_PRICE = { retrofit: { hw: 3200, basic: 2000, basicOled: 2400 }, xt90: { hw: 3300, basic: 2100, basicOled: 2500 } };
   function boxPrice(k) { return "NT$" + BOX_PRICE[val("plan")][k].toLocaleString("en-US"); }
-  var PSU = { buy: "代購 1.5 kW 電源（請報價）", own: "自備電源" };
+  var PSU = { buy: "代購 1500 W 電源（請報價）", own: "自備電源" };
   var PAY = { transfer: "轉帳（寄回免運）", famistore: "好賣+下單（寄回運費 NT$60）", cash: "面交付現" };
   var PAY_HINT = {
     transfer: "確認訂單後，我會私訊轉帳帳號和金額。",
