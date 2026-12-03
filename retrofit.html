@@ -89,6 +89,8 @@
       <tr><th>App、推播、排程、充電紀錄</th><td class="no">—</td><td class="no">—</td><td>✓</td></tr>
       <tr><th>韌體更新</th><td>寄回</td><td>寄回</td><td>無線更新</td></tr>
       <tr><th>電流</th><td colspan="2">出廠 10 A，之後不能自己調高</td><td>出廠 10 A，可以自己調高<small>超過 10 A 風險自負</small></td></tr>
+      <tr><th>量實際電流</th><td colspan="2">✓<small>控制盒內建，誤差約 1 %</small></td><td class="no">—<small>外接感測小板規劃中</small></td></tr>
+      <tr><th>用起來的差別</th><td colspan="2">控制盒自己量電流，超過上限會自動停止；OLED 版螢幕顯示的是實際電流</td><td>顯示的是設定值，<strong>要和旋鈕調成一樣</strong><small>電量是估算（<a href="#sense">說明</a>）</small></td></tr>
       <tr class="sec"><th colspan="4">控制盒價格</th></tr>
       <tr class="total"><th>改裝<small>鎖在電源上</small></th><td>NT$2,000<small>＋鑽孔 NT$300</small></td><td>NT$2,400<small>＋鑽孔 NT$300</small></td><td>NT$3,200<small>＋鑽孔 NT$300</small></td></tr>
       <tr class="total"><th>XT90 版<small>免鑽孔</small></th><td>NT$2,100</td><td>NT$2,500</td><td>NT$3,300</td></tr>
@@ -174,6 +176,14 @@
     <li>調到 10 A 以上是你自己的選擇，<strong>風險由你自行承擔</strong>；因此造成的充電槍、插座、室內線路損壞不在保固範圍。</li>
   </ul>
   <p>如果決定要開，請定期摸摸看槍頭和插頭：明顯燙手、有焦味或變色，就立刻調回 10 A，也不要再用那個插座或那支充電槍。</p>
+
+  <h3 id="sense">電流感測：基礎款內建，高階款外接（規劃中）</h3>
+  <p>改裝用的是旋鈕電源，電流由電源上的旋鈕決定。差別在控制盒知不知道實際流了多少電流：</p>
+  <ul>
+    <li><strong>基礎款：</strong>控制盒裡直接量電流（誤差約 1 %，不用校正）。超過上限 1.5 A 持續 5 秒就自動停止；OLED 版螢幕上的電流、剩餘時間都是實際量到的。</li>
+    <li><strong>高階款：</strong>本身不量電流（原本設計是搭配會回報電流的可程式電源）。配旋鈕電源時，螢幕、網頁和 App 顯示的電流其實是「最大電流」的設定值，充入電量（kWh）也是用它估算，所以<strong>設定一定要和電源旋鈕實際調的電流一樣</strong>；電流異常時控制盒自己看不出來，要靠車子的電池管理系統把關。</li>
+    <li><strong>高階款的外接電流感測小板（規劃中，還沒開賣）：</strong>接在控制盒和電源之間，讓高階款也量得到實際電流。上市時間與價格之後公布。</li>
+  </ul>
 
   <h3>以後換電源、自備電源</h3>
   <table class="price">
