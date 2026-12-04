@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- Google Analytics（2026-11-27） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JX60J5KY4P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JX60J5KY4P");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TES 充電交握流程詳解：插槍到「喀」一聲之間，充電器和車子說了什麼｜海龜電能</title>
+<meta name="description" content="iE125、勁炫125 用的 TES 直流充電（TES-0D-02-01）完整交握流程：喚醒、參數交換、上鎖、車子接觸器吸合、跟隨電流命令、正常結束與緊急停止。附 6 個 CAN 訊框的用途，以及實際開發 TES 充電控制板時遇到的坑。">
+<link rel="canonical" href="https://a950523a.github.io/tes-handshake.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="海龜電能">
+<meta property="og:title" content="TES 充電交握流程詳解：插槍到「喀」一聲之間，充電器和車子說了什麼｜海龜電能">
+<meta property="og:description" content="TES-0D-02-01 交握完整流程：喚醒、參數交換、上鎖、接觸器吸合、跟隨電流、結束與緊急停止，附 CAN 訊框用途與開發時遇到的坑。">
+<meta property="og:url" content="https://a950523a.github.io/tes-handshake.html">
+<meta property="og:image" content="https://a950523a.github.io/img/charger-360w-retrofit.jpg">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=20261203d">
+<style>
+.who{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin-right:6px;background:var(--accent-soft);color:var(--accent)}
+.who.car{background:var(--warn-soft);color:var(--warn)}
+ul.steps li p{margin:6px 0}
+ul.steps li h3{margin:0 0 4px}
+.wait{color:var(--muted);font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"TES 充電的交握是什麼？","acceptedAnswer":{"@type":"Answer","text":"TES 直流充電（TES-0D-02-01）規定充電器和車子要先透過 CAN Bus 交換資料：車子告訴充電器電池要多少電壓、多少電流，充電器回報自己能輸出多少，雙方都確認沒問題、充電槍上鎖之後，車子才接通充電座後面的接觸器，充電器才開始輸出。充電過程中電流由車子的電池管理系統（BMS）每 0.1 秒更新一次，充電器照著輸出。"}},
+    {"@type":"Question","name":"插上 TES 充電槍後為什麼要等幾秒才開始充？","acceptedAnswer":{"@type":"Answer","text":"這幾秒就是交握：充電器先喚醒車子，車子開機後送出電池資料與充電許可，充電器確認電壓相容、把槍上鎖，車子再閉合接觸器（聽到「喀」一聲），充電器確認接觸器真的接通後才閉合自己的輸出。少了任何一步都不會送電。"}},
+    {"@type":"Question","name":"TES 充電是誰決定什麼時候停？","acceptedAnswer":{"@type":"Answer","text":"正常情況是車子的 BMS 決定：電池充飽時車子會發出停止要求，充電器先把電流降到零，再斷開輸出，車子斷開接觸器、放開充電槍。充電器端也可以依使用者設定的電量、時間主動結束，結束流程一樣要先降電流再斷電。任何一方偵測到異常都可以發出緊急停止。"}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"首頁","item":"https://a950523a.github.io/"},
+    {"@type":"ListItem","position":2,"name":"說明","item":"https://a950523a.github.io/help.html"},
+    {"@type":"ListItem","position":3,"name":"TES 充電交握流程","item":"https://a950523a.github.io/tes-handshake.html"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><picture><source srcset="img/logo-icon-dark.png" media="(prefers-color-scheme: dark)"><img src="img/logo-icon.png" width="36" height="32" alt=""></picture>海龜電能</a>
+    <nav>
+      <a href="retrofit.html">改裝</a>
+      <a href="controllers.html">控制盒</a>
+      <a href="shop.html">配件</a>
+      <a aria-current="true" href="help.html">說明</a>
+      <a class="opt2" href="index.html#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="intro">
+  <h2>TES 充電交握流程詳解</h2>
+  <p>iE125、勁炫125 車上的 TES 快充座，用的是台灣電動機車直流充電規範 <strong>TES-0D-02-01</strong>。插上充電槍之後要等幾秒、聽到「喀」一聲才開始充電——這幾秒裡，充電器和車子其實已經來回講了好幾十句話。</p>
+  <p>這篇把整個過程拆開來講：誰先開口、講了什麼、哪一步沒過就不會送電。內容是我自己開發 TES 充電控制板時，對照規範與實車測試整理的；秒數是我的控制板採用的等待時間，不同充電器可能不一樣。</p>
+  <p>想先知道「怎麼分辨一台快充機有沒有走交握」，看<a href="charge-safety.html">充電安全與 10 秒分辨法</a>。</p>
+</section>
+
+<section id="wires">
+  <h2>先認識三條訊號</h2>
+  <p>TES 充電座除了兩根粗的直流正負極，還有幾根細的訊號腳。交握主要靠這三樣：</p>
+  <ul>
+    <li><strong>喚醒（VP）：</strong>充電器送給車子的一小股電，讓停著的車子醒來、啟動充電相關的電路。它不是充電電流，只是「叫醒」。</li>
+    <li><strong>回應訊號（CP）：</strong>車子醒來之後拉起的電壓訊號，等於告訴充電器「槍插好了，我在」。</li>
+    <li><strong>CAN Bus：</strong>真正交換資料的兩條線。車子和充電器各自每 0.1 秒送一次自己的狀態，整個交握都在這上面完成。</li>
+  </ul>
+</section>
+
+<section id="flow">
+  <h2>從插槍到充電：七個步驟</h2>
+  <ul class="steps">
+    <li>
+      <h3>待機</h3>
+      <p><span class="who">充電器</span>還沒開始時，充電器就固定每 0.1 秒在 CAN 上報告「我在停止狀態、沒有上鎖、沒有輸出」。直流輸出的繼電器是斷開的，槍頭不帶電。</p>
+    </li>
+    <li>
+      <h3>喚醒</h3>
+      <p><span class="who">充電器</span>按下開始（或開了自動充電、偵測到插槍），充電器打開喚醒訊號。</p>
+      <p><span class="who car">車子</span>車子醒來，先拉起回應訊號（CP），接著開始在 CAN 上送自己的狀態。實測的順序固定是：喚醒 → CP → CAN。</p>
+    </li>
+    <li>
+      <h3>參數交換</h3>
+      <p><span class="who car">車子</span>告訴充電器：這次要充到多少伏（電壓上限）、電池最高能承受多少伏、現在要多少安培，以及電量（SOC）。資料都送出、自己檢查也沒問題後，把「可以充電」這個旗標設起來。</p>
+      <p><span class="who">充電器</span>回報自己最高能輸出多少伏、多少安培，以及超過多少伏就算異常。同時檢查車子要的電壓自己給不給得到——給不到就不能往下走，直接報「電池不適合」。</p>
+      <p class="wait">我的控制板最多等 15 秒；等不到「可以充電」就停下來並顯示原因。</p>
+    </li>
+    <li>
+      <h3>上鎖、通知車子準備好了</h3>
+      <p><span class="who">充電器</span>把充電槍的電子鎖鎖上，然後在 CAN 上把「停止控制」取消、「已上鎖」設起來，意思是「我這邊準備好了，你可以接通了」。</p>
+    </li>
+    <li>
+      <h3>車子閉合接觸器（喀）</h3>
+      <p><span class="who car">車子</span>車子把充電座後面的接觸器閉合——就是聽到的那聲「喀」——並在 CAN 上把狀態從「接觸器斷開」改成「接觸器關閉」。</p>
+      <p><span class="who">充電器</span>看到這個改變，再等 0.25 秒，才閉合自己的直流輸出繼電器，並回報「充電中」。先等車子接好、確認之後才送電，兩邊的開關不會同時動作。</p>
+      <p class="wait">接觸器 10 秒內沒閉合，就當作失敗、斷開所有輸出。</p>
+    </li>
+    <li>
+      <h3>充電中：照車子的要求輸出</h3>
+      <p><span class="who car">車子</span>電池管理系統（BMS）每 0.1 秒更新一次「現在要多少安培」，快充飽時會自己往下降。</p>
+      <p><span class="who">充電器</span>照著調整電源的輸出，同時每 0.1 秒回報實際的電壓、電流、預估剩餘時間。這段時間充電器一直在盯著：車子有沒有報故障、輸出電壓有沒有超過車子給的上限、回應訊號還在不在、實際電流有沒有持續超過車子要的量——任何一項不對就結束。</p>
+    </li>
+    <li>
+      <h3>結束</h3>
+      <p>電池充飽（車子發出停止要求），或到了使用者設定的電量、時間，或有人按停止，都會走同一套結束流程：</p>
+      <p><span class="who">充電器</span>回報「停止控制」，把電流降到 0，等實際電流降下來，才斷開自己的輸出繼電器。</p>
+      <p><span class="who car">車子</span>斷開接觸器、回報「接觸器斷開」，再放掉回應訊號。</p>
+      <p><span class="who">充電器</span>確認車子已經斷開、輸出電壓歸零，才解開充電槍的鎖。這時拔槍才是安全的。</p>
+    </li>
+  </ul>
+  <p>實際看一次（開聲音）：按下開始、交握幾秒、「喀」一聲，電壓從電源空載的 120 V 掉到電池的 91 V，電流 10 A，儀表顯示充電中。</p>
+  <div class="video portrait"><iframe src="https://www.youtube-nocookie.com/embed/k3MYI-wskLg" title="TES 充電實拍：交握完成「喀」一聲才開始充電" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</section>
+
+<section id="emergency">
+  <h2>出狀況的時候：緊急停止</h2>
+  <p>除了正常結束，雙方各有一個專門的「緊急」訊框。車子偵測到接觸器熔接或其他嚴重異常、充電器的緊急停止按鈕被按下，都可以直接要求停止，不用走降電流的流程。充電器這邊收到之後會立刻斷開輸出與電子鎖。</p>
+  <p>另外，故障的原因雙方都會用旗標告訴對方：車子可以說「電池過電壓、過溫、電芯電壓差太大」，也可以說「我覺得充電器有問題」；充電器可以說「我自己異常」或「這顆電池不適合」。</p>
+</section>
+
+<section id="frames">
+  <h2>CAN 上的六種訊息</h2>
+  <p>整個交握只用到六種訊息，車子和充電器各三種：</p>
+  <table class="price">
+    <thead><tr><th>ID</th><th style="white-space:nowrap">來源</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><th>0x500</th><td style="white-space:nowrap">車子</td><td>故障旗標、狀態（可以充電、接觸器狀態、要求停止）、電流命令、電壓上限</td></tr>
+      <tr><th>0x501</th><td style="white-space:nowrap">車子</td><td>電量（SOC）、最長充電時間、預估結束時間</td></tr>
+      <tr><th>0x5F0</th><td style="white-space:nowrap">車子</td><td>緊急停止要求、接觸器熔接、本次最大電流</td></tr>
+      <tr><th>0x508</th><td style="white-space:nowrap">充電器</td><td>故障旗標、狀態（停止控制、充電中、已上鎖）、可輸出的電壓與電流</td></tr>
+      <tr><th>0x509</th><td style="white-space:nowrap">充電器</td><td>實際輸出電壓、電流、額定功率、剩餘時間</td></tr>
+      <tr><th>0x5F8</th><td style="white-space:nowrap">充電器</td><td>緊急停止</td></tr>
+    </tbody>
+  </table>
+  <p>這些訊框的編解碼我整理成開源函式庫 <a href="https://github.com/a950523a/TES-Protocol" target="_blank" rel="noopener">TES-Protocol</a>（C 語言、不依賴任何平台），想自己研究的可以參考。規範本身的完整內容請以官方文件為準。</p>
+</section>
+
+<section id="pitfalls">
+  <h2>實際做的時候會遇到的坑</h2>
+  <p>規範看起來很直白，但真的接上車才會發現很多細節。這幾個是我開發時實際踩過的：</p>
+  <ol>
+    <li><strong>旗標的意思不能一律當成「1＝有問題」。</strong>有些位元 1 代表「可以」，有些 1 代表「斷開」或「停止」。搞反了，車子看到的就是一台「說自己在充電、其實已經停止」的充電器。</li>
+    <li><strong>車子報的「供電系統異常」是在說充電器。</strong>第一次看到會以為是電池出問題，其實是車子覺得充電器那邊不對。</li>
+    <li><strong>剛開始充電的頭兩秒，車子可能短暫報故障。</strong>要等車子看到充電器回報「充電中＋已上鎖」之後才會消失；一看到就停機，會變成永遠充不起來。</li>
+    <li><strong>結束時一定要先降電流再斷電。</strong>電源如果還停在 10 A，車子等不到電流下降，最後只好帶著電流斷開接觸器——接點會打出電弧，久了就壞。</li>
+    <li><strong>充飽之後車子還會再送一陣子訊息。</strong>做「插上就自動充」的時候，如果把這些當成新的開始，就會變成充飽後每幾秒又重新開始一次。這個問題我是先在電腦上模擬整套流程才找到的。</li>
+    <li><strong>電源要能被控制。</strong>BMS 快充飽時會降電流，如果電源是旋鈕固定的、控制器沒辦法叫它降，實際電流就會超過車子要的量；控制器必須偵測到並主動結束。</li>
+  </ol>
+</section>
+
+<section id="ours">
+  <h2>海龜電能的控制板</h2>
+  <p>上面這整套流程，就是我的控制板在做的事：喚醒、交握、上鎖、等車子接觸器接通才送電，充電中照 BMS 的要求輸出，結束時先降電流再斷電。<strong>改的是充電器，車子和電池都不動。</strong></p>
+  <div class="btns">
+    <a class="btn primary" href="controllers.html">看控制盒</a>
+    <a class="btn ghost" href="retrofit.html">原廠充電器改裝</a>
+    <a class="btn ghost" href="charge-safety.html">充電安全</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot">
+      <a href="index.html">首頁</a><a href="retrofit.html">充電器改裝</a><a href="controllers.html">控制盒</a><a href="basic.html">基礎款</a><a href="board.html">高階款</a><a href="shop.html">配件</a><a href="price.html">線上填單</a><a href="faq.html">常見問題</a><a href="charger-broken.html">充電器壞掉怎麼辦</a><a href="charge-safety.html">充電安全</a><a href="app.html">App 與遠端監控</a><a href="manual/">說明書</a><a href="lab.html">研究中</a>
+    </nav>
+    <div>© 2026 海龜電能・新北中和・線上接單</div>
+    <div class="fine">「海龜電能」名稱與烏龜標誌為本工作室所有，請勿未經同意使用。</div>
+    <div class="fine">本站使用 Google Analytics（會用到 cookie）統計瀏覽人數與來源，不會取得你的姓名、電話等個人資料；填單內容也不會送出。</div>
+  </div>
+</footer>
+
+<script src="site.js?v=20261203d"></script>
+</body>
+</html>
