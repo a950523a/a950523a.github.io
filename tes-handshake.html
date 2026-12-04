@@ -7,13 +7,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TES 充電交握是什麼？插槍後為什麼要等幾秒才「喀」一聲開始充｜海龜電能</title>
-<meta name="description" content="iE125、勁炫125 插上 TES 充電槍後，為什麼要等幾秒、聽到「喀」一聲才開始充電？用充電器和機車的一段對話，白話說明 TES 交握：先叫醒、講好條件、上鎖接通、照電池的要求充、充飽先降電再斷開。">
+<meta name="description" content="iE125、勁炫125 插上 TES 充電槍後，為什麼要等幾秒、聽到「喀」一聲才開始充電？用五個步驟說明 TES 交握：喚醒機車、交換條件、上鎖接通、依電池需求充電、充飽後先降電流再斷開。">
 <link rel="canonical" href="https://a950523a.github.io/tes-handshake.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="海龜電能">
 <meta property="og:title" content="TES 充電交握是什麼？插槍後為什麼要等幾秒才「喀」一聲開始充｜海龜電能">
-<meta property="og:description" content="用充電器和機車的一段對話，白話說明 TES 交握：先叫醒、講好條件、上鎖接通、照電池的要求充、充飽先降電再斷開。">
+<meta property="og:description" content="用五個步驟說明 TES 交握：喚醒機車、交換條件、上鎖接通、依電池需求充電、充飽後先降電流再斷開。">
 <meta property="og:url" content="https://a950523a.github.io/tes-handshake.html">
 <meta property="og:image" content="https://a950523a.github.io/img/charger-360w-retrofit.jpg">
 <meta name="theme-color" content="#0f766e">
@@ -33,28 +33,19 @@
 .fig .talk{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-dasharray:7 6}
 .fig .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
 .fig .curve{stroke:var(--accent);stroke-width:4;fill:none;stroke-linecap:round}
-.stage{margin:26px 0 8px;font-size:18px}
-.stage span{display:inline-block;min-width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);text-align:center;margin-right:8px;font-size:15px}
-.chat{display:flex;flex-direction:column;gap:8px;margin:8px 0}
-.msg{max-width:86%;padding:9px 14px;border-radius:16px;line-height:1.55}
-.msg b{display:block;font-size:13px;margin-bottom:2px}
-.msg.c{align-self:flex-start;background:var(--accent-soft);border-bottom-left-radius:4px}
-.msg.c b{color:var(--accent)}
-.msg.v{align-self:flex-end;background:var(--warn-soft);border-bottom-right-radius:4px}
-.msg.v b{color:var(--warn)}
-.ev{align-self:center;font-size:14px;color:var(--muted);padding:2px 10px;border:1px dashed var(--line);border-radius:999px}
-.plain{color:var(--muted);font-size:15px;margin:6px 0 0}
 details.deep{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:16px 0}
 details.deep summary{cursor:pointer;font-weight:600}
+ul.steps li h3{margin:0 0 4px}
+ul.steps li p{margin:6px 0}
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"TES 充電的交握是什麼？","acceptedAnswer":{"@type":"Answer","text":"交握就是充電器和機車在送電之前先「對話」：充電器先把機車叫醒，機車說出電池要多少電、能充到多高，充電器確認自己給得了，把充電槍鎖好，機車才接通充電座後面的開關，開始充電。充電過程中機車會一直告訴充電器現在要多少電，充飽了也是機車說停。"}},
-    {"@type":"Question","name":"插上 TES 充電槍後為什麼要等幾秒才開始充？","acceptedAnswer":{"@type":"Answer","text":"這幾秒就是交握的時間：叫醒機車、交換條件、上鎖、機車接通開關（聽到「喀」一聲）。每一步都確認過才會送電，所以不會一插上就有電。"}},
-    {"@type":"Question","name":"TES 充電是誰決定什麼時候停？","acceptedAnswer":{"@type":"Answer","text":"機車的電池管理系統決定。充飽時機車會說停，充電器先把電流降到零再斷開，機車也斷開自己的開關，最後充電器才解鎖讓你拔槍。過程中任何一方覺得不對，都可以隨時喊停。"}}
+    {"@type":"Question","name":"TES 充電的交握是什麼？","acceptedAnswer":{"@type":"Answer","text":"交握是充電器和機車在送電之前的互相確認：充電器先喚醒機車，機車告知電池需要的電壓與電流，充電器確認自己能提供，並把充電槍鎖好，機車才接通充電座後面的開關，開始充電。充電過程中電流由機車的電池管理系統決定，充飽時也由機車要求停止。"}},
+    {"@type":"Question","name":"插上 TES 充電槍後為什麼要等幾秒才開始充？","acceptedAnswer":{"@type":"Answer","text":"這幾秒就是交握的時間：喚醒機車、交換條件、上鎖、機車接通開關（聽到「喀」一聲）。每一步都確認過才會送電，所以不會一插上就有電。"}},
+    {"@type":"Question","name":"TES 充電是誰決定什麼時候停？","acceptedAnswer":{"@type":"Answer","text":"由機車的電池管理系統決定。充飽時機車會要求停止，充電器先把電流降到零再斷開，機車也斷開自己的開關，最後充電器才解鎖。過程中任何一方發現異常，都可以隨時要求停止。"}}
   ]
 }
 </script>
@@ -89,11 +80,11 @@ details.deep summary{cursor:pointer;font-weight:600}
 
 <section id="intro">
   <h2>TES 充電交握是什麼？</h2>
-  <p>iE125、勁炫125 插上 TES 充電槍之後，不會馬上有電，要等幾秒、聽到「喀」一聲才開始充。這幾秒裡，充電器和機車其實在<strong>對話</strong>——這段對話就叫「交握」。</p>
-  <p>簡單說：<strong>先講好、再送電。</strong>機車沒點頭，充電器一滴電都不會送。</p>
+  <p>iE125、勁炫125 插上 TES 充電槍之後，不會馬上開始充電，而是要等幾秒、聽到「喀」一聲才開始。這幾秒裡，充電器和機車正在互相確認：電池需要多少電、充電器給不給得了、充電槍有沒有插好鎖好。這個過程就叫做<strong>交握</strong>。</p>
+  <p>重點只有一句：<strong>先確認，再送電。</strong>機車沒有同意之前，充電器不會送出任何電。</p>
 
   <figure class="fig">
-    <svg viewBox="0 0 360 215" role="img" aria-label="充電器和機車之間有兩種線：粗的送電，細的對話；機車裡的開關平常是斷開的">
+    <svg viewBox="0 0 360 215" role="img" aria-label="充電器和機車之間有兩種線：粗的送電，細的傳資料；機車裡的開關平常是斷開的">
       <rect class="box" x="6" y="34" width="96" height="96" rx="14"/>
       <text class="t" x="54" y="80" text-anchor="middle">充電器</text>
       <text class="m" x="54" y="102" text-anchor="middle" style="font-size:12px">控制盒＋電源</text>
@@ -111,88 +102,71 @@ details.deep summary{cursor:pointer;font-weight:600}
       <path class="talk" d="M102 112 L262 112"/>
       <path d="M112 105 L102 112 L112 119" class="ln" style="stroke:var(--accent);stroke-width:2.5"/>
       <path d="M252 105 L262 112 L252 119" class="ln" style="stroke:var(--accent);stroke-width:2.5"/>
-      <text class="a" x="180" y="140" text-anchor="middle" style="font-size:17px">對話</text>
+      <text class="a" x="180" y="140" text-anchor="middle" style="font-size:17px">傳資料</text>
     </svg>
-    <figcaption>粗線送電、細線對話。機車裡的開關平常是斷開的，講好了才接通。</figcaption>
+    <figcaption>粗線負責送電，細線負責傳資料。機車裡的開關平常是斷開的，確認完成才會接通。</figcaption>
   </figure>
 </section>
 
 <section id="talk">
-  <h2>插槍之後，它們說了什麼</h2>
-  <p>把那幾秒翻成白話，大概是這樣：</p>
+  <h2>插槍之後的五個步驟</h2>
+  <ul class="steps">
+    <li>
+      <h3>叫醒機車</h3>
+      <p>機車停著的時候，充電相關的電路是關閉的。充電器先送出一個微弱的喚醒訊號，機車醒來後回報「充電槍已插好」，接著開始透過訊號線傳送資料。</p>
+    </li>
+    <li>
+      <h3>交換條件</h3>
+      <p>機車告訴充電器：電池目前的電量、最高能充到多少電壓、現在需要多少電流。充電器則回報自己能提供的電壓和電流。</p>
+      <p>如果充電器給不到機車需要的電壓，流程就停在這一步，不會送電。</p>
+    </li>
+    <li>
+      <h3>上鎖、接通（喀）</h3>
+      <p>條件確認後，充電器先把充電槍鎖住，再通知機車可以接通。機車接著閉合充電座後面的開關，也就是聽到的那聲「喀」。充電器確認機車已經接通，才開始送電。</p>
+      <p>因為是這個順序，<strong>充電座平常是不帶電的</strong>。</p>
+    </li>
+    <li>
+      <h3>依電池的需求充電</h3>
+      <p>充電過程中，雙方每 0.1 秒交換一次資料。要充多少電流，由機車的電池管理系統（BMS）決定，充電器照著調整；快充滿時，BMS 會逐步把電流降低。</p>
+      <figure class="fig">
+        <svg viewBox="0 0 360 190" role="img" aria-label="充電電流隨時間的變化：前面維持 10 安培，快充滿時機車要求慢慢降低">
+          <path class="ln" d="M44 20 L44 150 L350 150"/>
+          <text class="m" x="38" y="50" text-anchor="end">10 A</text>
+          <text class="m" x="38" y="155" text-anchor="end">0</text>
+          <text class="m" x="196" y="178" text-anchor="middle">時間 →</text>
+          <path class="curve" d="M46 46 L220 46 C 260 46, 280 110, 318 132 L344 148"/>
+          <text class="t" x="132" y="36" text-anchor="middle" style="font-size:15px">依 BMS 要求</text>
+          <text class="w" x="232" y="92" text-anchor="middle" style="font-size:15px">接近充滿</text>
+          <text class="w" x="232" y="112" text-anchor="middle" style="font-size:15px">逐步降低</text>
+        </svg>
+        <figcaption>充電電流不是固定的：接近充滿時，BMS 會逐步降低電流，對電池比較溫和。</figcaption>
+      </figure>
+    </li>
+    <li>
+      <h3>充飽、結束</h3>
+      <p>BMS 判斷充飽後會要求停止。充電器先把電流降到零、再斷開輸出，機車也斷開自己的開關；確認兩邊都斷開後，充電器才解鎖，這時就可以拔槍了。</p>
+      <p>先降電流再斷開，是為了避免開關在有電流的狀態下拉開、產生火花。</p>
+    </li>
+  </ul>
 
-  <h3 class="stage"><span>1</span>叫醒</h3>
-  <div class="chat">
-    <div class="msg c"><b>充電器</b>醒醒，要充電了。（送一點點小電把機車叫醒）</div>
-    <div class="msg v"><b>機車</b>醒了，槍有插好。</div>
-  </div>
-  <p class="plain">停著的機車是在睡覺的，要先叫醒它才能開始對話。</p>
 
-  <h3 class="stage"><span>2</span>先講好條件</h3>
-  <div class="chat">
-    <div class="msg v"><b>機車</b>我的電池最高只能充到這麼多伏，現在想要 10 安培，電量剩 72%。我準備好了。</div>
-    <div class="msg c"><b>充電器</b>我最多可以給到這樣，你要的我給得了。</div>
-  </div>
-  <p class="plain">如果機車要的，充電器給不了，對話就在這裡結束，不會送電。</p>
-
-  <h3 class="stage"><span>3</span>上鎖、接通</h3>
-  <div class="chat">
-    <div class="msg c"><b>充電器</b>槍已經鎖好了，你可以接通了。</div>
-    <div class="ev">喀！</div>
-    <div class="msg v"><b>機車</b>開關接好了。</div>
-    <div class="msg c"><b>充電器</b>收到，開始送電。</div>
-  </div>
-  <p class="plain">「喀」就是機車接通充電座後面那個開關的聲音。<strong>機車先接好、充電器確認之後才送電</strong>，所以充電座平常是不帶電的。</p>
-
-  <h3 class="stage"><span>4</span>充電中</h3>
-  <div class="chat">
-    <div class="msg v"><b>機車</b>現在要 10 安培。</div>
-    <div class="msg c"><b>充電器</b>好，給你 10 安培。</div>
-    <div class="msg v"><b>機車</b>快滿了，降到 3 安培就好。</div>
-    <div class="msg c"><b>充電器</b>好，降下來了。</div>
-  </div>
-  <p class="plain">充電的時候它們每 0.1 秒就講一次話。要多少電，是機車裡管電池的那顆腦袋（電池管理系統）決定的，充電器只是照做。</p>
-
-  <figure class="fig">
-    <svg viewBox="0 0 360 190" role="img" aria-label="充電電流隨時間的變化：前面維持 10 安培，快充滿時機車要求慢慢降低">
-      <path class="ln" d="M44 20 L44 150 L350 150"/>
-      <text class="m" x="38" y="50" text-anchor="end">10 A</text>
-      <text class="m" x="38" y="155" text-anchor="end">0</text>
-      <text class="m" x="196" y="178" text-anchor="middle">時間 →</text>
-      <path class="curve" d="M46 46 L220 46 C 260 46, 280 110, 318 132 L344 148"/>
-      <text class="t" x="132" y="36" text-anchor="middle" style="font-size:15px">照機車要的給</text>
-      <text class="w" x="232" y="92" text-anchor="middle" style="font-size:15px">快滿了</text>
-      <text class="w" x="232" y="112" text-anchor="middle" style="font-size:15px">慢一點</text>
-    </svg>
-    <figcaption>電流不是固定的：快充滿時機車會自己要求慢慢降，對電池比較溫和。</figcaption>
-  </figure>
-
-  <h3 class="stage"><span>5</span>充飽了</h3>
-  <div class="chat">
-    <div class="msg v"><b>機車</b>滿了，停。</div>
-    <div class="msg c"><b>充電器</b>先把電流降到零……好，我這邊斷開了。</div>
-    <div class="msg v"><b>機車</b>我的開關也斷開了。</div>
-    <div class="msg c"><b>充電器</b>解鎖，可以拔槍了。</div>
-  </div>
-  <p class="plain">一定是<strong>先把電降下來、再斷開</strong>，開關才不會帶著電流硬拉開、打出火花。</p>
-
-  <p>實際看一次（開聲音）：按下開始、等幾秒、「喀」一聲，儀表就顯示充電中。</p>
+  <p>實際看一次（請開聲音）：按下開始、等待幾秒、「喀」一聲，儀表顯示充電中。</p>
   <div class="video portrait"><iframe src="https://www.youtube-nocookie.com/embed/k3MYI-wskLg" title="TES 充電實拍：交握完成「喀」一聲才開始充電" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 </section>
 
 <section id="why">
   <h2>為什麼要這麼麻煩？</h2>
   <ul>
-    <li><strong>充電座平常不帶電：</strong>開關要等講好才接通，手指、雨水碰到充電座也不會觸電。</li>
-    <li><strong>電池自己決定怎麼充：</strong>充多快、充到哪裡停，都是最了解電池的那顆腦袋在管，不會過充。</li>
-    <li><strong>不對勁隨時喊停：</strong>只要任何一方覺得有問題——電池太熱、電壓不對、槍鬆了——都可以馬上喊停，另一方立刻斷電。</li>
+    <li><strong>充電座平常不帶電：</strong>開關要等確認完成才接通，手指或雨水碰到充電座也不會觸電。</li>
+    <li><strong>由電池決定怎麼充：</strong>充多快、充到哪裡停，都由最了解電池狀態的 BMS 決定，不會過充。</li>
+    <li><strong>異常時立即停止：</strong>電池過熱、電壓異常、充電槍鬆脫，任何一方發現問題都可以要求停止，另一方會立刻斷電。</li>
   </ul>
-  <p>反過來說，一插上就有電、儀表沒反應的充電方式，就是沒有經過這段對話。怎麼分辨，看<a href="charge-safety.html">充電安全與 10 秒分辨法</a>。</p>
+  <p>反過來說，一插上就有電、儀表卻沒有反應的充電方式，就是沒有經過交握。怎麼分辨，看<a href="charge-safety.html">充電安全與 10 秒分辨法</a>。</p>
 </section>
 
 <details class="deep" id="frames">
   <summary>給想深入了解的人：實際的訊息與規範</summary>
-  <p>這套流程定義在台灣電動機車直流充電規範 <strong>TES-0D-02-01</strong>。上面說的「細線」是 CAN Bus，「叫醒」和「槍有插好」各有一根訊號腳。對話一共用到六種訊息：</p>
+  <p>這套流程定義在台灣電動機車直流充電規範 <strong>TES-0D-02-01</strong>。上面說的「細線」是 CAN Bus，喚醒訊號和「充電槍已插好」各有一根訊號腳。整個過程一共用到六種訊息：</p>
   <table class="price">
     <thead><tr><th>ID</th><th style="white-space:nowrap">來源</th><th>內容</th></tr></thead>
     <tbody>
@@ -209,7 +183,7 @@ details.deep summary{cursor:pointer;font-weight:600}
 
 <section id="ours">
   <h2>海龜電能的控制盒</h2>
-  <p>上面這整段對話，就是我的控制盒在做的事。<strong>改的是充電器，機車和電池都不動</strong>，充電的方式跟原廠一樣：講好了才送電，機車說停就停。</p>
+  <p>上面這五個步驟，就是我的控制盒在做的事。<strong>改的是充電器，機車和電池都不動</strong>，充電方式和原廠相同：確認完成才送電，由機車決定何時停止。</p>
   <div class="btns">
     <a class="btn primary" href="controllers.html">看控制盒</a>
     <a class="btn ghost" href="retrofit.html">原廠充電器改裝</a>
