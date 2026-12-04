@@ -52,6 +52,7 @@
     rows.push([BOX_NAME[val("box")] + "控制盒" + (plan === "xt90" ? "（XT90 版）" : ""), nt(box)]); fixed += box;
     if (plan === "retrofit") { rows.push(["鑽孔費", nt(300)]); fixed += 300; }
     ADDONS.forEach(function (a) { if (document.getElementById(a[0]).checked) { rows.push([a[1], nt(a[2])]); fixed += a[2]; } });
+    if (isStore() && val("pay") === "famistore") { rows.push(["寄回運費（好賣+）", nt(60)]); fixed += 60; }
     var buy = val("psu") === "buy";
     rows.splice(1, 0, buy ? ["主電源（代購）", "約 " + nt(PSU_LO) + "～" + PSU_HI.toLocaleString("en-US")] : ["主電源（自備）", nt(0)]);
     var total = buy ? "約 " + nt(fixed + PSU_LO) + "～" + (fixed + PSU_HI).toLocaleString("en-US") : nt(fixed);
@@ -69,7 +70,7 @@
       if (el.textContent && el.textContent !== r.total) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
       el.textContent = r.total;
     });
-    document.getElementById("sumNote").textContent = (r.buy ? "電源依匯率，確認訂單時報實價。" : "") + (val("ship") === "店到店寄送" && val("pay") === "famistore" ? "另加寄回運費 NT$60。" : "") + (val("ship") === "店到店寄送" ? "原廠充電器寄來的運費自付。" : "");
+    document.getElementById("sumNote").textContent = (r.buy ? "電源依匯率，確認訂單時報實價。" : "") + (val("ship") === "店到店寄送" ? "原廠充電器寄來的運費自付。" : "");
   }
   form.addEventListener("change", syncOrderFields);
   // 從版本介紹點「選這款」進來時帶 ?box=，先幫客人選好
