@@ -72,6 +72,10 @@
     document.getElementById("sumNote").textContent = (r.buy ? "電源依匯率，確認訂單時報實價。" : "") + (val("ship") === "店到店寄送" && val("pay") === "famistore" ? "另加寄回運費 NT$60。" : "") + (val("ship") === "店到店寄送" ? "原廠充電器寄來的運費自付。" : "");
   }
   form.addEventListener("change", syncOrderFields);
+  // 從版本介紹點「選這款」進來時帶 ?box=，先幫客人選好
+  var qBox = new URLSearchParams(location.search).get("box");
+  var qEl = qBox && BOX_NAME[qBox] && form.querySelector('input[name="box"][value="' + qBox + '"]');
+  if (qEl) qEl.checked = true;
   syncOrderFields();
   // 步驟捲到畫面裡時淡入（沒有 IntersectionObserver 或偏好減少動態就不做）
   if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
