@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261203d">
+<link rel="stylesheet" href="style.css?v=20261204a">
 </head>
 <body>
 
@@ -27,11 +27,11 @@
   <div class="wrap">
     <a class="brand" href="index.html"><picture><source srcset="img/logo-icon-dark.png" media="(prefers-color-scheme: dark)"><img src="img/logo-icon.png" width="36" height="32" alt=""></picture>海龜電能</a>
     <nav>
-      <a aria-current="true" href="retrofit.html">改裝</a>
+      <a href="retrofit.html">改裝</a>
       <a href="controllers.html">控制盒</a>
       <a href="shop.html">配件</a>
       <a href="help.html">說明</a>
-      <a class="opt2" href="index.html#contact">聯絡</a>
+      <a class="order" aria-current="page" href="price.html#order">下單</a>
     </nav>
   </div>
 </header>
@@ -67,7 +67,7 @@
 
 <section id="order">
   <h2>線上填單</h2>
-  <p>點選你要的組合，下面會即時算出預估金額。填完會產生一組<strong>單號</strong>和一段訂單內容，複製後到 Facebook 粉專私訊貼給我，我會回覆電源實價與交貨時間。之後保固、維修都用這組單號查詢，請自己留一份。</p>
+  <p>點選你要的組合，下面會即時算出預估金額。填完會產生一組<strong>單號</strong>和一段訂單內容，複製後到 Facebook 粉專私訊貼給我，我會回覆電源實價和寄件方式（之後怎麼走，看<a href="#flow">從填單到收到</a>）。之後保固、維修都用這組單號查詢，請自己留一份。</p>
   <form class="order" id="orderForm" novalidate>
     <fieldset class="step">
       <legend><b>1</b>怎麼接到電源</legend>
@@ -189,6 +189,18 @@
     <div class="msg" id="copyMsg" aria-live="polite"></div>
     <p class="fine">Messenger 打不開的話，請到 <a href="https://www.facebook.com/profile.php?id=61582382523577" target="_blank" rel="noopener">海龜電能粉專</a> 按「發送訊息」，再貼上訂單內容。</p>
   </div>
+</section>
+
+<section id="flow">
+  <h2>從填單到收到</h2>
+  <ul class="steps">
+    <li><b>填單、私訊貼單號</b><br>填完上面的表單，把訂單內容私訊給粉專。</li>
+    <li><b>我回覆確認</b><br>確認你的情況能改，回報電源實價和預估合計，並私訊告訴你原廠充電器寄到哪裡、怎麼寄。訂單到這一步才算成立。</li>
+    <li><b>寄出原廠充電器</b><br>寄來的運費由你負擔；選面交就約時間帶來。改裝（鎖在電源上）又自備電源的，電源也要一起寄來。</li>
+    <li><b>改裝</b><br>通常收到後一個工作天內完工。代購電源還沒到、手邊缺料，或我這陣子比較忙，就會久一點，我會先私訊告訴你大概要多久。</li>
+    <li><b>完工、付款</b><br>完工後私訊通知你，這時才付款，不用先付：轉帳的話收到款項就寄回；選好賣+就在好賣+下單、取貨時付款；面交當面付現。</li>
+    <li><b>收到、開始保固</b><br>保固從交付日起算，之後保固、維修都用同一組單號。</li>
+  </ul>
 </section>
 
 <section id="pay">

@@ -218,3 +218,13 @@ form.order.anim .step.in{opacity:1;transform:none}
   .choice:has(input:checked),.choice.pc:has(input:checked) .pic{transform:none}
   .choice:has(input:checked)::after,.bump,.sum-rows div,#shipInfo:not([hidden]),#oHeardOtherWrap:not([hidden]),.order-out:not([hidden]){animation:none}
 }
+/* 導覽「下單」與首頁下單三步驟（2026-12-04） */
+nav a.order{color:var(--accent);font-weight:600}
+.howto{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 20px}
+.howto h2{margin:0 0 4px;font-size:clamp(20px,5vw,24px)}
+.howto ul.steps{margin:6px 0 12px}
+.howto ul.steps li{margin:8px 0}
+.howto ul.steps b{display:block}
+.howto ul.steps span{color:var(--muted);font-size:15px}
+.howto .btns{margin:0}
+.howto .fine{color:var(--muted);font-size:14px;margin:10px 0 0}
