@@ -7,13 +7,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TES 充電交握是什麼？插槍後為什麼要等幾秒才「喀」一聲開始充｜海龜電能</title>
-<meta name="description" content="iE125、勁炫125 插上 TES 充電槍後，為什麼要等幾秒、聽到「喀」一聲才開始充電？用五個步驟說明 TES 交握：喚醒機車、交換條件、上鎖接通、依電池需求充電、充飽後先降電流再斷開。">
+<meta name="description" content="iE125、勁炫125 插上 TES 充電槍後，為什麼要等幾秒、聽到「喀」一聲才開始充電？用五個步驟說明 TES 交握：喚醒機車、交換條件、上鎖接通、依電池需求充電、充飽後先降電流再斷開，以及這樣設計如何讓同一個接口相容不同規格的車，同時確保安全。">
 <link rel="canonical" href="https://a950523a.github.io/tes-handshake.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="海龜電能">
 <meta property="og:title" content="TES 充電交握是什麼？插槍後為什麼要等幾秒才「喀」一聲開始充｜海龜電能">
-<meta property="og:description" content="用五個步驟說明 TES 交握：喚醒機車、交換條件、上鎖接通、依電池需求充電、充飽後先降電流再斷開。">
+<meta property="og:description" content="用五個步驟說明 TES 交握：喚醒機車、交換條件、上鎖接通、依電池需求充電、充飽後先降電流再斷開，以及這樣設計如何讓同一個接口相容不同規格的車，同時確保安全。">
 <meta property="og:url" content="https://a950523a.github.io/tes-handshake.html">
 <meta property="og:image" content="https://a950523a.github.io/img/charger-360w-retrofit.jpg">
 <meta name="theme-color" content="#0f766e">
@@ -44,6 +44,7 @@ ul.steps li p{margin:6px 0}
   "@type": "FAQPage",
   "mainEntity": [
     {"@type":"Question","name":"TES 充電的交握是什麼？","acceptedAnswer":{"@type":"Answer","text":"交握是充電器和機車在送電之前的互相確認：充電器先喚醒機車，機車告知電池需要的電壓與電流，充電器確認自己能提供，並把充電槍鎖好，機車才接通充電座後面的開關，開始充電。充電過程中電流由機車的電池管理系統決定，充飽時也由機車要求停止。"}},
+    {"@type":"Question","name":"TES 充電為什麼要先交握？","acceptedAnswer":{"@type":"Answer","text":"因為不同車款的電池電壓、能承受的電流都不一樣。交握讓機車先告訴充電器自己需要什麼，充電器再依照要求輸出，所以同一個接口、同一台充電器能替電池規格不同的車充電。同時，每一步都要雙方確認才送電：充電器給不了就不充、充電座平常不帶電，充電速度與何時停止由電池管理系統決定，任何一方發現異常都能立刻停止。"}},
     {"@type":"Question","name":"插上 TES 充電槍後為什麼要等幾秒才開始充？","acceptedAnswer":{"@type":"Answer","text":"這幾秒就是交握的時間：喚醒機車、交換條件、上鎖、機車接通開關（聽到「喀」一聲）。每一步都確認過才會送電，所以不會一插上就有電。"}},
     {"@type":"Question","name":"TES 充電是誰決定什麼時候停？","acceptedAnswer":{"@type":"Answer","text":"由機車的電池管理系統決定。充飽時機車會要求停止，充電器先把電流降到零再斷開，機車也斷開自己的開關，最後充電器才解鎖。過程中任何一方發現異常，都可以隨時要求停止。"}}
   ]
@@ -81,7 +82,7 @@ ul.steps li p{margin:6px 0}
 <section id="intro">
   <h2>TES 充電交握是什麼？</h2>
   <p>iE125、勁炫125 插上 TES 充電槍之後，不會馬上開始充電，而是要等幾秒、聽到「喀」一聲才開始。這幾秒裡，充電器和機車正在互相確認：電池需要多少電、充電器給不給得了、充電槍有沒有插好鎖好。這個過程就叫做<strong>交握</strong>。</p>
-  <p>重點只有一句：<strong>先確認，再送電。</strong>機車沒有同意之前，充電器不會送出任何電。</p>
+  <p>重點只有一句：<strong>先確認，再送電。</strong>機車沒有同意之前，充電器不會送出任何電。這樣的設計讓同一個接口能相容不同規格的車，同時確保充電安全。</p>
 
   <figure class="fig">
     <svg viewBox="0 0 360 215" role="img" aria-label="充電器和機車之間有兩種線：粗的送電，細的傳資料；機車裡的開關平常是斷開的">
@@ -118,7 +119,7 @@ ul.steps li p{margin:6px 0}
     <li>
       <h3>交換條件</h3>
       <p>機車告訴充電器：電池目前的電量、最高能充到多少電壓、現在需要多少電流。充電器則回報自己能提供的電壓和電流。</p>
-      <p>如果充電器給不到機車需要的電壓，流程就停在這一步，不會送電。</p>
+      <p>因為條件是由機車提出的，充電器不需要事先知道接上的是哪一台車。如果充電器給不到機車需要的電壓，流程就停在這一步，不會送電。</p>
     </li>
     <li>
       <h3>上鎖、接通（喀）</h3>
@@ -155,8 +156,30 @@ ul.steps li p{margin:6px 0}
 </section>
 
 <section id="why">
-  <h2>為什麼要這麼麻煩？</h2>
+  <h2>為什麼要這樣設計？</h2>
+  <p>交握的設計同時解決兩件事：<strong>讓單一接口相容不同規格的車輛，並且確保充電安全。</strong></p>
+  <h3>同一個接口，可以充不同的車</h3>
+  <p>不同車款的電池，電壓和能承受的電流都不一樣。如果充電器只會輸出固定的電壓，就只能充某一種車。</p>
+  <p>交握把這件事反過來：<strong>由機車告訴充電器自己需要什麼</strong>，充電器再依照要求輸出。只要在充電器能提供的範圍內，同一個接口、同一台充電器，就能替電池規格不同的車充電。這也是 TES 制定成共通規範的用意：不同車款可以共用同一套充電設備。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 360 205" role="img" aria-label="同一台充電器接上電池電壓不同的兩種車款，各自依車輛告知的需求輸出">
+      <rect class="box" x="6" y="62" width="92" height="80" rx="14"/>
+      <text class="t" x="52" y="108" text-anchor="middle">充電器</text>
+      <path class="talk" d="M98 88 L240 52" style="stroke-dasharray:none;stroke-width:3"/>
+      <path class="talk" d="M98 116 L240 152" style="stroke-dasharray:none;stroke-width:3"/>
+      <text class="m" x="168" y="56" text-anchor="middle" transform="rotate(-14 168 56)">需要較低電壓</text>
+      <text class="m" x="168" y="160" text-anchor="middle" transform="rotate(14 168 160)">需要較高電壓</text>
+      <g transform="translate(103,-22) scale(0.55)"><path class="car" d="M262 150 L272 104 Q275 94 286 94 L318 94 L326 72 L344 72 Q352 72 352 82 L356 150 Z"/><circle class="car" cx="278" cy="160" r="18"/><circle class="car" cx="338" cy="160" r="18"/></g>
+      <g transform="translate(103,82) scale(0.55)"><path class="car" d="M262 150 L272 104 Q275 94 286 94 L318 94 L326 72 L344 72 Q352 72 352 82 L356 150 Z"/><circle class="car" cx="278" cy="160" r="18"/><circle class="car" cx="338" cy="160" r="18"/></g>
+      <text class="t" x="333" y="50" text-anchor="middle" style="font-size:15px">車款 A</text>
+      <text class="t" x="333" y="154" text-anchor="middle" style="font-size:15px">車款 B</text>
+    </svg>
+    <figcaption>同一台充電器，依照每台車告知的需求輸出。</figcaption>
+  </figure>
+  <h3>相容，但不冒險</h3>
+  <p>能接不同的車，不代表什麼車都硬充。每一步都要雙方確認過，任何一個條件不符合就不會送電：</p>
   <ul>
+    <li><strong>給不了就不充：</strong>充電器提供不了機車要求的電壓，就不會開始充電；充電中輸出電壓超過機車設定的上限，也會立刻停止。</li>
     <li><strong>充電座平常不帶電：</strong>開關要等確認完成才接通，手指或雨水碰到充電座也不會觸電。</li>
     <li><strong>由電池決定怎麼充：</strong>充多快、充到哪裡停，都由最了解電池狀態的 BMS 決定，不會過充。</li>
     <li><strong>異常時立即停止：</strong>電池過熱、電壓異常、充電槍鬆脫，任何一方發現問題都可以要求停止，另一方會立刻斷電。</li>
