@@ -108,7 +108,8 @@
     lines.push("控制盒：" + BOX_NAME[val("box")] + " " + boxPrice(val("box")));
     lines.push(
       "主電源：" + PSU[val("psu")] + (val("psu") === "own" ? (val("plan") === "retrofit" ? "（需確認是指定型號，會附型號或照片）" : "（會附型號或照片）") : ""),
-      "原廠充電器：" + val("charger") + (document.getElementById("chargerBroken").checked ? "（電源板已燒掉，充電槍完好）" : ""));
+      "原廠充電器：" + val("charger") + (document.getElementById("chargerBroken").checked ? "（電源板已燒掉，充電槍完好）" : ""),
+      "拆下的零件：" + (val("keepParts") === "discard" ? "不用寄回，交給海龜電能處理" : "寄回給我"));
     lines.push("交貨方式：" + val("ship"), "付款方式：" + PAY[val("pay")]);
     if (document.getElementById("addGunHolder").checked) lines.push("加購：TES 充電槍掛座 NT$200");
     if (document.getElementById("addSensor").checked) lines.push("加購：iE125／勁炫125 輪速感應器 NT$500");
