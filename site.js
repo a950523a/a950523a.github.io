@@ -33,7 +33,7 @@
   // 控制盒兩種方案都要選；價格跟著方案變
   function syncOrderFields() {
     Array.prototype.forEach.call(form.querySelectorAll("[data-box]"), function (el) { el.textContent = boxPrice(el.getAttribute("data-box")); });
-    document.getElementById("ownHint").textContent = val("plan") === "retrofit" ? "要鑽孔，一定要是我指定的那款，先私訊確認型號" : "輸出是 XT90 接頭就能用，私訊附照片";
+    document.getElementById("ownHint").textContent = val("plan") === "retrofit" ? "要鑽孔，一定要是我指定的那款，先私訊確認型號" : "輸出是 XT90 接頭就能用（沒有可加焊，NT$200），私訊附照片";
     renderSum();
     shipInfo.hidden = !isStore();
     heardWrap.hidden = heardEl.value !== "other";
