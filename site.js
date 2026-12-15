@@ -1,4 +1,4 @@
-// 海龜電能網站共用程式：線上填單直寫後台＋Email通知（price.html）、現貨狀態（shop.html）
+// 海龜電能網站共用程式：線上填單直寫後台＋自動報價＋工單查詢（price.html）、現貨狀態（shop.html / price.html）
 var TURTLE_FIREBASE_CONFIG = {
   apiKey: "AIzaSyCKaSHgOAF6_SJzLI7HdCUZFIbbQk2ta48",
   authDomain: "turtlepower-admin.firebaseapp.com",
@@ -7,7 +7,6 @@ var TURTLE_FIREBASE_CONFIG = {
   messagingSenderId: "823327940229",
   appId: "1:823327940229:web:a8e42e5e14550b5bab13ec"
 };
-// 填入部署好的 Google Apps Script 網頁應用程式網址（notify-apps-script.gs），即可在收到新填單時自動寄 Email 通知
 var NOTIFY_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx8AT553WiSLMCqSICGpOQuv4kR7iXa2jb1uHz62bYBt3xMa_DdvCfidYHdfrQcdt-ETw/exec";
 
 var fbDb = null;
@@ -18,6 +17,9 @@ try {
   }
 } catch (e) {}
 
+// 共用：主電源即時報價與填單後指引（由後台設定頁 public/config 同步）
+var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
+
 (function () {
   var form = document.getElementById("orderForm");
   if (!form) return;
@@ -25,11 +27,10 @@ try {
   var BOX_NAME = { hw: "高階款", basic: "基礎款", basicOled: "基礎款 OLED 版" };
   var BOX_PRICE = { retrofit: { hw: 3200, basic: 2000, basicOled: 2400 }, xt90: { hw: 3300, basic: 2100, basicOled: 2500 } };
   function boxPrice(k) { return "NT$" + BOX_PRICE[val("plan")][k].toLocaleString("en-US"); }
-  var PSU = { buy: "代購 1500 W 電源（請報價）", own: "自備電源" };
   var PAY = { transfer: "轉帳（寄回免運）", famistore: "好賣+下單（寄回運費 NT$60）", cash: "面交付現" };
   var PAY_HINT = {
-    transfer: "確認訂單後，我會主動聯繫您並提供轉帳帳號與實價。",
-    famistore: "確認訂單後，我會通知您在好賣+賣場下單、一起結帳。",
+    transfer: "完工後再付款，轉帳寄回免運。",
+    famistore: "完工後於好賣+賣場下單、全家取貨付款（運費 NT$60）。",
     cash: "面交時當面付清。"
   };
   function val(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
@@ -61,7 +62,9 @@ try {
 
   var PSU_LO = 2000, PSU_HI = 3000;
   var ADDONS = [["addGunHolder", "充電槍掛座", 200], ["addSensor", "輪速感應器", 500], ["addPlateLed", "牌照燈 LED", 50]];
-  function nt(n) { return "NT$" + n.toLocaleString("en-US"); }
+  function nt(n) { return "NT$" + Math.round(n).toLocaleString("en-US"); }
+  function hasExactPsu() { return typeof liveConfig.psuPrice === "number" && liveConfig.psuPrice > 0; }
+
   function sumParts() {
     var rows = [], fixed = 0, plan = val("plan");
     var box = BOX_PRICE[plan][val("box")];
@@ -70,10 +73,20 @@ try {
     ADDONS.forEach(function (a) { if (document.getElementById(a[0]).checked) { rows.push([a[1], nt(a[2])]); fixed += a[2]; } });
     if (isStore() && val("pay") === "famistore") { rows.push(["寄回運費（好賣+）", nt(60)]); fixed += 60; }
     var buy = val("psu") === "buy";
-    rows.splice(1, 0, buy ? ["主電源（代購）", "約 " + nt(PSU_LO) + "～" + PSU_HI.toLocaleString("en-US")] : ["主電源（自備）", nt(0)]);
-    var total = buy ? "約 " + nt(fixed + PSU_LO) + "～" + (fixed + PSU_HI).toLocaleString("en-US") : nt(fixed);
-    return { rows: rows, total: total, buy: buy, fixed: fixed };
+    var exactPsu = buy && hasExactPsu();
+    if (exactPsu) {
+      rows.splice(1, 0, ["1500 W 主電源（最新實價）", nt(liveConfig.psuPrice)]);
+      var exactTotal = fixed + liveConfig.psuPrice;
+      return { rows: rows, total: nt(exactTotal), buy: true, exact: true, exactTotal: exactTotal, fixed: fixed };
+    } else if (buy) {
+      rows.splice(1, 0, ["主電源（代購）", "約 " + nt(PSU_LO) + "～" + PSU_HI.toLocaleString("en-US")]);
+      return { rows: rows, total: "約 " + nt(fixed + PSU_LO) + "～" + (fixed + PSU_HI).toLocaleString("en-US"), buy: true, exact: false, exactTotal: null, fixed: fixed };
+    } else {
+      rows.splice(1, 0, ["主電源（自備）", nt(0)]);
+      return { rows: rows, total: nt(fixed), buy: false, exact: true, exactTotal: fixed, fixed: fixed };
+    }
   }
+
   function renderSum() {
     var r = sumParts(), box = document.getElementById("sumRows");
     box.textContent = "";
@@ -85,7 +98,30 @@ try {
       var el = document.getElementById(id);
       if (el) el.textContent = r.total;
     });
-    document.getElementById("sumNote").textContent = (r.buy ? "電源依匯率，確認訂單時報實價。" : "") + (val("ship") === "店到店寄送" ? "原廠充電器寄來的運費自付。" : "");
+    var noteParts = [];
+    if (r.buy && !r.exact) noteParts.push("電源依匯率，確認訂單時報實價。");
+    if (r.buy && r.exact) noteParts.push("已套用目前最新主電源實價。");
+    if (liveConfig.lead) noteParts.push("交期：" + liveConfig.lead);
+    if (val("ship") === "店到店寄送") noteParts.push("原廠充電器寄來的運費自付。");
+    document.getElementById("sumNote").textContent = noteParts.join(" ");
+  }
+
+  // 讀取後台設定的公開電源報價與交期指引
+  if (fbDb) {
+    fbDb.collection("public").doc("config").get().then(function (doc) {
+      if (!doc.exists) return;
+      var d = doc.data() || {};
+      if (typeof d.psuPrice === "number" && d.psuPrice > 0) {
+        liveConfig.psuPrice = d.psuPrice;
+        var lbl = document.getElementById("psuPriceLabel");
+        var hint = document.getElementById("psuHint");
+        if (lbl) lbl.textContent = nt(d.psuPrice);
+        if (hint) hint.textContent = "目前主電源實價 " + nt(d.psuPrice) + "（已直接計入總金額，不需另外私訊詢價）。";
+      }
+      if (d.lead) liveConfig.lead = String(d.lead);
+      if (d.shipGuide) liveConfig.shipGuide = String(d.shipGuide);
+      renderSum();
+    }).catch(function () {});
   }
 
   form.addEventListener("change", syncOrderFields);
@@ -107,7 +143,7 @@ try {
       if (!store) { err.textContent = "請填取件門市。"; storeEl.focus(); return; }
     }
     if (!name) { err.textContent = "請填稱呼，我才知道怎麼稱呼您。"; nameEl.focus(); return; }
-    if (!contact) { err.textContent = "請填聯絡方式（LINE ID、手機或 FB 名稱），我才能主動聯繫您確認訂單。"; if (contactEl) contactEl.focus(); return; }
+    if (!contact) { err.textContent = "請填聯絡方式（LINE ID、手機或 FB 名稱），方便後續通知。"; if (contactEl) contactEl.focus(); return; }
     err.textContent = "";
 
     var submitBtn = document.getElementById("submitOrderBtn");
@@ -116,6 +152,7 @@ try {
     var no = orderNo(), note = document.getElementById("oNote").value.trim();
     var heard = heardEl.value === "other" ? document.getElementById("oHeardOther").value.trim() : heardEl.value;
     var sum = sumParts();
+    var psuLabel = val("psu") === "buy" ? (hasExactPsu() ? "代購 1500 W 電源（" + nt(liveConfig.psuPrice) + "）" : "代購 1500 W 電源（請報價）") : "自備電源";
     var addons = [];
     if (document.getElementById("addGunHolder").checked) addons.push("TES 充電槍掛座 NT$200");
     if (document.getElementById("addSensor").checked) addons.push("iE125／勁炫125 輪速感應器 NT$500");
@@ -128,14 +165,14 @@ try {
       "聯絡方式：" + contact,
       "方案：" + PLAN[val("plan")],
       "控制盒：" + BOX_NAME[val("box")] + " " + boxPrice(val("box")),
-      "主電源：" + PSU[val("psu")],
+      "主電源：" + psuLabel,
       "原廠充電器：" + val("charger") + (document.getElementById("chargerBroken").checked ? "（電源板已燒掉，充電槍完好）" : ""),
       "拆下的零件：" + (val("keepParts") === "discard" ? "不用寄回，交給海龜電能處理" : "寄回給我"),
       "交貨方式：" + val("ship"),
       "付款方式：" + PAY[val("pay")]
     ];
     if (addons.length) lines.push("加購：" + addons.join("、"));
-    lines.push("預估合計：" + sum.total + (sum.buy ? "（電源待報價）" : ""));
+    lines.push((sum.exact ? "訂單合計：" : "預估合計：") + sum.total + (sum.buy && !sum.exact ? "（電源待報價）" : ""));
     if (isStore()) lines.push("收件人：" + recv, "收件手機：" + phone, "取件門市：" + store);
     if (heard) lines.push("從哪裡知道我們：" + heard);
     if (note) lines.push("備註：" + note);
@@ -147,10 +184,11 @@ try {
       "控制盒：" + BOX_NAME[val("box")] + " " + boxPrice(val("box")),
       "拆下零件：" + (val("keepParts") === "discard" ? "不用，交給海龜電能處理" : "留著，跟控制盒一起寄回"),
       addons.length ? "加購：" + addons.join("、") : "",
-      "預估合計：" + sum.total + (sum.buy ? "（電源待報價）" : ""),
+      (sum.exact ? "訂單合計：" : "預估合計：") + sum.total + (sum.buy && !sum.exact ? "（電源待報價）" : ""),
       note ? "客戶備註：" + note : ""
     ].filter(Boolean).join("\n");
 
+    var finalPrice = sum.exact ? sum.exactTotal : null;
     var customerDoc = {
       orderNo: no,
       source: "site",
@@ -161,7 +199,7 @@ try {
       status: "ordered",
       ordered: orderedYmd,
       delivered: "",
-      price: sum.buy ? null : sum.fixed,
+      price: finalPrice,
       serial: "",
       hw: "",
       fw: "",
@@ -182,14 +220,52 @@ try {
       created: orderedYmd
     };
 
+    var publicStatusDoc = {
+      orderNo: no,
+      product: val("plan"),
+      status: "ordered",
+      ordered: orderedYmd,
+      delivered: "",
+      psu: val("psu"),
+      price: finalPrice,
+      ship: isStore() ? "store" : "meet",
+      payCh: val("pay"),
+      trackOut: "",
+      publicNote: "",
+      updatedAt: orderedYmd
+    };
+
     var syncMsg = document.getElementById("syncMsg");
     var out = document.getElementById("orderOut");
+    var guideBox = document.getElementById("shipGuideBox");
+    var trackNewBtn = document.getElementById("trackNewBtn");
 
     function showResult(okText) {
       document.getElementById("orderNo").textContent = no;
       document.getElementById("orderText").textContent = lines.join("\n");
       document.getElementById("copyMsg").textContent = "";
       if (syncMsg) syncMsg.textContent = okText;
+      if (guideBox) {
+        if (liveConfig.shipGuide || liveConfig.lead) {
+          guideBox.textContent = "";
+          var title = document.createElement("b");
+          title.textContent = "後續寄件與交期說明";
+          guideBox.appendChild(title);
+          var txt = [liveConfig.shipGuide, liveConfig.lead ? "預估交期：" + liveConfig.lead : ""].filter(Boolean).join("\n\n");
+          guideBox.appendChild(document.createTextNode(txt));
+          guideBox.hidden = false;
+        } else {
+          guideBox.hidden = true;
+        }
+      }
+      if (trackNewBtn) {
+        trackNewBtn.href = "#track";
+        trackNewBtn.onclick = function () {
+          var ti = document.getElementById("trackNo");
+          if (ti) ti.value = no;
+          if (window._lookupOrderStatus) window._lookupOrderStatus(no);
+        };
+      }
       out.hidden = false;
       out.scrollIntoView({ block: "start" });
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "送出訂單"; }
@@ -202,7 +278,7 @@ try {
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           orderNo: no, name: name, contact: contact,
-          planLabel: PLAN[val("plan")], psuLabel: PSU[val("psu")],
+          planLabel: PLAN[val("plan")], psuLabel: psuLabel,
           shipLabel: val("ship"), payLabel: PAY[val("pay")],
           totalLabel: sum.total, recvName: customerDoc.recvName,
           recvPhone: customerDoc.recvPhone, recvStore: customerDoc.recvStore,
@@ -212,13 +288,16 @@ try {
     }
 
     if (fbDb) {
-      fbDb.collection("customers").add(customerDoc).then(function () {
-        showResult("✅ 訂單已成功送出並寫入海龜電能系統！不需再複製貼上，我會盡快透過您留的聯絡方式回覆確認。");
+      Promise.all([
+        fbDb.collection("customers").add(customerDoc),
+        fbDb.collection("order_status").doc(no).set(publicStatusDoc).catch(function () {})
+      ]).then(function () {
+        showResult("✅ 訂單已成功送出！不需再私訊粉專，您可隨時用上方單號在本頁查詢最新進度。");
       }).catch(function () {
-        showResult("⚠️ 自動送出暫時失敗，麻煩您按下方「複製訂單內容」貼到粉專私訊給我。");
+        showResult("⚠️ 自動送出暫時失敗，麻煩您按下方「複製訂單內容留存」貼到粉專私訊給我。");
       });
     } else {
-      showResult("⚠️ 無法連線至系統，麻煩您按下方「複製訂單內容」貼到粉專私訊給我。");
+      showResult("⚠️ 無法連線至系統，麻煩您按下方「複製訂單內容留存」貼到粉專私訊給我。");
     }
   });
 
@@ -230,9 +309,124 @@ try {
       msg.textContent = "已選取訂單內容，請按複製。";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(pre.textContent).then(function () { msg.textContent = "已複製訂單內容，可自行留存或貼到粉專。"; }, fallback);
+      navigator.clipboard.writeText(pre.textContent).then(function () { msg.textContent = "已複製訂單內容，可自行留存。"; }, fallback);
     } else fallback();
   });
+})();
+
+// 工單進度與保固查詢（price.html #track，讀取去識別化的 order_status/{orderNo}）
+(function () {
+  var form = document.getElementById("trackForm");
+  if (!form) return;
+  var PRODUCTS = { retrofit: "原廠充電器改裝", xt90: "XT90 版", board: "控制盒（單買）", sensor: "輪速感應器", repair: "維修／移植電源", other: "其他" };
+  var SHIP = { store: "店到店寄送", home: "宅配到府", meet: "新北中和面交" };
+  var PAY = { transfer: "轉帳（寄回免運）", famistore: "好賣+下單", cash: "面交付現" };
+  var STEPS = [["ordered", "1. 已填單"], ["making", "2. 製作／改裝中"], ["shipped", "3. 已寄出"], ["delivered", "4. 已交付"]];
+  var POLICY_START = "2026-10-01", PSU_DAYS_CHANGE = "2026-11-26";
+
+  function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function addMonths(s, n) { var p = s.split("-").map(Number); var last = new Date(p[0], p[1] - 1 + n + 1, 0).getDate(); return ymd(new Date(p[0], p[1] - 1 + n, Math.min(p[2], last))); }
+  function addDays(s, n) { var p = s.split("-").map(Number); return ymd(new Date(p[0], p[1] - 1, p[2] + n)); }
+  function daysLeft(end) { return Math.round((Date.parse(end) - Date.parse(ymd(new Date()))) / 86400000); }
+
+  function renderOrder(d) {
+    var out = document.getElementById("trackOut");
+    out.textContent = "";
+    var wrap = document.createElement("div");
+    wrap.style.display = "grid";
+    wrap.style.gap = "12px";
+
+    if (d.status === "cancelled") {
+      var bad = document.createElement("div");
+      bad.className = "note";
+      bad.textContent = "這筆訂單（" + d.orderNo + "）狀態為「已取消」。";
+      wrap.appendChild(bad);
+    } else {
+      var idx = STEPS.findIndex(function (s) { return s[0] === d.status; });
+      if (idx < 0) idx = 0;
+      var bar = document.createElement("div");
+      bar.className = "prog-steps";
+      STEPS.forEach(function (s, i) {
+        var step = document.createElement("div");
+        step.className = "prog-step" + (i < idx ? " done" : i === idx ? " cur" : "");
+        step.textContent = (i <= idx ? "✓ " : "") + s[1];
+        bar.appendChild(step);
+      });
+      wrap.appendChild(bar);
+    }
+
+    if (d.publicNote) {
+      var noteBox = document.createElement("div");
+      noteBox.className = "track-note";
+      noteBox.textContent = "最新進度備註：" + d.publicNote;
+      wrap.appendChild(noteBox);
+    }
+
+    var meta = document.createElement("div");
+    meta.className = "track-meta";
+    function addMeta(k, v) {
+      if (!v) return;
+      var box = document.createElement("div");
+      var b = document.createElement("b"); b.textContent = k;
+      box.appendChild(b); box.appendChild(document.createTextNode(v));
+      meta.appendChild(box);
+    }
+    addMeta("單號", d.orderNo);
+    addMeta("品項", PRODUCTS[d.product] || d.product || "—");
+    addMeta("金額", typeof d.price === "number" && d.price > 0 ? "NT$" + Math.round(d.price).toLocaleString("en-US") : "確認中");
+    addMeta("填單日期", d.ordered || "—");
+    if (d.ship && SHIP[d.ship]) addMeta("交貨方式", SHIP[d.ship]);
+    if (d.payCh && PAY[d.payCh]) addMeta("付款方式", PAY[d.payCh]);
+    if (d.trackOut) addMeta("寄回物流單號", d.trackOut);
+    if (d.delivered) addMeta("交付日期", d.delivered);
+
+    if (d.status === "delivered" && d.delivered && d.delivered >= POLICY_START) {
+      var wList = [];
+      if (d.product === "retrofit" || d.product === "xt90" || d.product === "board") {
+        var boxEnd = addMonths(d.delivered, 3);
+        var bl = daysLeft(boxEnd);
+        wList.push("控制盒保固至 " + boxEnd + (bl >= 0 ? "（剩 " + bl + " 天）" : "（已過保）"));
+      }
+      if (d.psu === "buy" && (d.product === "retrofit" || d.product === "xt90")) {
+        var psuEnd = addDays(d.delivered, d.delivered >= PSU_DAYS_CHANGE ? 7 : 14);
+        var pl = daysLeft(psuEnd);
+        wList.push("代購電源保固至 " + psuEnd + (pl >= 0 ? "（剩 " + pl + " 天）" : "（已過保）"));
+      }
+      if (wList.length) addMeta("保固狀態", wList.join("；"));
+    }
+    if (d.updatedAt) addMeta("最後更新", d.updatedAt);
+    wrap.appendChild(meta);
+    out.appendChild(wrap);
+  }
+
+  function lookup(raw) {
+    var out = document.getElementById("trackOut");
+    var no = String(raw || "").trim().toUpperCase();
+    if (!no) { out.textContent = "請輸入單號。"; return; }
+    if (!fbDb) { out.textContent = "目前無法連線至查詢系統，請稍後再試。"; return; }
+    out.textContent = "查詢中…";
+    fbDb.collection("order_status").doc(no).get().then(function (doc) {
+      if (!doc.exists) {
+        out.textContent = "找不到單號「" + no + "」。請確認單號大小寫與連字號是否正確（若是較早的訂單，可能尚未同步至線上查詢）。";
+        return;
+      }
+      renderOrder(doc.data());
+    }).catch(function () {
+      out.textContent = "查詢失敗，請稍後再試。";
+    });
+  }
+
+  window._lookupOrderStatus = lookup;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    lookup(document.getElementById("trackNo").value);
+  });
+
+  var qTrack = new URLSearchParams(location.search).get("track");
+  if (qTrack) {
+    document.getElementById("trackNo").value = qTrack;
+    lookup(qTrack);
+  }
 })();
 
 // 現貨狀態：優先讀取 Firebase public/stock（只含狀態、不含數量），無資料則退回 stock.json
