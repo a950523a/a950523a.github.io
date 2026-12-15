@@ -130,10 +130,10 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
   if (qEl) qEl.checked = true;
   syncOrderFields();
 
+  var lastDmText = "";
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var nameEl = document.getElementById("oName"), name = nameEl.value.trim(), err = document.getElementById("oErr");
-    var contactEl = document.getElementById("oContact"), contact = contactEl ? contactEl.value.trim() : "";
     var recvEl = document.getElementById("oRecv"), phoneEl = document.getElementById("oPhone"), storeEl = document.getElementById("oStore");
     var recv = recvEl.value.trim(), phone = phoneEl.value.replace(/[\s-]/g, ""), store = storeEl.value.trim();
 
@@ -142,14 +142,18 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       if (!/^09\d{8}$/.test(phone)) { err.textContent = "請填 09 開頭的 10 碼手機號碼。"; phoneEl.focus(); return; }
       if (!store) { err.textContent = "請填取件門市。"; storeEl.focus(); return; }
     }
-    if (!name) { err.textContent = "請填稱呼，我才知道怎麼稱呼您。"; nameEl.focus(); return; }
-    if (!contact) { err.textContent = "請填聯絡方式（建議填 LINE ID、手機或 Email；粉專無法主動私訊）。"; if (contactEl) contactEl.focus(); return; }
+    if (!name) { err.textContent = "請填稱呼（與 Facebook 相同的名字方便對單）。"; nameEl.focus(); return; }
     err.textContent = "";
 
+    var contact = "FB：" + name;
     var submitBtn = document.getElementById("submitOrderBtn");
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "送出訂單中…"; }
 
     var no = orderNo(), note = document.getElementById("oNote").value.trim();
+    lastDmText = "您好，我已完成官網填單，單號：" + no;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastDmText).catch(function () {});
+    }
     var heard = heardEl.value === "other" ? document.getElementById("oHeardOther").value.trim() : heardEl.value;
     var sum = sumParts();
     var psuLabel = val("psu") === "buy" ? (hasExactPsu() ? "代購 1500 W 電源（" + nt(liveConfig.psuPrice) + "）" : "代購 1500 W 電源（請報價）") : "自備電源";
@@ -258,6 +262,8 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
           guideBox.hidden = true;
         }
       }
+      var msgBtn = document.getElementById("messengerSendBtn");
+      if (msgBtn) msgBtn.href = "https://m.me/61582382523577?text=" + encodeURIComponent(lastDmText);
       if (trackNewBtn) {
         trackNewBtn.href = "#track";
         trackNewBtn.onclick = function () {
@@ -292,25 +298,23 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
         fbDb.collection("customers").add(customerDoc),
         fbDb.collection("order_status").doc(no).set(publicStatusDoc).catch(function () {})
       ]).then(function () {
-        showResult("✅ 訂單已成功送出！不需再私訊粉專，您可隨時用上方單號在本頁查詢最新進度。");
+        showResult("✅ 訂單已自動寫入系統！已幫您複製單號訊息，請點下方藍色按鈕開啟 Messenger 傳送單號給粉專，我才能回覆您。");
       }).catch(function () {
-        showResult("⚠️ 自動送出暫時失敗，麻煩您按下方「複製訂單內容留存」貼到粉專私訊給我。");
+        showResult("⚠️ 自動送出暫時失敗，請按下方按鈕將訂單內容私訊給粉專。");
       });
     } else {
-      showResult("⚠️ 無法連線至系統，麻煩您按下方「複製訂單內容留存」貼到粉專私訊給我。");
+      showResult("⚠️ 無法連線至系統，請按下方按鈕將訂單內容私訊給粉專。");
     }
   });
 
   document.getElementById("copyBtn").addEventListener("click", function () {
-    var pre = document.getElementById("orderText"), msg = document.getElementById("copyMsg");
-    function fallback() {
-      var range = document.createRange(), sel = window.getSelection();
-      range.selectNodeContents(pre); sel.removeAllRanges(); sel.addRange(range);
-      msg.textContent = "已選取訂單內容，請按複製。";
-    }
+    var msg = document.getElementById("copyMsg");
+    var txt = lastDmText || document.getElementById("orderText").textContent;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(pre.textContent).then(function () { msg.textContent = "已複製訂單內容，可自行留存。"; }, fallback);
-    } else fallback();
+      navigator.clipboard.writeText(txt).then(function () { msg.textContent = "已複製單號訊息：「" + txt + "」"; }, function () { msg.textContent = "請直接複製上方單號私訊粉專。"; });
+    } else {
+      msg.textContent = "請直接複製上方單號私訊粉專。";
+    }
   });
 })();
 

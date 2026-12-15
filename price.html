@@ -67,7 +67,7 @@
 
 <section id="order">
   <h2>線上填單與試算</h2>
-  <p>點選你要的組合，右側會即時算出金額。按下「送出訂單」後系統會直接產生<strong>單號</strong>並寫入後台、顯示後續寄件指引，<strong>不需要再到粉專私訊</strong>；之後也能隨時在本頁下方輸入單號<a href="#track">查詢工單進度與保固</a>。</p>
+  <p>點選你要的組合，右側會即時算出金額。按下「送出訂單」後系統會自動把完整訂單寫入後台並產生<strong>單號</strong>，最後點一下按鈕把<strong>單號</strong>傳到粉專 Messenger 即可建立對話；之後也能隨時在本頁下方輸入單號<a href="#track">查詢工單進度與保固</a>。</p>
 
   <div id="stock" class="stock-banner" hidden>
     <h2>即時現貨狀態</h2>
@@ -141,15 +141,9 @@
           </div>
           <span class="hint" id="payHint"></span>
 
-          <div class="grid2" style="margin-top:8px">
-            <div>
-              <label class="lbl" for="oName">稱呼 <span class="hint">（必填）</span></label>
-              <input type="text" id="oName" autocomplete="name" maxlength="40" placeholder="例如您的稱呼或 FB 名稱">
-            </div>
-            <div>
-              <label class="lbl" for="oContact">聯絡方式 <span class="hint">（必填，建議填 LINE ID、手機或 Email；粉專無法主動私訊）</span></label>
-              <input type="text" id="oContact" maxlength="100" placeholder="LINE ID、手機號碼或 Email">
-            </div>
+          <div style="margin-top:8px">
+            <label class="lbl" for="oName">稱呼／Facebook 名稱 <span class="hint">（必填，請填跟 FB 相同的名字方便對單）</span></label>
+            <input type="text" id="oName" autocomplete="name" maxlength="40" placeholder="例如您的 Facebook 名稱">
           </div>
 
           <fieldset id="shipInfo" style="margin-top:6px;padding-top:10px;border-top:1px solid var(--line)">
@@ -219,11 +213,12 @@
     <div class="ship-guide" id="shipGuideBox" hidden></div>
     <pre id="orderText"></pre>
     <div class="btns">
-      <a class="btn primary" id="trackNewBtn" href="#track">查詢這筆工單進度</a>
-      <button type="button" class="btn ghost" id="copyBtn">複製訂單內容留存</button>
-      <a class="btn ghost" href="https://m.me/61582382523577" target="_blank" rel="noopener">有疑問想私訊粉專</a>
+      <a class="btn primary" id="messengerSendBtn" href="https://m.me/61582382523577" target="_blank" rel="noopener" style="background:#0084ff;color:#fff">前往 Messenger 傳送單號給粉專</a>
+      <button type="button" class="btn ghost" id="copyBtn">複製單號訊息</button>
+      <a class="btn ghost" id="trackNewBtn" href="#track">查詢這筆工單進度</a>
     </div>
     <div class="msg" id="copyMsg" aria-live="polite"></div>
+    <p class="fine" style="margin:0">若手機版 Messenger 未自動帶入文字，系統已自動複製好單號訊息，直接貼上送出即可。</p>
   </div>
 </section>
 
@@ -277,6 +272,6 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="site.js?v=20261215e"></script>
+<script src="site.js?v=20261215f"></script>
 </body>
 </html>
