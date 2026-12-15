@@ -67,7 +67,7 @@
 
 <section id="order">
   <h2>線上填單與試算</h2>
-  <p>點選你要的組合，右側會即時算出金額。按下「送出訂單」後系統會自動把完整訂單寫入後台並產生<strong>單號</strong>，最後點一下按鈕把<strong>單號</strong>傳到粉專 Messenger 即可建立對話；之後也能隨時在本頁下方輸入單號<a href="#track">查詢工單進度與保固</a>。</p>
+  <p>點選你要的組合，右側會即時算出金額。按下「送出訂單」並完成 <strong>Email 驗證碼確認</strong>後，系統會自動建立訂單、將寄件門市與明細寄到您的信箱，<strong>不需要再到粉專私訊</strong>；之後也能隨時在本頁下方輸入單號<a href="#track">查詢工單進度與保固</a>。</p>
 
   <div id="stock" class="stock-banner" hidden>
     <h2>即時現貨狀態</h2>
@@ -141,9 +141,15 @@
           </div>
           <span class="hint" id="payHint"></span>
 
-          <div style="margin-top:8px">
-            <label class="lbl" for="oName">稱呼／Facebook 名稱 <span class="hint">（必填，請填跟 FB 相同的名字方便對單）</span></label>
-            <input type="text" id="oName" autocomplete="name" maxlength="40" placeholder="例如您的 Facebook 名稱">
+          <div class="grid2" style="margin-top:8px">
+            <div>
+              <label class="lbl" for="oName">稱呼 <span class="hint">（必填）</span></label>
+              <input type="text" id="oName" autocomplete="name" maxlength="40" placeholder="例如您的稱呼">
+            </div>
+            <div>
+              <label class="lbl" for="oEmail">Email <span class="hint">（必填，送單需收驗證碼，後續寄送門市與進度通知）</span></label>
+              <input type="email" id="oEmail" autocomplete="email" maxlength="100" placeholder="example@gmail.com">
+            </div>
           </div>
 
           <fieldset id="shipInfo" style="margin-top:6px;padding-top:10px;border-top:1px solid var(--line)">
@@ -197,8 +203,17 @@
           <div class="sum-total"><span>預估合計</span><b id="sumTotal"></b></div>
           <div class="hint" id="sumNote"></div>
           <p class="hint" id="oErr" role="alert" style="color:#c42b21;font-weight:700;margin:0"></p>
-          <button type="submit" id="submitOrderBtn" class="btn primary" style="width:100%">送出訂單</button>
-          <p class="fine" style="margin:0">按下「送出訂單」後，資料會直接寫入海龜電能訂單系統並通知我，僅供聯繫、寄送與保固查詢使用；訂單需等我回覆確認實價後才算成立。</p>
+          <button type="submit" id="submitOrderBtn" class="btn primary" style="width:100%">送出訂單（寄送 Email 驗證碼）</button>
+          <div id="otpBox" hidden style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px">
+            <div class="hint" id="otpHint" style="color:var(--text);font-weight:600"></div>
+            <input type="text" id="otpCode" inputmode="numeric" maxlength="6" placeholder="輸入 6 位數驗證碼" style="font-family:ui-monospace,Consolas,monospace;font-size:18px;letter-spacing:.2em;text-align:center">
+            <div class="btns">
+              <button type="button" id="otpVerifyBtn" class="btn primary" style="flex:1">確認驗證碼並送出</button>
+              <button type="button" id="otpResendBtn" class="btn ghost">重寄</button>
+            </div>
+            <div class="hint" id="otpErr" role="alert" style="color:#c42b21;font-weight:700"></div>
+          </div>
+          <p class="fine" style="margin:0">完成 Email 驗證後，訂單資料會寫入海龜電能系統並寄出確認信與寄件指引，僅供聯繫、寄送與保固查詢使用。</p>
         </div>
       </aside>
     </div>
@@ -213,12 +228,11 @@
     <div class="ship-guide" id="shipGuideBox" hidden></div>
     <pre id="orderText"></pre>
     <div class="btns">
-      <a class="btn primary" id="messengerSendBtn" href="https://m.me/61582382523577" target="_blank" rel="noopener" style="background:#0084ff;color:#fff">前往 Messenger 傳送單號給粉專</a>
-      <button type="button" class="btn ghost" id="copyBtn">複製單號訊息</button>
-      <a class="btn ghost" id="trackNewBtn" href="#track">查詢這筆工單進度</a>
+      <a class="btn primary" id="trackNewBtn" href="#track">查詢這筆工單進度</a>
+      <button type="button" class="btn ghost" id="copyBtn">複製訂單內容留存</button>
+      <a class="btn ghost" id="messengerSendBtn" href="https://m.me/61582382523577" target="_blank" rel="noopener">有疑問想私訊粉專</a>
     </div>
     <div class="msg" id="copyMsg" aria-live="polite"></div>
-    <p class="fine" style="margin:0">若手機版 Messenger 未自動帶入文字，系統已自動複製好單號訊息，直接貼上送出即可。</p>
   </div>
 </section>
 
@@ -272,6 +286,6 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="site.js?v=20261215h"></script>
+<script src="site.js?v=20261215i"></script>
 </body>
 </html>

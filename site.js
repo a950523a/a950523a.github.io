@@ -130,10 +130,50 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
   if (qEl) qEl.checked = true;
   syncOrderFields();
 
-  var lastDmText = "";
+  var pendingOrder = null;
+  var otpBox = document.getElementById("otpBox");
+  var otpHint = document.getElementById("otpHint");
+  var otpCodeEl = document.getElementById("otpCode");
+  var otpErr = document.getElementById("otpErr");
+  var otpVerifyBtn = document.getElementById("otpVerifyBtn");
+  var otpResendBtn = document.getElementById("otpResendBtn");
+
+  function callAppsScript(payload) {
+    return fetch(NOTIFY_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); });
+  }
+
+  function sendOtpCode(email, btn, defaultText) {
+    if (btn) { btn.disabled = true; btn.textContent = "寄送驗證碼中…"; }
+    if (otpErr) otpErr.textContent = "";
+    return callAppsScript({ action: "sendOtp", email: email }).then(function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = defaultText; }
+      if (!res || !res.ok) {
+        var msg = (res && res.error) || "驗證碼寄送失敗，請稍後再試。";
+        if (otpBox && !otpBox.hidden && otpErr) otpErr.textContent = msg;
+        else document.getElementById("oErr").textContent = msg;
+        return false;
+      }
+      if (otpHint) otpHint.textContent = "已寄出 6 位數驗證碼至 " + email + "（10 分鐘內有效，若沒看到請檢查垃圾信件匣）：";
+      if (otpBox) otpBox.hidden = false;
+      if (otpCodeEl) { otpCodeEl.value = ""; otpCodeEl.focus(); }
+      return true;
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = defaultText; }
+      var msg = "無法連線至驗證信箱服務，請確認網路或稍後再試。";
+      if (otpBox && !otpBox.hidden && otpErr) otpErr.textContent = msg;
+      else document.getElementById("oErr").textContent = msg;
+      return false;
+    });
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var nameEl = document.getElementById("oName"), name = nameEl.value.trim(), err = document.getElementById("oErr");
+    var emailEl = document.getElementById("oEmail"), email = emailEl ? emailEl.value.trim().toLowerCase() : "";
     var recvEl = document.getElementById("oRecv"), phoneEl = document.getElementById("oPhone"), storeEl = document.getElementById("oStore");
     var recv = recvEl.value.trim(), phone = phoneEl.value.replace(/[\s-]/g, ""), store = storeEl.value.trim();
 
@@ -142,18 +182,11 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       if (!/^09\d{8}$/.test(phone)) { err.textContent = "請填 09 開頭的 10 碼手機號碼。"; phoneEl.focus(); return; }
       if (!store) { err.textContent = "請填取件門市。"; storeEl.focus(); return; }
     }
-    if (!name) { err.textContent = "請填稱呼（與 Facebook 相同的名字方便對單）。"; nameEl.focus(); return; }
+    if (!name) { err.textContent = "請填稱呼。"; nameEl.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "請填寫正確的 Email 信箱以接收驗證碼與訂單通知。"; if (emailEl) emailEl.focus(); return; }
     err.textContent = "";
 
-    var contact = "FB：" + name;
-    var submitBtn = document.getElementById("submitOrderBtn");
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "送出訂單中…"; }
-
     var no = orderNo(), note = document.getElementById("oNote").value.trim();
-    lastDmText = "您好，我已完成官網填單，單號：" + no;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(lastDmText).catch(function () {});
-    }
     var heard = heardEl.value === "other" ? document.getElementById("oHeardOther").value.trim() : heardEl.value;
     var sum = sumParts();
     var psuLabel = val("psu") === "buy" ? (hasExactPsu() ? "代購 1500 W 電源（" + nt(liveConfig.psuPrice) + "）" : "代購 1500 W 電源（請報價）") : "自備電源";
@@ -166,7 +199,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       "【海龜電能 線上訂單】",
       "單號：" + no,
       "稱呼：" + name,
-      "聯絡方式：" + contact,
+      "Email：" + email,
       "方案：" + PLAN[val("plan")],
       "控制盒：" + BOX_NAME[val("box")] + " " + boxPrice(val("box")),
       "主電源：" + psuLabel,
@@ -197,7 +230,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       orderNo: no,
       source: "site",
       name: name.slice(0, 100),
-      contact: contact.slice(0, 200),
+      contact: email.slice(0, 200),
       product: val("plan"),
       psu: val("psu"),
       status: "ordered",
@@ -234,86 +267,125 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       price: finalPrice,
       ship: isStore() ? "store" : "meet",
       payCh: val("pay"),
+      trackIn: "",
       trackOut: "",
       publicNote: "",
       updatedAt: orderedYmd
     };
 
-    var syncMsg = document.getElementById("syncMsg");
-    var out = document.getElementById("orderOut");
-    var guideBox = document.getElementById("shipGuideBox");
-    var trackNewBtn = document.getElementById("trackNewBtn");
-
-    function showResult(okText) {
-      document.getElementById("orderNo").textContent = no;
-      document.getElementById("orderText").textContent = lines.join("\n");
-      document.getElementById("copyMsg").textContent = "";
-      if (syncMsg) syncMsg.textContent = okText;
-      if (guideBox) {
-        if (liveConfig.shipGuide || liveConfig.lead) {
-          guideBox.textContent = "";
-          var title = document.createElement("b");
-          title.textContent = "後續寄件與交期說明";
-          guideBox.appendChild(title);
-          var txt = [liveConfig.shipGuide, liveConfig.lead ? "預估交期：" + liveConfig.lead : ""].filter(Boolean).join("\n\n");
-          guideBox.appendChild(document.createTextNode(txt));
-          guideBox.hidden = false;
-        } else {
-          guideBox.hidden = true;
-        }
+    pendingOrder = {
+      no: no,
+      email: email,
+      lines: lines,
+      customerDoc: customerDoc,
+      publicStatusDoc: publicStatusDoc,
+      notifyPayload: {
+        orderNo: no, name: name, email: email,
+        planLabel: PLAN[val("plan")], psuLabel: psuLabel,
+        shipLabel: val("ship"), payLabel: PAY[val("pay")],
+        totalLabel: sum.total, recvName: customerDoc.recvName,
+        recvPhone: customerDoc.recvPhone, recvStore: customerDoc.recvStore,
+        notes: intakeNotes, shipGuide: liveConfig.shipGuide || ""
       }
-      var msgBtn = document.getElementById("messengerSendBtn");
-      if (msgBtn) msgBtn.href = "https://m.me/61582382523577?text=" + encodeURIComponent(lastDmText);
-      if (trackNewBtn) {
-        trackNewBtn.href = "#track";
-        trackNewBtn.onclick = function () {
-          var ti = document.getElementById("trackNo");
-          if (ti) ti.value = no;
-          if (window._lookupOrderStatus) window._lookupOrderStatus(no);
-        };
-      }
-      out.hidden = false;
-      out.scrollIntoView({ block: "start" });
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "送出訂單"; }
-    }
+    };
 
-    if (NOTIFY_WEBHOOK_URL && window.fetch) {
-      fetch(NOTIFY_WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          orderNo: no, name: name, contact: contact,
-          planLabel: PLAN[val("plan")], psuLabel: psuLabel,
-          shipLabel: val("ship"), payLabel: PAY[val("pay")],
-          totalLabel: sum.total, recvName: customerDoc.recvName,
-          recvPhone: customerDoc.recvPhone, recvStore: customerDoc.recvStore,
-          notes: intakeNotes
-        })
-      }).catch(function () {});
-    }
-
-    if (fbDb) {
-      Promise.all([
-        fbDb.collection("customers").add(customerDoc),
-        fbDb.collection("order_status").doc(no).set(publicStatusDoc).catch(function () {})
-      ]).then(function () {
-        showResult("✅ 訂單已自動寫入系統！已幫您複製單號訊息，請點下方藍色按鈕開啟 Messenger 傳送單號給粉專，我才能回覆您。");
-      }).catch(function () {
-        showResult("⚠️ 自動送出暫時失敗，請按下方按鈕將訂單內容私訊給粉專。");
-      });
-    } else {
-      showResult("⚠️ 無法連線至系統，請按下方按鈕將訂單內容私訊給粉專。");
-    }
+    sendOtpCode(email, document.getElementById("submitOrderBtn"), "送出訂單（寄送 Email 驗證碼）");
   });
+
+  if (otpResendBtn) {
+    otpResendBtn.addEventListener("click", function () {
+      if (!pendingOrder) return;
+      sendOtpCode(pendingOrder.email, otpResendBtn, "重寄");
+    });
+  }
+
+  function finishVerifiedOrder() {
+    if (!pendingOrder) return;
+    var code = otpCodeEl ? otpCodeEl.value.trim() : "";
+    if (!/^\d{6}$/.test(code)) {
+      if (otpErr) otpErr.textContent = "請輸入 6 位數數字驗證碼。";
+      if (otpCodeEl) otpCodeEl.focus();
+      return;
+    }
+    if (otpErr) otpErr.textContent = "";
+    if (otpVerifyBtn) { otpVerifyBtn.disabled = true; otpVerifyBtn.textContent = "驗證並送出中…"; }
+
+    var reqPayload = Object.assign({ action: "verifyAndNotify", code: code }, pendingOrder.notifyPayload);
+    callAppsScript(reqPayload).then(function (res) {
+      if (!res || !res.ok) {
+        if (otpErr) otpErr.textContent = (res && res.error) || "驗證碼錯誤或已過期，請重新確認。";
+        if (otpVerifyBtn) { otpVerifyBtn.disabled = false; otpVerifyBtn.textContent = "確認驗證碼並送出"; }
+        return;
+      }
+
+      var cur = pendingOrder;
+      pendingOrder = null;
+      if (otpBox) otpBox.hidden = true;
+      if (otpVerifyBtn) { otpVerifyBtn.disabled = false; otpVerifyBtn.textContent = "確認驗證碼並送出"; }
+
+      var syncMsg = document.getElementById("syncMsg");
+      var out = document.getElementById("orderOut");
+      var guideBox = document.getElementById("shipGuideBox");
+      var trackNewBtn = document.getElementById("trackNewBtn");
+
+      function showResult(okText) {
+        document.getElementById("orderNo").textContent = cur.no;
+        document.getElementById("orderText").textContent = cur.lines.join("\n");
+        document.getElementById("copyMsg").textContent = "";
+        if (syncMsg) syncMsg.textContent = okText;
+        if (guideBox) {
+          if (liveConfig.shipGuide || liveConfig.lead) {
+            guideBox.textContent = "";
+            var title = document.createElement("b");
+            title.textContent = "後續寄件與交期說明";
+            guideBox.appendChild(title);
+            var txt = [liveConfig.shipGuide, liveConfig.lead ? "預估交期：" + liveConfig.lead : ""].filter(Boolean).join("\n\n");
+            guideBox.appendChild(document.createTextNode(txt));
+            guideBox.hidden = false;
+          } else {
+            guideBox.hidden = true;
+          }
+        }
+        if (trackNewBtn) {
+          trackNewBtn.href = "#track";
+          trackNewBtn.onclick = function () {
+            var ti = document.getElementById("trackNo");
+            if (ti) ti.value = cur.no;
+            if (window._lookupOrderStatus) window._lookupOrderStatus(cur.no);
+          };
+        }
+        out.hidden = false;
+        out.scrollIntoView({ block: "start" });
+      }
+
+      if (fbDb) {
+        Promise.all([
+          fbDb.collection("customers").add(cur.customerDoc),
+          fbDb.collection("order_status").doc(cur.no).set(cur.publicStatusDoc).catch(function () {})
+        ]).then(function () {
+          showResult("✅ Email 驗證成功，訂單已建立！確認信與寄件資訊已寄至 " + cur.email + "，不需再私訊粉專。");
+        }).catch(function () {
+          showResult("✅ Email 已驗證並寄出確認信（系統寫入稍有延遲，請保留此單號）。");
+        });
+      } else {
+        showResult("✅ Email 已驗證並寄出確認信（單號 " + cur.no + "）。");
+      }
+    }).catch(function () {
+      if (otpErr) otpErr.textContent = "驗證連線失敗，請稍後再試一次。";
+      if (otpVerifyBtn) { otpVerifyBtn.disabled = false; otpVerifyBtn.textContent = "確認驗證碼並送出"; }
+    });
+  }
+
+  if (otpVerifyBtn) otpVerifyBtn.addEventListener("click", finishVerifiedOrder);
+  if (otpCodeEl) otpCodeEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); finishVerifiedOrder(); } });
 
   document.getElementById("copyBtn").addEventListener("click", function () {
     var msg = document.getElementById("copyMsg");
-    var txt = lastDmText || document.getElementById("orderText").textContent;
+    var txt = document.getElementById("orderText").textContent;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function () { msg.textContent = "已複製單號訊息：「" + txt + "」"; }, function () { msg.textContent = "請直接複製上方單號私訊粉專。"; });
+      navigator.clipboard.writeText(txt).then(function () { msg.textContent = "已複製訂單內容，可自行留存。"; }, function () { msg.textContent = "請直接複製上方訂單內容。"; });
     } else {
-      msg.textContent = "請直接複製上方單號私訊粉專。";
+      msg.textContent = "請直接複製上方訂單內容。";
     }
   });
 })();
