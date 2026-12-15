@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261204b">
+<link rel="stylesheet" href="style.css?v=20261215a">
 </head>
 <body>
 
@@ -36,7 +36,7 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap wide">
 
 <script>
 // 舊連結：掛座介紹、現貨搬到商品頁
@@ -66,133 +66,155 @@
 
 
 <section id="order">
-  <h2>線上填單</h2>
-  <p>點選你要的組合，下面會即時算出預估金額。填完會產生一組<strong>單號</strong>和一段訂單內容，複製後到 Facebook 粉專私訊貼給我，我會回覆電源實價和寄件方式（之後怎麼走，看<a href="#flow">從填單到收到</a>）。之後保固、維修都用這組單號查詢，請自己留一份。</p>
+  <h2>線上填單與試算</h2>
+  <p>點選你要的組合，右側會即時算出預估金額。按下「送出訂單」後系統會直接產生<strong>單號</strong>並通知我，<strong>不用自己複製貼上私訊</strong>，我會主動透過您留的聯絡方式回報電源實價與寄件資訊（完整流程見<a href="#flow">從填單到收到</a>）。</p>
   <form class="order" id="orderForm" novalidate>
-    <fieldset class="step">
-      <legend><b>1</b>怎麼接到電源</legend>
-      <div class="choices two">
-        <label class="choice pc"><input type="radio" name="plan" value="xt90" checked><img class="pic" src="img/pick/xt90.jpg" width="480" height="360" loading="lazy" alt="XT90 版：控制盒側面有黃色 XT90 接頭，接著充電槍"><span class="txt"><span class="t">XT90 版</span><span class="d">充電槍接進控制盒，XT90 插到電源</span><span class="p">免鑽孔</span></span></label>
-        <label class="choice pc"><input type="radio" name="plan" value="retrofit"><img class="pic" src="img/pick/retrofit.jpg" width="480" height="360" loading="lazy" alt="改裝：控制盒鎖在原廠充電器的電源上"><span class="txt"><span class="t">改裝</span><span class="d">控制盒鎖在電源上，一整台好收納</span><span class="p">鑽孔費 NT$300</span></span></label>
+    <div class="config-layout">
+      <div class="config-steps">
+        <fieldset class="step">
+          <legend><b>1</b>怎麼接到電源</legend>
+          <div class="choices two">
+            <label class="choice pc"><input type="radio" name="plan" value="xt90" checked><img class="pic" src="img/pick/xt90.jpg" width="480" height="360" loading="lazy" alt="XT90 版：控制盒側面有黃色 XT90 接頭，接著充電槍"><span class="txt"><span class="t">XT90 版</span><span class="d">充電槍接進控制盒，XT90 插到電源</span><span class="p">免鑽孔</span></span></label>
+            <label class="choice pc"><input type="radio" name="plan" value="retrofit"><img class="pic" src="img/pick/retrofit.jpg" width="480" height="360" loading="lazy" alt="改裝：控制盒鎖在原廠充電器的電源上"><span class="txt"><span class="t">改裝</span><span class="d">控制盒鎖在電源上，一整台好收納</span><span class="p">鑽孔費 NT$300</span></span></label>
+          </div>
+          <span class="hint"><a href="retrofit.html#price">兩種接法的差別</a></span>
+        </fieldset>
+        <fieldset class="step" id="boxField">
+          <legend><b>2</b>控制盒</legend>
+          <div class="choices three">
+            <label class="choice pc"><input type="radio" name="box" value="basicOled" checked><img class="pic" src="img/pick/basic-oled.jpg" width="480" height="360" loading="lazy" alt="基礎款 OLED 版：上蓋有小螢幕"><span class="txt"><span class="t">基礎款 OLED 版 <span class="rec">推薦</span></span><span class="d">螢幕看電量，可設充到幾 % 停</span><span class="p" data-box="basicOled">NT$2,400</span></span></label>
+            <label class="choice pc"><input type="radio" name="box" value="basic"><img class="pic" src="img/pick/basic.jpg" width="480" height="360" loading="lazy" alt="基礎款控制盒：一顆按鍵與燈號"><span class="txt"><span class="t">基礎款</span><span class="d">一顆按鍵，三顆燈號</span><span class="p" data-box="basic">NT$2,000</span></span></label>
+            <label class="choice pc"><input type="radio" name="box" value="hw"><img class="pic" src="img/pick/hw.jpg" width="480" height="360" loading="lazy" alt="高階款控制盒：OLED 螢幕與四顆按鍵"><span class="txt"><span class="t">高階款</span><span class="d">手機監控、App、推播、排程</span><span class="p" data-box="hw">NT$3,200</span></span></label>
+          </div>
+          <span class="hint"><a href="retrofit.html#price">三款功能對照</a>。基礎款目前缺貨，可先填單登記，到貨依序通知。</span>
+        </fieldset>
+        <fieldset class="step">
+          <legend><b>3</b>主電源</legend>
+          <div class="choices two">
+            <label class="choice pc"><input type="radio" name="psu" value="buy" checked><img class="pic" src="img/pick/psu.jpg" width="480" height="360" loading="lazy" alt="1500 W 主電源：黑色鋁殼，面板有電壓電流表"><span class="txt"><span class="t">幫我代購</span><span class="d">1500 W，附 110V／220V 切換</span><span class="p">約 NT$2,000～3,000</span></span></label>
+            <label class="choice pc"><input type="radio" name="psu" value="own"><span class="pic ph" aria-hidden="true">自備</span><span class="txt"><span class="t">自備電源</span><span class="d" id="ownHint">確認訂單時會核對型號或照片</span><span class="p">NT$0</span></span></label>
+          </div>
+          <span class="hint">代購價依當時匯率，確認訂單時報實價。</span>
+        </fieldset>
+        <fieldset class="step">
+          <legend><b>4</b>你的原廠充電器</legend>
+          <div class="choices three">
+            <label class="choice sm"><input type="radio" name="charger" value="不確定" checked><span class="t">不確定</span></label>
+            <label class="choice sm"><input type="radio" name="charger" value="360 W"><span class="t">360 W</span></label>
+            <label class="choice sm"><input type="radio" name="charger" value="600 W"><span class="t">600 W</span></label>
+          </div>
+          <div class="opts"><label><input type="checkbox" id="chargerBroken"> 電源板已經燒掉（充電槍完好）</label></div>
+          <span class="hint">兩款都能改，燒掉也行，只要充電槍完好。</span>
+          <span class="lbl2">拆下來不用的零件</span>
+          <div class="opts">
+            <label><input type="radio" name="keepParts" value="discard" checked> 不用，交給你處理</label>
+            <label><input type="radio" name="keepParts" value="return"> 留著，跟控制盒一起寄回給我</label>
+          </div>
+        </fieldset>
+        <fieldset class="step">
+          <legend><b>5</b>加購 <span class="hint">（選填）</span></legend>
+          <div class="choices three">
+            <label class="choice pc"><input type="checkbox" id="addGunHolder"><img class="pic" src="img/pick/holder.jpg" width="480" height="360" loading="lazy" alt="TES 充電槍掛座"><span class="txt"><span class="t">充電槍掛座</span><span class="d">槍不用時有地方掛</span><span class="p">NT$200</span></span></label>
+            <label class="choice pc"><input type="checkbox" id="addSensor"><img class="pic" src="img/pick/sensor.jpg" width="480" height="360" loading="lazy" alt="輪速感應器"><span class="txt"><span class="t">輪速感應器</span><span class="d">iE125／勁炫125</span><span class="p">NT$500</span></span></label>
+            <label class="choice pc"><input type="checkbox" id="addPlateLed"><span class="pic ph" aria-hidden="true">T10</span><span class="txt"><span class="t">牌照燈 LED</span><span class="d">iE125，T10 白光</span><span class="p">NT$50</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="step">
+          <legend><b>6</b>交貨、付款與聯絡資料</legend>
+          <span class="lbl2">交貨方式</span>
+          <div class="opts">
+            <label><input type="radio" name="ship" value="店到店寄送" checked> 店到店寄送</label>
+            <label><input type="radio" name="ship" value="新北中和面交"> 新北中和面交</label>
+          </div>
+          <span class="lbl2">付款方式</span>
+          <div class="opts">
+            <label><input type="radio" name="pay" value="transfer" checked> 轉帳（寄回免運）</label>
+            <label id="payFamiOpt"><input type="radio" name="pay" value="famistore"> 好賣+下單（寄回運費 NT$60）</label>
+            <label id="payCashOpt" hidden><input type="radio" name="pay" value="cash"> 面交付現</label>
+          </div>
+          <span class="hint" id="payHint"></span>
+
+          <div class="grid2" style="margin-top:8px">
+            <div>
+              <label class="lbl" for="oName">稱呼 <span class="hint">（必填）</span></label>
+              <input type="text" id="oName" autocomplete="name" maxlength="40" placeholder="例如您的稱呼或 FB 名稱">
+            </div>
+            <div>
+              <label class="lbl" for="oContact">聯絡方式 <span class="hint">（必填，我會主動聯繫您）</span></label>
+              <input type="text" id="oContact" maxlength="100" placeholder="LINE ID、手機號碼或 FB 名稱">
+            </div>
+          </div>
+
+          <fieldset id="shipInfo" style="margin-top:6px;padding-top:10px;border-top:1px solid var(--line)">
+            <span class="lbl2" style="margin-top:0">店到店寄送資訊（只用來寄送這筆訂單和保固聯絡）</span>
+            <div class="grid2">
+              <div>
+                <label class="lbl" for="oRecv">收件人本名 <span class="hint">（必填，取貨核對證件用）</span></label>
+                <input type="text" id="oRecv" autocomplete="shipping name" maxlength="40">
+              </div>
+              <div>
+                <label class="lbl" for="oPhone">收件人手機 <span class="hint">（必填）</span></label>
+                <input type="tel" id="oPhone" autocomplete="shipping tel" inputmode="tel" maxlength="20" placeholder="0912345678">
+              </div>
+            </div>
+            <div>
+              <label class="lbl" for="oStore">全家取件門市 <span class="hint">（必填，門市名稱或店號）</span></label>
+              <input type="text" id="oStore" maxlength="60">
+            </div>
+          </fieldset>
+
+          <div class="grid2" style="margin-top:6px">
+            <div>
+              <label class="lbl" for="oHeard">從哪裡知道我們 <span class="hint">（選填）</span></label>
+              <select id="oHeard">
+                <option value="">請選擇</option>
+                <option>海龜電能粉專</option>
+                <option>Facebook 其他貼文或社團</option>
+                <option>Mobile01</option>
+                <option>Google 搜尋</option>
+                <option>YouTube</option>
+                <option>朋友介紹</option>
+                <option value="other">其他</option>
+              </select>
+            </div>
+            <div id="oHeardOtherWrap" hidden>
+              <label class="lbl" for="oHeardOther">其他管道</label>
+              <input type="text" id="oHeardOther" maxlength="60">
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="oNote">備註 <span class="hint">（選填）</span></label>
+            <textarea id="oNote" maxlength="500" placeholder="例如：車款、方便聯繫時間、想問的問題"></textarea>
+          </div>
+        </fieldset>
       </div>
-      <span class="hint"><a href="retrofit.html#price">兩種接法的差別</a></span>
-    </fieldset>
-    <fieldset class="step" id="boxField">
-      <legend><b>2</b>控制盒</legend>
-      <div class="choices three">
-        <label class="choice pc"><input type="radio" name="box" value="basicOled" checked><img class="pic" src="img/pick/basic-oled.jpg" width="480" height="360" loading="lazy" alt="基礎款 OLED 版：上蓋有小螢幕"><span class="txt"><span class="t">基礎款 OLED 版 <span class="rec">推薦</span></span><span class="d">螢幕看電量，可設充到幾 % 停</span><span class="p" data-box="basicOled">NT$2,400</span></span></label>
-        <label class="choice pc"><input type="radio" name="box" value="basic"><img class="pic" src="img/pick/basic.jpg" width="480" height="360" loading="lazy" alt="基礎款控制盒：一顆按鍵與燈號"><span class="txt"><span class="t">基礎款</span><span class="d">一顆按鍵，三顆燈號</span><span class="p" data-box="basic">NT$2,000</span></span></label>
-        <label class="choice pc"><input type="radio" name="box" value="hw"><img class="pic" src="img/pick/hw.jpg" width="480" height="360" loading="lazy" alt="高階款控制盒：OLED 螢幕與四顆按鍵"><span class="txt"><span class="t">高階款</span><span class="d">手機監控、App、推播、排程</span><span class="p" data-box="hw">NT$3,200</span></span></label>
-      </div>
-      <span class="hint"><a href="retrofit.html#price">三款功能對照</a>。基礎款目前缺貨，可先填單登記，到貨依序通知。</span>
-    </fieldset>
-    <fieldset class="step">
-      <legend><b>3</b>主電源</legend>
-      <div class="choices two">
-        <label class="choice pc"><input type="radio" name="psu" value="buy" checked><img class="pic" src="img/pick/psu.jpg" width="480" height="360" loading="lazy" alt="1500 W 主電源：黑色鋁殼，面板有電壓電流表"><span class="txt"><span class="t">幫我代購</span><span class="d">1500 W，附 110V／220V 切換</span><span class="p">約 NT$2,000～3,000</span></span></label>
-        <label class="choice pc"><input type="radio" name="psu" value="own"><span class="pic ph" aria-hidden="true">自備</span><span class="txt"><span class="t">自備電源</span><span class="d" id="ownHint">私訊時附上型號或照片</span><span class="p">NT$0</span></span></label>
-      </div>
-      <span class="hint">代購價依當時匯率，確認訂單時報實價。</span>
-    </fieldset>
-    <fieldset class="step">
-      <legend><b>4</b>你的原廠充電器</legend>
-      <div class="choices three">
-        <label class="choice sm"><input type="radio" name="charger" value="不確定" checked><span class="t">不確定</span></label>
-        <label class="choice sm"><input type="radio" name="charger" value="360 W"><span class="t">360 W</span></label>
-        <label class="choice sm"><input type="radio" name="charger" value="600 W"><span class="t">600 W</span></label>
-      </div>
-      <div class="opts"><label><input type="checkbox" id="chargerBroken"> 電源板已經燒掉（充電槍完好）</label></div>
-      <span class="hint">兩款都能改，燒掉也行，只要充電槍完好。</span>
-      <span class="lbl2">拆下來不用的零件</span>
-      <div class="opts">
-        <label><input type="radio" name="keepParts" value="discard" checked> 不用，交給你處理</label>
-        <label><input type="radio" name="keepParts" value="return"> 留著，跟控制盒一起寄回給我</label>
-      </div>
-    </fieldset>
-    <fieldset class="step">
-      <legend><b>5</b>加購 <span class="hint">（選填）</span></legend>
-      <div class="choices three">
-        <label class="choice pc"><input type="checkbox" id="addGunHolder"><img class="pic" src="img/pick/holder.jpg" width="480" height="360" loading="lazy" alt="TES 充電槍掛座"><span class="txt"><span class="t">充電槍掛座</span><span class="d">槍不用時有地方掛</span><span class="p">NT$200</span></span></label>
-        <label class="choice pc"><input type="checkbox" id="addSensor"><img class="pic" src="img/pick/sensor.jpg" width="480" height="360" loading="lazy" alt="輪速感應器"><span class="txt"><span class="t">輪速感應器</span><span class="d">iE125／勁炫125</span><span class="p">NT$500</span></span></label>
-        <label class="choice pc"><input type="checkbox" id="addPlateLed"><span class="pic ph" aria-hidden="true">T10</span><span class="txt"><span class="t">牌照燈 LED</span><span class="d">iE125，T10 白光</span><span class="p">NT$50</span></span></label>
-      </div>
-    </fieldset>
-    <div class="sum" id="sumBox" aria-live="polite">
-      <div class="sum-rows" id="sumRows"></div>
-      <div class="sum-total"><span>預估合計</span><b id="sumTotal"></b></div>
-      <div class="hint" id="sumNote"></div>
+
+      <aside class="config-side">
+        <div class="sum" id="sumBox" aria-live="polite">
+          <div class="sum-title">即時配置與預估金額</div>
+          <div class="sum-rows" id="sumRows"></div>
+          <div class="sum-total"><span>預估合計</span><b id="sumTotal"></b></div>
+          <div class="hint" id="sumNote"></div>
+          <p class="hint" id="oErr" role="alert" style="color:#c42b21;font-weight:700;margin:0"></p>
+          <button type="submit" id="submitOrderBtn" class="btn primary" style="width:100%">送出訂單</button>
+          <p class="fine" style="margin:0">按下「送出訂單」後，資料會直接寫入海龜電能訂單系統並通知我，僅供聯繫、寄送與保固查詢使用；訂單需等我回覆確認實價後才算成立。</p>
+        </div>
+      </aside>
     </div>
-    <fieldset class="step">
-      <legend><b>6</b>交貨與付款</legend>
-      <span class="lbl2">交貨方式</span>
-      <div class="opts">
-        <label><input type="radio" name="ship" value="店到店寄送" checked> 店到店寄送</label>
-        <label><input type="radio" name="ship" value="新北中和面交"> 新北中和面交</label>
-      </div>
-      <span class="lbl2">付款方式</span>
-      <div class="opts">
-        <label><input type="radio" name="pay" value="transfer" checked> 轉帳（寄回免運）</label>
-        <label id="payFamiOpt"><input type="radio" name="pay" value="famistore"> 好賣+下單（寄回運費 NT$60）</label>
-        <label id="payCashOpt" hidden><input type="radio" name="pay" value="cash"> 面交付現</label>
-      </div>
-      <span class="hint" id="payHint"></span>
-    </fieldset>
-    <fieldset id="shipInfo">
-      <legend>寄送資訊</legend>
-      <span class="hint">只用來寄送這筆訂單和保固聯絡。</span>
-      <div>
-        <label class="lbl" for="oRecv">收件人姓名 <span class="hint">（必填，取貨時要核對證件，請填本名）</span></label>
-        <input type="text" id="oRecv" autocomplete="shipping name" maxlength="40">
-      </div>
-      <div>
-        <label class="lbl" for="oPhone">收件人手機 <span class="hint">（必填）</span></label>
-        <input type="tel" id="oPhone" autocomplete="shipping tel" inputmode="tel" maxlength="20" placeholder="0912345678">
-      </div>
-      <div>
-        <label class="lbl" for="oStore">取件門市 <span class="hint">（必填，全家門市名稱或店號）</span></label>
-        <input type="text" id="oStore" maxlength="60">
-      </div>
-    </fieldset>
-    <div>
-      <label class="lbl" for="oName">稱呼 <span class="hint">（必填，跟你 Facebook 的名字一樣最好對）</span></label>
-      <input type="text" id="oName" autocomplete="name" maxlength="40">
-    </div>
-    <div>
-      <label class="lbl" for="oHeard">從哪裡知道我們 <span class="hint">（選填）</span></label>
-      <select id="oHeard">
-        <option value="">請選擇</option>
-        <option>海龜電能粉專</option>
-        <option>Facebook 其他貼文或社團</option>
-        <option>Mobile01</option>
-        <option>Google 搜尋</option>
-        <option>YouTube</option>
-        <option>朋友介紹</option>
-        <option value="other">其他</option>
-      </select>
-    </div>
-    <div id="oHeardOtherWrap" hidden>
-      <label class="lbl" for="oHeardOther">其他管道</label>
-      <input type="text" id="oHeardOther" maxlength="60">
-    </div>
-    <div>
-      <label class="lbl" for="oNote">備註 <span class="hint">（選填）</span></label>
-      <textarea id="oNote" maxlength="500" placeholder="例如：車款、想問的問題"></textarea>
-    </div>
-    <p class="hint" id="oErr" role="alert"></p>
     <div class="sumbar" id="sumBar" aria-hidden="true"><span>預估合計</span><b id="sumBarTotal"></b></div>
-    <div class="btns"><button type="submit" class="btn primary">產生單號</button></div>
-    <p class="fine">這裡填的資料只在你自己的瀏覽器裡，網站不會送出或儲存；要私訊貼給我，我才會收到。訂單要等我回覆確認才算成立。</p>
   </form>
+
   <div class="order-out" id="orderOut" hidden>
-    <div>你的單號</div>
+    <div class="ok-badge">訂單建立完成</div>
+    <div>您的單號（請留存供保固查詢）</div>
     <div class="no" id="orderNo"></div>
+    <div class="msg" id="syncMsg" aria-live="polite"></div>
     <pre id="orderText"></pre>
     <div class="btns">
-      <button type="button" class="btn primary" id="copyBtn">複製訂單內容</button>
-      <a class="btn ghost" href="https://m.me/61582382523577" target="_blank" rel="noopener">開啟 Messenger 私訊粉專</a>
+      <button type="button" class="btn ghost" id="copyBtn">複製訂單內容留存</button>
+      <a class="btn ghost" href="https://m.me/61582382523577" target="_blank" rel="noopener">有問題想先私訊粉專</a>
     </div>
     <div class="msg" id="copyMsg" aria-live="polite"></div>
-    <p class="fine">Messenger 打不開的話，請到 <a href="https://www.facebook.com/profile.php?id=61582382523577" target="_blank" rel="noopener">海龜電能粉專</a> 按「發送訊息」，再貼上訂單內容。</p>
   </div>
 </section>
 
@@ -228,10 +250,12 @@
     </nav>
     <div>© 2026 海龜電能・新北中和・線上接單</div>
     <div class="fine">「海龜電能」名稱與烏龜標誌為本工作室所有，請勿未經同意使用。</div>
-    <div class="fine">本站使用 Google Analytics（會用到 cookie）統計瀏覽人數與來源，不會取得你的姓名、電話等個人資料；填單內容也不會送出。</div>
+    <div class="fine">本站使用 Google Analytics（會用到 cookie）統計瀏覽人數與來源，不會取得你的姓名、電話等個人資料；線上填單送出的資料僅用於聯繫、寄送與保固服務。</div>
   </div>
 </footer>
 
-<script src="site.js?v=20261205b"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="site.js?v=20261215a"></script>
 </body>
 </html>
