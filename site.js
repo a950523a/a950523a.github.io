@@ -389,6 +389,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     addMeta("填單日期", d.ordered || "—");
     if (d.ship && SHIP[d.ship]) addMeta("交貨方式", SHIP[d.ship]);
     if (d.payCh && PAY[d.payCh]) addMeta("付款方式", PAY[d.payCh]);
+    if (d.trackIn) addMeta("您寄出的物流單號", d.trackIn);
     if (d.trackOut) {
       var cInfo = CARRIERS[d.trackCarrier] || (d.payCh === "famistore" ? CARRIERS.famistore : d.ship === "store" ? CARRIERS.fami : null);
       addMeta("寄回物流單號", (cInfo ? cInfo.name + "：" : "") + d.trackOut);
@@ -445,6 +446,48 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       }
       tBar.appendChild(tMsg);
       wrap.appendChild(tBar);
+    }
+
+    if (d.status === "ordered" && !d.trackIn && (d.ship === "store" || d.ship === "home")) {
+      var inBox = document.createElement("form");
+      inBox.className = "track-form";
+      inBox.style.marginTop = "4px";
+      var inInput = document.createElement("input");
+      inInput.type = "text";
+      inInput.maxLength = 40;
+      inInput.placeholder = "已寄出原廠充電器？輸入您的超商／物流寄件編號";
+      var inBtn = document.createElement("button");
+      inBtn.type = "submit";
+      inBtn.className = "btn primary";
+      inBtn.textContent = "回報寄件編號";
+      var inMsg = document.createElement("div");
+      inMsg.className = "fine";
+      inBox.appendChild(inInput);
+      inBox.appendChild(inBtn);
+      inBox.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var code = inInput.value.trim();
+        if (code.length < 3) { inMsg.textContent = "請輸入正確的寄件編號（至少 3 碼）。"; return; }
+        inBtn.disabled = true;
+        inBtn.textContent = "送出中…";
+        var nowYmd = ymd(new Date());
+        fbDb.collection("order_status").doc(d.orderNo).update({ trackIn: code, updatedAt: nowYmd }).then(function () {
+          if (NOTIFY_WEBHOOK_URL && window.fetch) {
+            fetch(NOTIFY_WEBHOOK_URL, {
+              method: "POST", mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ type: "trackIn", orderNo: d.orderNo, trackIn: code })
+            }).catch(function () {});
+          }
+          lookup(d.orderNo);
+        }).catch(function () {
+          inBtn.disabled = false;
+          inBtn.textContent = "回報寄件編號";
+          inMsg.textContent = "回報失敗，請直接私訊粉專即可。";
+        });
+      });
+      wrap.appendChild(inBox);
+      wrap.appendChild(inMsg);
     }
 
     out.appendChild(wrap);
