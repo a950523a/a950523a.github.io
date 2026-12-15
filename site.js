@@ -281,6 +281,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       publicStatusDoc: publicStatusDoc,
       notifyPayload: {
         orderNo: no, name: name, email: email,
+        product: customerDoc.product, payCh: customerDoc.payCh,
         planLabel: PLAN[val("plan")], psuLabel: psuLabel,
         shipLabel: val("ship"), payLabel: PAY[val("pay")],
         totalLabel: sum.total, recvName: customerDoc.recvName,
@@ -289,6 +290,9 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       }
     };
 
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "otp_sent", { plan: customerDoc.product, psu: customerDoc.psu, ship: customerDoc.ship, pay: customerDoc.payCh });
+    }
     sendOtpCode(email, document.getElementById("submitOrderBtn"), "送出訂單（寄送 Email 驗證碼）");
   });
 
@@ -322,6 +326,16 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       pendingOrder = null;
       if (otpBox) otpBox.hidden = true;
       if (otpVerifyBtn) { otpVerifyBtn.disabled = false; otpVerifyBtn.textContent = "確認驗證碼並送出"; }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", {
+          currency: "TWD",
+          value: Number(cur.customerDoc && cur.customerDoc.price) || 0,
+          plan: cur.customerDoc && cur.customerDoc.product || "",
+          psu: cur.customerDoc && cur.customerDoc.psu || "",
+          ship: cur.customerDoc && cur.customerDoc.ship || "",
+          pay: cur.customerDoc && cur.customerDoc.payCh || ""
+        });
+      }
 
       var syncMsg = document.getElementById("syncMsg");
       var out = document.getElementById("orderOut");
@@ -548,6 +562,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
         inBtn.textContent = "送出中…";
         var nowYmd = ymd(new Date());
         fbDb.collection("order_status").doc(d.orderNo).update({ trackIn: code, updatedAt: nowYmd }).then(function () {
+          if (typeof window.gtag === "function") window.gtag("event", "track_in_reported");
           if (NOTIFY_WEBHOOK_URL && window.fetch) {
             fetch(NOTIFY_WEBHOOK_URL, {
               method: "POST", mode: "no-cors",
@@ -576,6 +591,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     if (!fbDb) { out.textContent = "目前無法連線至查詢系統，請稍後再試。"; return; }
     out.textContent = "查詢中…";
     fbDb.collection("order_status").doc(no).get().then(function (doc) {
+      if (typeof window.gtag === "function") window.gtag("event", "track_order", { found: doc.exists });
       if (!doc.exists) {
         out.textContent = "找不到單號「" + no + "」。請確認單號大小寫與連字號是否正確（若是較早的訂單，可能尚未同步至線上查詢）。";
         return;
@@ -644,4 +660,20 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
   a.setAttribute("aria-label", "透過 Messenger 私訊海龜電能粉專");
   a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.88.39 2.88.39 5.52 0 10-4.14 10-9.27S17.52 2 12 2zm1.07 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg><span>私訊粉專</span>';
   document.body.appendChild(a);
+})();
+
+// GA4 全站外部轉換點擊追蹤（Messenger 私訊 / 好賣+ 賣場）
+(function () {
+  document.addEventListener("click", function (ev) {
+    if (typeof window.gtag !== "function") return;
+    var link = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    var page = location.pathname.split("/").pop() || "index.html";
+    if (href.indexOf("m.me/61582382523577") !== -1 || href.indexOf("facebook.com/profile.php?id=61582382523577") !== -1) {
+      window.gtag("event", "click_messenger", { page: page, label: link.classList.contains("fab-msg") ? "floating_button" : "inline_link" });
+    } else if (href.indexOf("famistore.famiport.com.tw") !== -1) {
+      window.gtag("event", "click_famistore", { page: page, destination: href.slice(0, 120) });
+    }
+  });
 })();
