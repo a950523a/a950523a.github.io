@@ -143,7 +143,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       if (!store) { err.textContent = "請填取件門市。"; storeEl.focus(); return; }
     }
     if (!name) { err.textContent = "請填稱呼，我才知道怎麼稱呼您。"; nameEl.focus(); return; }
-    if (!contact) { err.textContent = "請填聯絡方式（LINE ID、手機或 FB 名稱），方便後續通知。"; if (contactEl) contactEl.focus(); return; }
+    if (!contact) { err.textContent = "請填聯絡方式（建議填 LINE ID、手機或 Email；粉專無法主動私訊）。"; if (contactEl) contactEl.focus(); return; }
     err.textContent = "";
 
     var submitBtn = document.getElementById("submitOrderBtn");
