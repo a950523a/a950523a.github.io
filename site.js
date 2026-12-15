@@ -8,7 +8,7 @@ var TURTLE_FIREBASE_CONFIG = {
   appId: "1:823327940229:web:a8e42e5e14550b5bab13ec"
 };
 // 填入部署好的 Google Apps Script 網頁應用程式網址（notify-apps-script.gs），即可在收到新填單時自動寄 Email 通知
-var NOTIFY_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwDCWXqUyz-egah8lR666GLccTaky4GwZWXy9QUi1CmFImpWg5d-M_AacTrl--Qgc7_/exec";
+var NOTIFY_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx8AT553WiSLMCqSICGpOQuv4kR7iXa2jb1uHz62bYBt3xMa_DdvCfidYHdfrQcdt-ETw/exec";
 
 var fbDb = null;
 try {
