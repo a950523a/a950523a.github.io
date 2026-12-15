@@ -325,6 +325,14 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
   var PRODUCTS = { retrofit: "原廠充電器改裝", xt90: "XT90 版", board: "控制盒（單買）", sensor: "輪速感應器", repair: "維修／移植電源", other: "其他" };
   var SHIP = { store: "店到店寄送", home: "宅配到府", meet: "新北中和面交" };
   var PAY = { transfer: "轉帳（寄回免運）", famistore: "好賣+下單", cash: "面交付現" };
+  var CARRIERS = {
+    fami: { name: "全家店到店", url: "https://www.famiport.com.tw/Web_Famiport/page/process.aspx" },
+    seven: { name: "7-11 交貨便", url: "https://eservice.7-11.com.tw/e-tracking/search.aspx" },
+    famistore: { name: "好賣+（全家）", url: "https://www.famiport.com.tw/Web_Famiport/page/process.aspx" },
+    tcat: { name: "黑貓宅急便", url: "https://www.t-cat.com.tw/inquire/trace.aspx" },
+    post: { name: "中華郵政", url: "https://postserv.post.gov.tw/pstmail/main_mail.html" },
+    other: { name: "物流", url: "" }
+  };
   var STEPS = [["ordered", "1. 已填單"], ["received", "2. 已收到"], ["making", "3. 製作／改裝中"], ["shipped", "4. 已寄出"], ["delivered", "5. 已交付"]];
   var POLICY_START = "2026-10-01", PSU_DAYS_CHANGE = "2026-11-26";
 
@@ -381,7 +389,10 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     addMeta("填單日期", d.ordered || "—");
     if (d.ship && SHIP[d.ship]) addMeta("交貨方式", SHIP[d.ship]);
     if (d.payCh && PAY[d.payCh]) addMeta("付款方式", PAY[d.payCh]);
-    if (d.trackOut) addMeta("寄回物流單號", d.trackOut);
+    if (d.trackOut) {
+      var cInfo = CARRIERS[d.trackCarrier] || (d.payCh === "famistore" ? CARRIERS.famistore : d.ship === "store" ? CARRIERS.fami : null);
+      addMeta("寄回物流單號", (cInfo ? cInfo.name + "：" : "") + d.trackOut);
+    }
     if (d.delivered) addMeta("交付日期", d.delivered);
 
     if (d.status === "delivered" && d.delivered && d.delivered >= POLICY_START) {
@@ -400,6 +411,42 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     }
     if (d.updatedAt) addMeta("最後更新", d.updatedAt);
     wrap.appendChild(meta);
+
+    if (d.trackOut) {
+      var car = CARRIERS[d.trackCarrier] || (d.payCh === "famistore" ? CARRIERS.famistore : d.ship === "store" ? CARRIERS.fami : null);
+      var tBar = document.createElement("div");
+      tBar.className = "btns";
+      var tMsg = document.createElement("span");
+      tMsg.className = "fine";
+      if (car && car.url) {
+        var go = document.createElement("a");
+        go.className = "btn primary";
+        go.href = car.url;
+        go.target = "_blank";
+        go.rel = "noopener";
+        go.textContent = "複製單號並前往" + car.name + "查貨態";
+        go.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(d.trackOut).then(function () { tMsg.textContent = "已複製單號 " + d.trackOut + "，在新分頁貼上即可查詢。"; }).catch(function () {});
+          }
+        });
+        tBar.appendChild(go);
+      } else {
+        var cp = document.createElement("button");
+        cp.type = "button";
+        cp.className = "btn ghost";
+        cp.textContent = "複製寄回單號";
+        cp.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(d.trackOut).then(function () { tMsg.textContent = "已複製單號 " + d.trackOut; }).catch(function () {});
+          }
+        });
+        tBar.appendChild(cp);
+      }
+      tBar.appendChild(tMsg);
+      wrap.appendChild(tBar);
+    }
+
     out.appendChild(wrap);
   }
 
