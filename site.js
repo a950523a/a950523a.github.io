@@ -521,6 +521,10 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     }
 
     if (d.status === "ordered" && !d.trackIn && (d.ship === "store" || d.ship === "home")) {
+      var shipHint = document.createElement("div");
+      shipHint.className = "track-note";
+      shipHint.textContent = "📦 寄件提醒：請依「訂單建立成功」Email 內的超商門市資訊（全家／7-11）寄出原廠充電器，寄出後於下方輸入寄件編號回報即可（若找不到確認信，可點右下角 Messenger 洽詢）。";
+      wrap.appendChild(shipHint);
       var inBox = document.createElement("form");
       inBox.className = "track-form";
       inBox.style.marginTop = "4px";

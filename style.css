@@ -316,6 +316,14 @@ footer .fine{font-size:12px;color:var(--muted);margin-top:4px}
 .track-note{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:14px}
 @media (max-width:560px){.prog-steps{grid-template-columns:repeat(2,1fr)}.track-meta{grid-template-columns:1fr}}
 
+/* Inline FAQ Accordion (price.html) */
+details.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-bottom:10px}
+details.faq-item summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary::after{content:"+";font-size:18px;color:var(--accent);font-weight:700;flex:none}
+details.faq-item[open] summary::after{content:"−"}
+details.faq-item p{margin:10px 0 2px;font-size:14.5px;color:var(--muted);line-height:1.65}
+
 /* Floating Messenger DM Button */
 .fab-msg{
   position:fixed;right:18px;bottom:20px;z-index:30;
