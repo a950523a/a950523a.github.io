@@ -321,7 +321,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
   var PRODUCTS = { retrofit: "原廠充電器改裝", xt90: "XT90 版", board: "控制盒（單買）", sensor: "輪速感應器", repair: "維修／移植電源", other: "其他" };
   var SHIP = { store: "店到店寄送", home: "宅配到府", meet: "新北中和面交" };
   var PAY = { transfer: "轉帳（寄回免運）", famistore: "好賣+下單", cash: "面交付現" };
-  var STEPS = [["ordered", "1. 已填單"], ["making", "2. 製作／改裝中"], ["shipped", "3. 已寄出"], ["delivered", "4. 已交付"]];
+  var STEPS = [["ordered", "1. 已填單"], ["received", "2. 已收到"], ["making", "3. 製作／改裝中"], ["shipped", "4. 已寄出"], ["delivered", "5. 已交付"]];
   var POLICY_START = "2026-10-01", PSU_DAYS_CHANGE = "2026-11-26";
 
   function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -461,4 +461,17 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
   } else {
     loadFallback();
   }
+})();
+
+// 全站右下角浮動 Messenger 私訊按鈕
+(function () {
+  if (!document.body || document.querySelector(".fab-msg")) return;
+  var a = document.createElement("a");
+  a.className = "fab-msg";
+  a.href = "https://m.me/61582382523577";
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.setAttribute("aria-label", "透過 Messenger 私訊海龜電能粉專");
+  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.88.39 2.88.39 5.52 0 10-4.14 10-9.27S17.52 2 12 2zm1.07 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg><span>私訊粉專</span>';
+  document.body.appendChild(a);
 })();
