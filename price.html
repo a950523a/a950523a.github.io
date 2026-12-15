@@ -247,6 +247,66 @@
       <button type="submit" class="btn primary" id="trackBtn">查詢進度</button>
     </form>
     <div id="trackOut" aria-live="polite"></div>
+
+    <details class="faq-item" id="repairPanel" style="margin:6px 0 0">
+      <summary>需要申請保固或過保維修？（點此展開線上報修表單）</summary>
+      <form id="repairForm" style="display:grid;gap:12px;margin-top:12px">
+        <p class="fine" style="margin:0">控制盒保固 3 個月（非人為免費修或換）、代購主電源 7 天新品不良換新；過保主電源維修（僅收海龜電能使用款）：檢測費 NT$200、誤插 220V NT$400、過熱老化 NT$800（含帶載測試，修好保固 7 天）。</p>
+        <div class="row2">
+          <div class="field">
+            <label for="repOrigNo">原訂單單號（選填，查詢後自動帶入）</label>
+            <input type="text" id="repOrigNo" placeholder="例如 HG-261204-S1" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="repKind">申請類型</label>
+            <select id="repKind">
+              <option value="保固內異常">保固內異常（控制盒 3 個月／電源 7 天）</option>
+              <option value="過保主電源維修">過保主電源維修（NT$200～1,000）</option>
+              <option value="其他異常檢查">其他異常檢查／移植電源</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>異常現象（可複選）</label>
+          <div class="choices" id="repSymptoms">
+            <label class="choice"><input type="checkbox" value="完全不過電"><span>完全不過電</span></label>
+            <label class="choice"><input type="checkbox" value="無法交握／跳錯"><span>無法交握／跳錯</span></label>
+            <label class="choice"><input type="checkbox" value="輸出變低／充很慢"><span>輸出變低／充很慢</span></label>
+            <label class="choice"><input type="checkbox" value="誤插 220V"><span>誤插 220V</span></label>
+            <label class="choice"><input type="checkbox" value="螢幕或指示燈異常"><span>螢幕或指示燈異常</span></label>
+            <label class="choice"><input type="checkbox" value="線材／外殼異常"><span>線材／外殼異常</span></label>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="repName">稱呼</label>
+            <input type="text" id="repName" required maxlength="40" placeholder="方便我們稱呼您">
+          </div>
+          <div class="field">
+            <label for="repEmail">聯絡 Email（收受理確認與進度通知）</label>
+            <input type="email" id="repEmail" required maxlength="120" placeholder="例如 yourname@gmail.com">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="repShip">送修方式</label>
+            <select id="repShip">
+              <option value="store">店到店寄送檢修</option>
+              <option value="meet">新北中和面交檢修</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="repNote">異常發生經過與補充說明（選填）</label>
+            <input type="text" id="repNote" maxlength="300" placeholder="例如：充電到一半熄滅、有異味或螢幕顯示代碼">
+          </div>
+        </div>
+        <div class="btns" style="margin-top:2px">
+          <button type="submit" class="btn primary" id="repSubmitBtn">送出保固／維修申請</button>
+          <span class="fine" id="repMsg" aria-live="polite" style="align-self:center"></span>
+        </div>
+      </form>
+      <div id="repDoneBox" class="track-note" hidden style="margin-top:12px"></div>
+    </details>
   </div>
 </section>
 
@@ -312,6 +372,6 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="site.js?v=20261215k"></script>
+<script src="site.js?v=20261215l"></script>
 </body>
 </html>

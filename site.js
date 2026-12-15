@@ -581,6 +581,31 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       wrap.appendChild(inMsg);
     }
 
+    if (d.status !== "cancelled") {
+      var repBtnWrap = document.createElement("div");
+      repBtnWrap.className = "btns";
+      var repTrigger = document.createElement("button");
+      repTrigger.type = "button";
+      repTrigger.className = "btn ghost";
+      repTrigger.textContent = "針對此單號申請保固／維修";
+      repTrigger.addEventListener("click", function () {
+        var panel = document.getElementById("repairPanel");
+        var origInp = document.getElementById("repOrigNo");
+        var kindSel = document.getElementById("repKind");
+        if (origInp) origInp.value = d.orderNo || "";
+        if (kindSel && d.delivered && d.delivered >= POLICY_START) {
+          var boxActive = daysLeft(addMonths(d.delivered, 3)) >= 0;
+          kindSel.value = boxActive ? "保固內異常" : "過保主電源維修";
+        }
+        if (panel) {
+          panel.open = true;
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      repBtnWrap.appendChild(repTrigger);
+      wrap.appendChild(repBtnWrap);
+    }
+
     out.appendChild(wrap);
   }
 
@@ -612,6 +637,133 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
   if (qTrack) {
     document.getElementById("trackNo").value = qTrack;
     lookup(qTrack);
+  }
+
+  // 保固與維修線上申請表單（#repairForm）
+  var repForm = document.getElementById("repairForm");
+  if (repForm) {
+    if (location.hash === "#repairPanel") {
+      var rp = document.getElementById("repairPanel");
+      if (rp) rp.open = true;
+    }
+    var REP_ALPHA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+    function genRepairNo() {
+      var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+      var buf = new Uint8Array(4);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+      else for (var i = 0; i < 4; i++) buf[i] = Math.floor(Math.random() * 256);
+      var tail = "";
+      for (var j = 0; j < 4; j++) tail += REP_ALPHA[buf[j] % REP_ALPHA.length];
+      return "HG-" + String(d.getFullYear()).slice(-2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + tail;
+    }
+    repForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var nameEl = document.getElementById("repName");
+      var emailEl = document.getElementById("repEmail");
+      var msgEl = document.getElementById("repMsg");
+      var btn = document.getElementById("repSubmitBtn");
+      var doneBox = document.getElementById("repDoneBox");
+      var name = nameEl.value.trim();
+      var email = emailEl.value.trim().toLowerCase();
+      if (!name) { msgEl.textContent = "請填寫稱呼"; nameEl.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msgEl.textContent = "請填寫正確的 Email"; emailEl.focus(); return; }
+      var origNo = (document.getElementById("repOrigNo").value || "").trim().toUpperCase();
+      var kind = document.getElementById("repKind").value;
+      var ship = document.getElementById("repShip").value;
+      var noteTxt = (document.getElementById("repNote").value || "").trim();
+      var syms = [];
+      repForm.querySelectorAll("#repSymptoms input:checked").forEach(function (cb) { syms.push(cb.value); });
+      var notesArr = ["【售後報修】類型：" + kind];
+      if (origNo) notesArr.push("原單號：" + origNo);
+      if (syms.length) notesArr.push("異常現象：" + syms.join("、"));
+      if (noteTxt) notesArr.push("補充說明：" + noteTxt);
+      var fullNotes = notesArr.join("\n").slice(0, 980);
+
+      var repairNo = genRepairNo();
+      var nowYmd = ymd(new Date());
+      var custDoc = {
+        orderNo: repairNo,
+        origOrderNo: origNo || "",
+        source: "site",
+        name: name,
+        contact: email,
+        product: "repair",
+        psu: "none",
+        status: "ordered",
+        ordered: nowYmd,
+        delivered: "",
+        price: null,
+        serial: "", hw: "", fw: "",
+        notes: fullNotes,
+        charger: "",
+        ship: ship,
+        recvName: "", recvPhone: "", recvStore: "",
+        broken: false,
+        heard: "",
+        payCh: "",
+        trackIn: "", trackOut: "",
+        shipFee: null, shipFeeBy: "",
+        log: [],
+        created: nowYmd
+      };
+      var pubDoc = {
+        orderNo: repairNo,
+        product: "repair",
+        status: "ordered",
+        ordered: nowYmd,
+        delivered: "",
+        psu: "none",
+        price: null,
+        ship: ship,
+        payCh: "",
+        trackIn: "",
+        trackOut: "",
+        publicNote: "",
+        updatedAt: nowYmd
+      };
+
+      btn.disabled = true;
+      btn.textContent = "送出申請中…";
+      msgEl.textContent = "";
+      var tasks = [];
+      if (fbDb) {
+        tasks.push(fbDb.collection("customers").add(custDoc));
+        tasks.push(fbDb.collection("order_status").doc(repairNo).set(pubDoc).catch(function () {}));
+      }
+      Promise.all(tasks).then(function () {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "repair_request", { kind: kind, has_orig_no: !!origNo });
+        }
+        if (NOTIFY_WEBHOOK_URL && window.fetch) {
+          fetch(NOTIFY_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "repairRequest",
+              orderNo: repairNo,
+              origOrderNo: origNo,
+              name: name,
+              email: email,
+              kind: kind,
+              shipLabel: SHIP[ship] || ship,
+              symptoms: syms.join("、"),
+              notes: noteTxt
+            })
+          }).catch(function () {});
+        }
+        repForm.reset();
+        btn.disabled = false;
+        btn.textContent = "送出保固／維修申請";
+        if (doneBox) {
+          doneBox.textContent = "✅ 已收到您的報修申請！維修單號：" + repairNo + (origNo ? "（關聯原單 " + origNo + "）" : "") + "。受理確認信已寄至 " + email + "。建議先拍張異常照片或短片，直接回覆該信或點右下角 Messenger 傳給我們，可先遠端初判、省一趟運費！";
+          doneBox.hidden = false;
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = "送出保固／維修申請";
+        msgEl.textContent = "送出失敗，請稍後再試或直接點右下角 Messenger 聯繫。";
+      });
+    });
   }
 })();
 
