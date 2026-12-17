@@ -50,7 +50,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
 
   function syncOrderFields() {
     Array.prototype.forEach.call(form.querySelectorAll("[data-box]"), function (el) { el.textContent = boxPrice(el.getAttribute("data-box")); });
-    document.getElementById("ownHint").textContent = val("plan") === "retrofit" ? "要鑽孔，一定要是我指定的那款，請在備註寫上型號，收到後會核對" : "輸出是 XT90 接頭就能用（沒有可加焊，NT$200）";
+    document.getElementById("ownHint").textContent = val("plan") === "retrofit" ? "要鑽孔，一定要是我指定的那款；網站沒有放購買連結，請先私訊問型號" : "輸出是 XT90 接頭就能用（沒有可加焊，NT$200）";
     renderSum();
     shipInfo.hidden = !isStore();
     heardWrap.hidden = heardEl.value !== "other";
