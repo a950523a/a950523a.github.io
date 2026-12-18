@@ -767,7 +767,51 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
   }
 })();
 
-// 現貨狀態：優先讀取 Firebase public/stock（只含狀態、不含數量），無資料則退回 stock.json
+// 即時現貨：讀一次 Firebase public/stock（只含狀態、不含數量），沒資料或失敗退回 stock.json；
+// #stock 清單和各頁的 [data-stock] 標籤共用同一次讀取。後台改庫存，網站就跟著變，不要在 HTML 寫死「缺貨」。
+var loadStock = (function () {
+  var p = null;
+  function fallback() {
+    if (!window.fetch) return Promise.resolve(null);
+    return fetch("stock.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  return function () {
+    if (p) return p;
+    p = fbDb ? fbDb.collection("public").doc("stock").get().then(function (doc) {
+      var d = doc.exists ? doc.data() : null;
+      return d && d.items && d.items.length ? d : fallback();
+    }).catch(fallback) : fallback();
+    return p;
+  };
+})();
+
+// [data-stock="品名|品名"]：取其中最缺的狀態。有 data-show="out" 只在該狀態顯示；否則換成 data-in / data-low / data-out 的文字。
+// 讀不到或後台沒有這個品名時保持原樣（預設 hidden 或「看即時現貨」連結）。
+(function () {
+  var els = document.querySelectorAll("[data-stock]");
+  if (!els.length) return;
+  var RANK = { "in": 0, low: 1, out: 2 }, TXT = { "in": "有現貨", low: "少量現貨", out: "目前缺貨" };
+  loadStock().then(function (d) {
+    if (!d || !d.items) return;
+    var map = {};
+    d.items.forEach(function (it) { map[it.name] = it.status; });
+    Array.prototype.forEach.call(els, function (el) {
+      var st = null;
+      el.getAttribute("data-stock").split("|").forEach(function (n) {
+        var s = map[n];
+        if (!RANK.hasOwnProperty(s)) return;
+        if (st === null || RANK[s] > RANK[st]) st = s;
+      });
+      if (st === null) return;
+      var show = el.getAttribute("data-show");
+      if (show) { el.hidden = show.split(" ").indexOf(st) < 0; return; }
+      el.textContent = el.getAttribute("data-" + st) || TXT[st];
+      el.hidden = false;
+    });
+  });
+})();
+
+// 現貨清單（shop.html / price.html 的 #stock）
 (function () {
   var sec = document.getElementById("stock");
   if (!sec) return;
@@ -788,17 +832,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     sec.hidden = false;
     return true;
   }
-  function loadFallback() {
-    if (!window.fetch) return;
-    fetch("stock.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(renderStock).catch(function () {});
-  }
-  if (fbDb) {
-    fbDb.collection("public").doc("stock").get().then(function (doc) {
-      if (!doc.exists || !renderStock(doc.data())) loadFallback();
-    }).catch(loadFallback);
-  } else {
-    loadFallback();
-  }
+  loadStock().then(renderStock);
 })();
 
 // 全站右下角浮動 Messenger 私訊按鈕
