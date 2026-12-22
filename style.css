@@ -307,13 +307,14 @@ footer .fine{font-size:12px;color:var(--muted);margin-top:4px}
 .track-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:14px}
 .track-form{display:flex;gap:10px;flex-wrap:wrap}
 .track-form input{flex:1 1 220px;min-width:0;font:inherit;font-family:ui-monospace,Consolas,monospace;text-transform:uppercase;color:var(--text);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:7px;padding:9px 12px}
-.prog-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0}
+.prog-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:6px 0}
 .prog-step{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 8px;text-align:center;font-size:13px;color:var(--muted);font-weight:600}
 .prog-step.done{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .prog-step.cur{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .track-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 .track-meta div b{display:block;font-size:12px;color:var(--muted);font-weight:500}
 .track-note{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:14px}
+@media (max-width:720px){.prog-steps{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.prog-steps{grid-template-columns:repeat(2,1fr)}.track-meta{grid-template-columns:1fr}}
 
 /* Inline FAQ Accordion (price.html) */

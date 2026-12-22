@@ -419,7 +419,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     post: { name: "中華郵政", url: "https://postserv.post.gov.tw/pstmail/main_mail.html" },
     other: { name: "物流", url: "" }
   };
-  var STEPS = [["ordered", "1. 已填單"], ["received", "2. 已收到"], ["making", "3. 製作／改裝中"], ["shipped", "4. 已寄出"], ["delivered", "5. 已交付"]];
+  var STEPS = [["ordered", "1. 已填單"], ["received", "2. 已收到"], ["making", "3. 製作／改裝中"], ["done", "4. 已完成"], ["shipped", "5. 已寄出"], ["delivered", "6. 已交付"]];
   var POLICY_START = "2026-10-01", PSU_DAYS_CHANGE = "2026-11-26";
 
   function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
