@@ -438,7 +438,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
 (function () {
   var form = document.getElementById("trackForm");
   if (!form) return;
-  var PRODUCTS = { retrofit: "原廠充電器改裝", xt90: "XT90 版", board: "控制盒（單買）", sensor: "輪速感應器", repair: "維修／移植電源", other: "其他" };
+  var PRODUCTS = { retrofit: "原廠充電器改裝", xt90: "XT90 版", board: "控制盒（單買）", sensor: "輪速感應器", holder: "TES 充電槍掛座", plateLed: "牌照燈 LED", repair: "維修／移植電源", other: "其他" };
   var SHIP = { store: "店到店寄送", home: "宅配到府", meet: "新北中和面交" };
   var PAY = { transfer: "轉帳（寄回免運）", famistore: "好賣+下單", cash: "面交付現" };
   var CARRIERS = {
@@ -500,7 +500,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       meta.appendChild(box);
     }
     addMeta("單號", d.orderNo);
-    addMeta("品項", PRODUCTS[d.product] || d.product || "—");
+    addMeta("品項", d.itemSummary || PRODUCTS[d.product] || d.product || "—");
     addMeta("金額", typeof d.price === "number" && d.price > 0 ? "NT$" + Math.round(d.price).toLocaleString("en-US") : "確認中");
     addMeta("填單日期", d.ordered || "—");
     if (d.ship && SHIP[d.ship]) addMeta("交貨方式", SHIP[d.ship]);
