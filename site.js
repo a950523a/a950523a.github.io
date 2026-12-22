@@ -58,6 +58,29 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     var hiddenPick = form.querySelector('input[name="pay"]:checked');
     if (!hiddenPick || hiddenPick.closest("label").hidden) form.querySelector('input[name="pay"][value="transfer"]').checked = true;
     document.getElementById("payHint").textContent = PAY_HINT[val("pay")] || "";
+    var chainSeven = document.getElementById("chainSevenOpt");
+    var isFamiPay = isStore() && val("pay") === "famistore";
+    if (chainSeven) chainSeven.hidden = isFamiPay;
+    if (isFamiPay) {
+      var famiRadio = form.querySelector('input[name="storeChain"][value="全家"]');
+      if (famiRadio) famiRadio.checked = true;
+    }
+    var chain = val("storeChain") || "全家";
+    var mapLink = document.getElementById("storeMapLink");
+    var storeInp = document.getElementById("oStore");
+    var codeInp = document.getElementById("oStoreCode");
+    var chainHint = document.getElementById("storeChainHint");
+    if (mapLink) {
+      mapLink.href = chain === "7-11" ? "https://emap.pcsc.com.tw/" : "https://www.family.com.tw/Marketing/zh/Map";
+      mapLink.textContent = chain === "7-11" ? "開啟 7-11 官方門市地圖查詢 ↗" : "開啟全家官方門市地圖查詢 ↗";
+    }
+    if (storeInp) storeInp.placeholder = chain === "7-11" ? "例如：自立門市（請填完整門市名）" : "例如：中和秀吉店（請填完整店名）";
+    if (codeInp) codeInp.placeholder = chain === "7-11" ? "例如：123456（6 碼店號）" : "例如：016923（6 碼店號／服務代號）";
+    if (chainHint) {
+      chainHint.textContent = isFamiPay
+        ? "好賣+ 限寄全家超商（若想寄 7-11 請將上方付款方式改為「轉帳」）；請填完整店名，勿只填縣市。"
+        : "請填寫完整店名（如「新竹東門店」「自立門市」），勿只填縣市或地址；可點上方連結查詢官方門市名稱與店號。";
+    }
   }
 
   var PSU_LO = 2000, PSU_HI = 3000;
@@ -174,14 +197,21 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     e.preventDefault();
     var nameEl = document.getElementById("oName"), name = nameEl.value.trim(), err = document.getElementById("oErr");
     var emailEl = document.getElementById("oEmail"), email = emailEl ? emailEl.value.trim().toLowerCase() : "";
-    var recvEl = document.getElementById("oRecv"), phoneEl = document.getElementById("oPhone"), storeEl = document.getElementById("oStore");
-    var recv = recvEl.value.trim(), phone = phoneEl.value.replace(/[\s-]/g, ""), store = storeEl.value.trim();
+    var recvEl = document.getElementById("oRecv"), phoneEl = document.getElementById("oPhone"), storeEl = document.getElementById("oStore"), codeEl = document.getElementById("oStoreCode");
+    var chain = val("storeChain") || "全家";
+    var recv = recvEl.value.trim(), phone = phoneEl.value.replace(/[\s-]/g, "");
+    var rawStore = storeEl.value.trim().replace(/^(?:全家|7-11|7-ELEVEN|711|統一超商)\s*/i, "").trim();
+    var storeCode = codeEl ? codeEl.value.trim().replace(/\s+/g, "") : "";
+    var CITY_ONLY_RE = /^(?:[台臺][北中南東]|新北|桃園|基隆|新竹|苗栗|彰化|南投|雲林|嘉義|屏東|宜蘭|花蓮|臺東|台東|澎湖|金門|連江)[縣市]?(?:[\u4e00-\u9fa5]{1,3}[區鄉鎮市])?$/;
 
     if (isStore()) {
       if (!recv) { err.textContent = "請填收件人姓名，取貨時要核對證件。"; recvEl.focus(); return; }
       if (!/^09\d{8}$/.test(phone)) { err.textContent = "請填 09 開頭的 10 碼手機號碼。"; phoneEl.focus(); return; }
-      if (!store) { err.textContent = "請填取件門市。"; storeEl.focus(); return; }
+      if (!rawStore || rawStore.length < 2) { err.textContent = "請填寫完整的取件門市名稱（例如：新竹東門店、自立門市）。"; storeEl.focus(); return; }
+      if (CITY_ONLY_RE.test(rawStore)) { err.textContent = "請填寫具體的「門市名稱」（例如：新竹東門店、自立門市），不能只填縣市或行政區喔！可點上方連結查官方門市地圖。"; storeEl.focus(); return; }
+      if (/(?:路|街|段|巷|弄|號)$/.test(rawStore) && !/(?:店|門市)$/.test(rawStore)) { err.textContent = "這裡看起來像是地址，請填寫超商「門市名稱」（例如：新竹東門店），可點上方連結查詢。"; storeEl.focus(); return; }
     }
+    var store = chain + " " + rawStore + (storeCode ? "（店號 " + storeCode + "）" : "");
     if (!name) { err.textContent = "請填稱呼。"; nameEl.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "請填寫正確的 Email 信箱以接收驗證碼與訂單通知。"; if (emailEl) emailEl.focus(); return; }
     err.textContent = "";

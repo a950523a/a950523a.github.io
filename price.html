@@ -166,9 +166,26 @@
                 <input type="tel" id="oPhone" autocomplete="shipping tel" inputmode="tel" maxlength="20" placeholder="0912345678">
               </div>
             </div>
-            <div>
-              <label class="lbl" for="oStore">全家取件門市 <span class="hint">（必填，門市名稱或店號）</span></label>
-              <input type="text" id="oStore" maxlength="60">
+            <div style="margin-top:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+                <span class="lbl" style="margin:0">取件超商 <span class="hint">（必填）</span></span>
+                <a id="storeMapLink" href="https://www.family.com.tw/Marketing/zh/Map" target="_blank" rel="noopener" style="font-size:13px;font-weight:600">開啟全家官方門市地圖查詢 ↗</a>
+              </div>
+              <div class="opts" style="margin-bottom:6px">
+                <label><input type="radio" name="storeChain" value="全家" checked> 全家店到店</label>
+                <label id="chainSevenOpt"><input type="radio" name="storeChain" value="7-11"> 7-11 交貨便</label>
+              </div>
+              <div class="grid2">
+                <div>
+                  <label class="lbl" for="oStore">取件門市名稱 <span class="hint">（必填，勿只填縣市）</span></label>
+                  <input type="text" id="oStore" maxlength="40" placeholder="例如：中和秀吉店">
+                </div>
+                <div>
+                  <label class="lbl" for="oStoreCode">門市店號／服務代號 <span class="hint">（選填，建議填寫）</span></label>
+                  <input type="text" id="oStoreCode" inputmode="numeric" maxlength="20" placeholder="例如：016923（6 碼店號）">
+                </div>
+              </div>
+              <span class="hint" id="storeChainHint">請填寫完整店名（如「新竹東門店」），勿只填縣市；可點上方連結查詢官方門市名稱與 6 碼店號。</span>
             </div>
           </fieldset>
 
@@ -372,6 +389,6 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="site.js?v=20261222a"></script>
+<script src="site.js?v=20261222b"></script>
 </body>
 </html>
