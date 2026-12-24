@@ -148,7 +148,7 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
 <header class="cover">
   <div class="brand">海龜電能 · TURTLE POWER</div>
   <h1>基礎款 TES 充電控制盒<br>使用說明書</h1>
-  <p class="sub">2026 年 11 月版</p>
+  <p class="sub">2026 年 12 月版</p>
   <figure>
     <img src="img/hero.jpg" alt="基礎款控制盒（OLED 版）外觀：黑色外殼，上蓋有螢幕、三顆指示燈、一顆按鍵、電感窗" width="1600" height="900">
     <figcaption>產品外觀（3D 渲染圖，OLED 版；實際顏色依出貨為準）</figcaption>
@@ -271,6 +271,7 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
 <ul>
   <li>充滿、到充電上限、或車子要求停止時會自己結束，<span class="dot g"></span><b>綠燈恆亮</b>（到下一次開始或關掉電源為止）。</li>
   <li>要提早停止：<span class="ver">一般版</span><b>按下</b>按鍵就停；<span class="ver o">OLED 版</span>充電中<b>短按、放開時</b>停止。</li>
+  <li>充電中電源沒電了（插座跳電、插頭鬆脫、電源關掉）：約 10 秒後自動停止，<b>電恢復後不會自己接著充</b>，要再按一下按鍵。快充飽時遇到，可能會當成充電完成（綠燈恆亮）。</li>
   <li>停止充電、回到待機後再拔充電槍。</li>
 </ul>
 <div class="oleds">
@@ -379,7 +380,7 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
   <tr><td><span class="dot r"></span>紅</td><td>恆亮</td><td>故障停止或緊急停止。多數故障 10 秒後自動回到待機、紅燈熄滅（充電槍鬆脫只亮 1 秒）；按鍵觸發的緊急停止要按一下才會熄</td><td class="ledimg"><img src="img/led_red.png" alt="紅燈恆亮" width="480" height="366"></td></tr>
   <tr><td><span class="dot r"></span>紅</td><td>快閃（每秒 4 下）</td><td>電流超過上限＋1.5 A（<a href="#oc">5.4</a>）；停止後會一直閃到按鍵清除</td><td class="ledimg"><img src="img/led_red.png" alt="紅燈亮" width="480" height="366"><img src="img/led_yellow.png" alt="紅燈滅" width="480" height="366"></td></tr>
   <tr><td><span class="dot r"></span>紅</td><td>慢閃（每秒 1 下）</td><td>待機中：電源電壓高於 120 V，不能開始</td><td class="ledimg"><img src="img/led_red.png" alt="紅燈亮" width="480" height="366"><img src="img/led_yellow.png" alt="紅燈滅" width="480" height="366"></td></tr>
-  <tr><td><span class="dot r"></span>紅</td><td>每秒短閃一下</td><td>量不到電流：檢查 J1 接線，或電源有沒有輸出</td><td class="ledimg"><img src="img/led_red.png" alt="紅燈亮" width="480" height="366"><img src="img/led_yellow.png" alt="紅燈滅" width="480" height="366"></td></tr>
+  <tr><td><span class="dot r"></span>紅</td><td>每秒短閃一下</td><td>充電中一直量不到電流：檢查 J1 接線，或電源有沒有輸出</td><td class="ledimg"><img src="img/led_red.png" alt="紅燈亮" width="480" height="366"><img src="img/led_yellow.png" alt="紅燈滅" width="480" height="366"></td></tr>
 </table></div>
 <p class="sub">「樣子」是渲染圖；會閃的燈左邊一格是亮、右邊一格是滅。</p>
 <h3>OLED 畫面怎麼看 <span class="ver o">OLED 版</span></h3>
@@ -398,9 +399,10 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
   <tr><td><img class="oled" src="img/oled/f_bms_batt.png" alt="Vehicle battery fault" width="512" height="256"></td><td>車子的電池回報故障</td><td>看車輛儀表，必要時找車廠</td><td>10 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_cp_lost.png" alt="Connector loose" width="512" height="256"></td><td>充電中 CP 訊號斷了（槍鬆脫）</td><td>重新插好並鎖緊</td><td>1 秒</td></tr>
   <tr><td><img class="oled" src="img/oled/f_overcurrent.png" alt="Over current" width="512" height="256"></td><td>電流超過上限＋1.5 A 連續 5 秒（<a href="#oc">5.4</a>）</td><td>把電源電流調低，按一下清除，再按一下開始</td><td>10 秒（紅燈續閃）</td></tr>
+  <tr><td><img class="oled" src="img/oled/f_psu_lost.png" alt="No PSU output" width="512" height="256"></td><td>充電到一半電源沒有輸出：車子要電流，實際電流卻連續 10 秒幾乎是 0</td><td>檢查插座有沒有電、電源有沒有開、插頭有沒有鬆；電恢復後按一下重新開始</td><td>10 秒（控制盒沒電了就直接關機）</td></tr>
   <tr><td><img class="oled" src="img/oled/f_estop.png" alt="E-STOP pressed" width="512" height="256"></td><td>按住按鍵 3 秒緊急停止</td><td>確認安全後按一下（放開就重新開始）</td><td>按鍵</td></tr>
   <tr><td><img class="oled" src="img/oled/f_vehicle_estop.png" alt="Vehicle E-stop" width="512" height="256"></td><td>車子送出緊急停止</td><td>剛充完時出現屬正常</td><td>5 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/check_j1.png" alt="Check J1 wire" width="512" height="256"></td><td>車子要電流、控制盒卻連續 10 秒讀到 0（不停止充電，但<b>這段期間沒有過電流保護</b>）</td><td>停止、關電源，檢查 J1 的 PSU−／GUN− 有沒有接反，電源電壓、電流旋鈕有沒有開</td><td>讀到電流後自動解除</td></tr>
+  <tr><td><img class="oled" src="img/oled/check_j1.png" alt="Check J1 wire" width="512" height="256"></td><td>開始充電後一直沒量到電流：車子要電流、控制盒卻連續 10 秒讀到 0（不停止充電，但<b>這段期間沒有過電流保護</b>）</td><td>停止、關電源，檢查 J1 的 PSU−／GUN− 有沒有接反，電源電壓、電流旋鈕有沒有開</td><td>讀到電流後自動解除</td></tr>
 </table></div>
 <h3>其他狀況</h3>
 <div class="tablewrap"><table>
@@ -431,6 +433,7 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
 <ul>
   <li>照 TES 規範跟車子交握，車子同意才開始充。</li>
   <li>電流超過出廠上限＋1.5 A 連續 5 秒停止；車子通訊中斷超過 1 秒停止；充電槍 CP 斷開停止。</li>
+  <li>充電中電源沒有輸出約 10 秒停止，不會自己重新開始。</li>
   <li>沒偵測到電源電壓不能開始。</li>
 </ul>
 <p class="sub">控制盒沒有切斷直流輸出的開關：停止時是通知車子斷開車上的接觸器。真正切斷電源請關掉電源供應器。</p>
