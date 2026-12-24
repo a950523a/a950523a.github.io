@@ -233,7 +233,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
       "方案：" + PLAN[val("plan")],
       "控制盒：" + BOX_NAME[val("box")] + " " + boxPrice(val("box")),
       "主電源：" + psuLabel,
-      "原廠充電器：" + val("charger") + (document.getElementById("chargerBroken").checked ? "（電源板已燒掉，充電槍完好）" : ""),
+      "原廠充電器：" + val("charger") + (document.getElementById("chargerBroken").checked ? "（壞掉沒辦法充電，充電槍完好）" : ""),
       "拆下的零件：" + (val("keepParts") === "discard" ? "不用寄回，交給海龜電能處理" : "寄回給我"),
       "交貨方式：" + val("ship"),
       "付款方式：" + PAY[val("pay")]
