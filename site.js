@@ -23,7 +23,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
 (function () {
   var form = document.getElementById("orderForm");
   if (!form) return;
-  var PLAN = { retrofit: "原廠充電器改裝（鑽孔費 NT$300）", xt90: "XT90 版（免施工費）" };
+  var PLAN = { retrofit: "原廠充電器改裝（鑽孔費 NT$400）", xt90: "XT90 版（免施工費）" };
   var BOX_NAME = { hw: "高階款", basic: "基礎款", basicOled: "基礎款 OLED 版" };
   var BOX_PRICE = { retrofit: { hw: 3200, basic: 2000, basicOled: 2400 }, xt90: { hw: 3300, basic: 2100, basicOled: 2500 } };
   function boxPrice(k) { return "NT$" + BOX_PRICE[val("plan")][k].toLocaleString("en-US"); }
@@ -92,7 +92,7 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     var rows = [], fixed = 0, plan = val("plan");
     var box = BOX_PRICE[plan][val("box")];
     rows.push([BOX_NAME[val("box")] + "控制盒" + (plan === "xt90" ? "（XT90 版）" : ""), nt(box)]); fixed += box;
-    if (plan === "retrofit") { rows.push(["鑽孔費", nt(300)]); fixed += 300; }
+    if (plan === "retrofit") { rows.push(["鑽孔費", nt(400)]); fixed += 400; }
     ADDONS.forEach(function (a) { if (document.getElementById(a[0]).checked) { rows.push([a[1], nt(a[2])]); fixed += a[2]; } });
     if (isStore() && val("pay") === "famistore") { rows.push(["寄回運費（好賣+）", nt(60)]); fixed += 60; }
     var buy = val("psu") === "buy";
