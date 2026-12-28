@@ -256,13 +256,16 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
     ].filter(Boolean).join("\n");
 
     var finalPrice = sum.exact ? sum.exactTotal : null;
+    var BOX_TIER_MAP = { hw: "pro", basic: "basic", basicOled: "basic_oled" };
     var customerDoc = {
       orderNo: no,
       source: "site",
       name: name.slice(0, 100),
       contact: email.slice(0, 200),
       product: val("plan"),
+      boxTier: BOX_TIER_MAP[val("box")] || "",
       psu: val("psu"),
+      psuPrice: (val("psu") === "buy" && hasExactPsu()) ? Math.round(liveConfig.psuPrice) : null,
       status: "ordered",
       ordered: orderedYmd,
       delivered: "",
