@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- 由 e/build.py 產生，內容改 e/codes.json -->
+<!-- Google Analytics（2026-11-27） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JX60J5KY4P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JX60J5KY4P");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>故障碼查詢：充電停止怎麼排除｜海龜電能</title>
+<meta name="description" content="海龜電能充電控制盒的故障碼說明：車輛沒有回應、充電槍鬆脫、電源沒有輸出等狀況，每個故障碼該先檢查什麼、什麼時候該送修。">
+<link rel="canonical" href="https://a950523a.github.io/e/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="海龜電能">
+<meta property="og:title" content="故障碼查詢：充電停止怎麼排除｜海龜電能">
+<meta property="og:description" content="海龜電能充電控制盒的故障碼說明：車輛沒有回應、充電槍鬆脫、電源沒有輸出等狀況，每個故障碼該先檢查什麼、什麼時候該送修。">
+<meta property="og:url" content="https://a950523a.github.io/e/">
+<meta property="og:image" content="https://a950523a.github.io/img/og-cover.jpg">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" type="image/png" sizes="48x48" href="../img/favicon-48.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css?v=20261215c">
+<style>
+.cd{font-variant-numeric:tabular-nums;color:var(--accent);margin-right:6px}
+summary small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+details.faq-item .fb p{color:var(--text);font-size:16px}
+details.faq-item .fb .h{font-weight:700;margin:14px 0 4px}
+.ck{margin:0;padding-left:1.4em}.ck li{margin:8px 0}.ck label{cursor:pointer}
+.ck input{width:18px;height:18px;vertical-align:-3px;margin-right:4px;accent-color:var(--accent)}
+.ck input:checked+span{color:var(--muted);text-decoration:line-through}
+.find input{font:inherit;font-size:18px;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)}
+details.hit{border:2px solid var(--accent)}
+#codes,#codes details{scroll-margin-top:84px}
+#sum{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><picture><source srcset="../img/logo-icon-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/logo-icon.png" width="36" height="32" alt=""></picture>海龜電能</a>
+    <nav>
+      <a href="../retrofit.html">改裝</a>
+      <a href="../controllers.html">控制盒</a>
+      <a href="../shop.html">配件</a>
+      <a aria-current="true" href="../help.html">說明</a>
+      <a class="order" href="../price.html#order">下單</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>故障碼查詢</h2>
+  <div class="note" id="stop"><b>有焦味、冒煙、插頭或槍頭燙手：</b>直接關掉電源，不要再試。不要打開外殼，裡面有高壓直流電。</div>
+  <div class="find"><label for="q">輸入螢幕上的故障碼或文字</label><input id="q" type="search" autocomplete="off" placeholder="例如 E013 或 充電槍鬆脫"></div>
+  <p class="fine" id="msg" aria-live="polite">掃螢幕上的 QR Code 會直接打開對應的說明。螢幕沒有 E 開頭的故障碼（基礎款、舊版韌體）時，用顯示的文字找。</p>
+</section>
+
+<section id="codes">
+<details class="faq-item" id="011" data-q="011 沒有偵測到車輛 no vehicle found 車輛沒有回應 no can permit"><summary><span><b class="cd">E011</b> 沒有偵測到車輛<small>No vehicle found</small></span></summary><div class="fb" data-lab="E011"><p>按了開始，15 秒內沒有偵測到車輛。最常見的原因是充電槍沒有插到底。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>把充電槍拔出來，重新插到底，確認卡榫有扣住。</span></label></li><li><label><input type="checkbox"> <span>看槍頭和車上充電座的端子有沒有髒污、歪掉或變色。有焦痕或變色就不要再用。</span></label></li><li><label><input type="checkbox"> <span>照平常充電的方式準備好車輛，再按一次開始。</span></label></li></ol><p class="h">還是不行</p><p>重插幾次都一樣，可能是充電槍的 CP／VP 線或控制盒的接頭鬆了，請送修。</p></div></details>
+<details class="faq-item" id="012" data-q="012 收不到車輛訊號 no can from car 車輛沒有回應 no can permit"><summary><span><b class="cd">E012</b> 收不到車輛訊號<small>No CAN from car</small></span></summary><div class="fb" data-lab="E012"><p>充電槍有插到，但完全收不到車輛的通訊（CAN）訊號。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>停止後拔出充電槍，等 10 秒再插到底，重新開始。</span></label></li><li><label><input type="checkbox"> <span>看槍頭的小端子有沒有歪掉、縮進去或髒污。</span></label></li><li><label><input type="checkbox"> <span>如果槍是最近才接的或自己接線，請在斷電後檢查 CAN H、CAN L 有沒有接反或鬆脫。</span></label></li><li><label><input type="checkbox"> <span>可以的話換一台車，或把車騎去別的 TES 充電站試，看問題跟著哪一邊。</span></label></li></ol><p class="h">還是不行</p><p>別的 TES 充電站能充、這支不行，多半是槍線或控制盒，請送修。</p></div></details>
+<details class="faq-item" id="013" data-q="013 車輛不同意充電 car refuses 車輛沒有回應 no can permit"><summary><span><b class="cd">E013</b> 車輛不同意充電<small>Car refuses</small></span></summary><div class="fb" data-lab="E013"><p>車輛有回應，但 15 秒內沒有允許充電。決定權在車輛的電池管理系統，常見原因是電量已經很高、電池太熱或太冷，或車輛還沒準備好。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看儀表上的電量，接近滿電時車輛可能不接受充電。</span></label></li><li><label><input type="checkbox"> <span>剛騎完或曬過太陽，先讓車降溫 30 分鐘再試。</span></label></li><li><label><input type="checkbox"> <span>確認車子停穩，照平常充電的方式準備好。</span></label></li><li><label><input type="checkbox"> <span>看儀表有沒有故障燈或警告訊息。</span></label></li><li><label><input type="checkbox"> <span>拔出充電槍，等 10 秒重插再開始。</span></label></li></ol><p class="h">還是不行</p><p>別的 TES 充電站也不能充，就是車輛端的問題，請找車廠檢查。</p></div></details>
+<details class="faq-item" id="014" data-q="014 車輛can中斷 car can lost"><summary><span><b class="cd">E014</b> 車輛CAN中斷<small>Car CAN lost</small></span></summary><div class="fb" data-lab="E014"><p>充電過程中超過 1 秒收不到車輛的訊號，已經停止輸出。通常是充電槍接觸不良。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>把充電槍重新插到底，確認卡榫扣住，線不要拉扯。</span></label></li><li><label><input type="checkbox"> <span>看槍頭小端子有沒有歪掉或髒污。</span></label></li><li><label><input type="checkbox"> <span>重新開始充電，注意動到槍線時會不會又中斷。</span></label></li></ol><p class="h">還是不行</p><p>動到線就中斷，表示槍線內部可能快斷了，請停止使用並送修。</p></div></details>
+<details class="faq-item" id="021" data-q="021 電源電壓不夠高 psu volt too low"><summary><span><b class="cd">E021</b> 電源電壓不夠高<small>PSU volt too low</small></span></summary><div class="fb" data-lab="E021"><p>車輛要求的電壓，比電源能提供的還高。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>確認電源的輸出電壓設定有沒有被動過。</span></label></li><li><label><input type="checkbox"> <span>電源電壓剛調整過的話，關掉電源再重開一次。</span></label></li><li><label><input type="checkbox"> <span>換過車充電的話，確認這台電源的電壓適合這台車。</span></label></li></ol><p class="h">還是不行</p><p>需要換輸出電壓更高的電源。不要只把控制盒的「最大電壓」調高：車輛用那個值判斷過電壓，調得比實際高會放寬車輛的保護。</p></div></details>
+<details class="faq-item" id="031" data-q="031 預充電逾時 pre-charge timeout"><summary><span><b class="cd">E031</b> 預充電逾時<small>Pre-charge timeout</small></span></summary><div class="fb" data-lab="E031"><p>和車輛交握到一半，偵測充電槍的訊號（CP）掉了，20 秒內沒有完成準備。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>把充電槍拔出來重新插到底，確認卡榫扣住。</span></label></li><li><label><input type="checkbox"> <span>看槍頭端子有沒有髒污或歪掉。</span></label></li><li><label><input type="checkbox"> <span>重新開始充電。</span></label></li></ol><p class="h">還是不行</p><p>一直出現的話，可能是 CP 線接觸不良，請送修。</p></div></details>
+<details class="faq-item" id="032" data-q="032 車輛沒有準備好 car not ready 預充電逾時 pre-charge timeout"><summary><span><b class="cd">E032</b> 車輛沒有準備好<small>Car not ready</small></span></summary><div class="fb" data-lab="E032"><p>充電槍的連接正常，但車輛在 20 秒內沒有完成充電前的準備。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>拔出充電槍，等 10 秒再插，重新開始。</span></label></li><li><label><input type="checkbox"> <span>看儀表有沒有故障燈或警告訊息。</span></label></li><li><label><input type="checkbox"> <span>剛騎完的話，先讓車降溫 30 分鐘再試。</span></label></li></ol><p class="h">還是不行</p><p>別的 TES 充電站也一樣，請找車廠檢查。</p></div></details>
+<details class="faq-item" id="041" data-q="041 車輛接觸器沒閉合 car contactor open"><summary><span><b class="cd">E041</b> 車輛接觸器沒閉合<small>Car contactor open</small></span></summary><div class="fb" data-lab="E041"><p>車輛同意充電了，但車上的接觸器沒有接通，也就是沒聽到「喀」一聲。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>拔出充電槍，等 10 秒再插，重新開始，注意聽車子有沒有「喀」一聲。</span></label></li><li><label><input type="checkbox"> <span>看儀表有沒有故障燈或警告訊息。</span></label></li><li><label><input type="checkbox"> <span>剛騎完的話，先讓車降溫 30 分鐘再試。</span></label></li></ol><p class="h">還是不行</p><p>這是車輛端的動作。別的 TES 充電站也一樣，請找車廠檢查。</p></div></details>
+<details class="faq-item" id="051" data-q="051 電源斷線 psu disconnected"><summary><span><b class="cd">E051</b> 電源斷線<small>PSU disconnected</small></span></summary><div class="fb" data-lab="E051"><p>充電中和電源失去連線，已經停止輸出。只有會和控制盒通訊的電源才會出現。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看電源有沒有電，插座和開關有沒有跳掉。</span></label></li><li><label><input type="checkbox"> <span>有線連接：檢查通訊線有沒有鬆。</span></label></li><li><label><input type="checkbox"> <span>無線或藍牙連接：把控制盒和電源放近一點，中間不要隔金屬。</span></label></li><li><label><input type="checkbox"> <span>電源恢復後再重新開始。</span></label></li></ol><p class="h">還是不行</p><p>電源正常卻一直斷線，請送修。</p></div></details>
+<details class="faq-item" id="052" data-q="052 電源沒有輸出 psu no output no psu output"><summary><span><b class="cd">E052</b> 電源沒有輸出<small>PSU no output</small></span></summary><div class="fb" data-lab="E052"><p>車輛要求充電，但連續 10 秒幾乎量不到電流。多半是電源沒電或停止輸出。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看插座有沒有電（插別的電器試試），延長線和插頭有沒有鬆。</span></label></li><li><label><input type="checkbox"> <span>看電源的開關、指示燈和風扇是否正常。</span></label></li><li><label><input type="checkbox"> <span>摸插頭之前先看有沒有發黑或融化；有的話不要碰，關掉該迴路的無熔絲開關。</span></label></li><li><label><input type="checkbox"> <span>電恢復後，再重新開始充電。</span></label></li></ol><p class="h">還是不行</p><p>插座有電但電源沒有反應，可能是電源故障，請送修。</p></div></details>
+<details class="faq-item" id="053" data-q="053 電源沒有就緒 psu not ready"><summary><span><b class="cd">E053</b> 電源沒有就緒<small>PSU not ready</small></span></summary><div class="fb" data-lab="E053"><p>等了 10 秒，藍牙控制的電源還沒連上，或設定值沒有確認，所以沒有開始充電。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>確認電源有電。</span></label></li><li><label><input type="checkbox"> <span>關掉手機上控制那台電源的 App 或小程式：它一次只能連一個裝置。</span></label></li><li><label><input type="checkbox"> <span>到控制盒的「PSU 電源設定」看連線狀態，密碼改過的話要重新輸入。</span></label></li><li><label><input type="checkbox"> <span>把控制盒和電源放近一點再試。</span></label></li></ol><p class="h">還是不行</p><p>還是連不上，請把「PSU 電源設定」的畫面截圖傳給我。</p></div></details>
+<details class="faq-item" id="061" data-q="061 車輛回報供電異常 car blames charger"><summary><span><b class="cd">E061</b> 車輛回報供電異常<small>Car blames charger</small></span></summary><div class="fb" data-lab="E061"><p>車輛認為充電這一端的電壓或電流不正常，所以停止了。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看插座有沒有鬆、有沒有和冷氣或電熱器等大電器共用。</span></label></li><li><label><input type="checkbox"> <span>電源的電壓、電流旋鈕有沒有被動過；電流設定要和電源實際的電流一樣。</span></label></li><li><label><input type="checkbox"> <span>拔出充電槍，等 10 秒重插再開始。</span></label></li><li><label><input type="checkbox"> <span>把最大電流調低一點再試。</span></label></li></ol><p class="h">還是不行</p><p>電流調低還是一樣，請把充電紀錄截圖傳給我。</p></div></details>
+<details class="faq-item" id="062" data-q="062 車輛電池異常 vehicle battery vehicle battery fault"><summary><span><b class="cd">E062</b> 車輛電池異常<small>Vehicle battery</small></span></summary><div class="fb" data-lab="E062"><p>車輛回報電池電壓過高。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看儀表電量，如果已經滿電就不用再充。</span></label></li><li><label><input type="checkbox"> <span>確認電源電壓沒有調得比車輛需要的高。</span></label></li><li><label><input type="checkbox"> <span>騎一小段路，電量下降後再試。</span></label></li></ol><p class="h">還是不行</p><p>電量不高卻一直出現，請停止充電，找車廠檢查電池。</p></div></details>
+<details class="faq-item" id="063" data-q="063 車輛電池異常 vehicle battery vehicle battery fault"><summary><span><b class="cd">E063</b> 車輛電池異常<small>Vehicle battery</small></span></summary><div class="fb" data-lab="E063"><p>車輛回報電池電壓過低，可能是放太久沒有充電。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看儀表電量和警告訊息。</span></label></li><li><label><input type="checkbox"> <span>重新插槍再試一次。</span></label></li></ol><p class="h">還是不行</p><p>還是不行就不要硬充，也不要用別的方法直接接電池，請找車廠檢查。</p></div></details>
+<details class="faq-item" id="064" data-q="064 車輛電池異常 vehicle battery vehicle battery fault"><summary><span><b class="cd">E064</b> 車輛電池異常<small>Vehicle battery</small></span></summary><div class="fb" data-lab="E064"><p>車輛回報電池溫度過高。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>停止充電，把車移到陰涼通風的地方，等 30 分鐘以上。</span></label></li><li><label><input type="checkbox"> <span>降溫後再充，先把最大電流調低。</span></label></li><li><label><input type="checkbox"> <span>有異味、冒煙或電池外殼變形，離開車輛並通報 119，不要再充電。</span></label></li></ol><p class="h">還是不行</p><p>電池不熱卻一直出現，請找車廠檢查。</p></div></details>
+<details class="faq-item" id="065" data-q="065 車輛電池異常 vehicle battery vehicle battery fault"><summary><span><b class="cd">E065</b> 車輛電池異常<small>Vehicle battery</small></span></summary><div class="fb" data-lab="E065"><p>車輛回報電池的電流或電壓不一致。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看儀表有沒有警告訊息。</span></label></li><li><label><input type="checkbox"> <span>拔出充電槍，等 10 秒重插再開始。</span></label></li><li><label><input type="checkbox"> <span>把最大電流調低一點再試。</span></label></li></ol><p class="h">還是不行</p><p>重複出現請找車廠檢查電池。</p></div></details>
+<details class="faq-item" id="071" data-q="071 充電槍鬆脫 connector loose"><summary><span><b class="cd">E071</b> 充電槍鬆脫<small>Connector loose</small></span></summary><div class="fb" data-lab="E071"><p>充電中偵測不到充電槍，已經停止輸出。可能是槍被拔出、沒扣好，或接觸不良。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>把充電槍重新插到底，確認卡榫扣住。</span></label></li><li><label><input type="checkbox"> <span>槍線不要懸空拉扯，讓線有餘裕。</span></label></li><li><label><input type="checkbox"> <span>看槍頭端子有沒有髒污、歪掉或變色。</span></label></li><li><label><input type="checkbox"> <span>以後要停止時，先按停止再拔槍。</span></label></li></ol><p class="h">還是不行</p><p>沒動到槍也常常出現，請送修檢查槍線。</p></div></details>
+<details class="faq-item" id="081" data-q="081 緊急停止已按下 e-stop pressed"><summary><span><b class="cd">E081</b> 緊急停止已按下<small>E-STOP pressed</small></span></summary><div class="fb" data-lab="E081"><p>有人按了緊急停止，輸出已經切斷。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>先確認現場安全，沒有異味、冒煙或過熱。</span></label></li><li><label><input type="checkbox"> <span>高階款：長按 SETTING 進選單，選「維護 › 復歸故障」。</span></label></li><li><label><input type="checkbox"> <span>基礎款：按一下按鍵。放開後可能會重新開始充電，先確認可以充再按。</span></label></li></ol><p class="h">還是不行</p><p>沒有人按卻出現，請停止使用並送修。</p></div></details>
+<details class="faq-item" id="091" data-q="091 車輛緊急停止 vehicle e-stop"><summary><span><b class="cd">E091</b> 車輛緊急停止<small>Vehicle E-stop</small></span></summary><div class="fb" data-lab="E091"><p>有些車在充電結束後會送出這個訊號，剛充完時出現是正常的，5 秒後會自己恢復。</p><p class="h">可以這樣做</p><ol class="ck"><li><label><input type="checkbox"> <span>看儀表電量，充電完成就可以拔槍。</span></label></li></ol><p class="h">還是不行</p><p>電量還沒到目標就停，請看儀表有沒有警告訊息，再重新開始一次。</p></div></details>
+<details class="faq-item" id="092" data-q="092 車輛緊急停止 vehicle e-stop"><summary><span><b class="cd">E092</b> 車輛緊急停止<small>Vehicle E-stop</small></span></summary><div class="fb" data-lab="E092"><p>充電途中，車輛要求立刻停止。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看儀表的警告訊息。</span></label></li><li><label><input type="checkbox"> <span>確認車輛和電池沒有過熱或異味。</span></label></li><li><label><input type="checkbox"> <span>拔出充電槍，等 10 秒重插再開始。</span></label></li></ol><p class="h">還是不行</p><p>重複出現請找車廠檢查，不要一直重試。</p></div></details>
+<details class="faq-item" id="101" data-q="101 電流過大 over current"><summary><span><b class="cd">E101</b> 電流過大<small>Over current</small></span></summary><div class="fb" data-lab="E101"><p>實際電流超過控制盒設定的最大電流，已經停止輸出。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>把電源的電流旋鈕調低，要和控制盒的最大電流設定一樣或更低。</span></label></li><li><label><input type="checkbox"> <span>重新開始，看電流有沒有降到設定值以下。</span></label></li><li><label><input type="checkbox"> <span>摸一下充電槍線和插頭附近，如果燙手就先停用。</span></label></li></ol><p class="h">還是不行</p><p>電流旋鈕調到最低還是過大，請停止使用並送修。</p></div></details>
+</section>
+
+<section id="symptoms">
+  <h2>沒有故障碼的狀況</h2>
+<details class="faq-item" data-q="螢幕顯示 check j1 wire（基礎款 oled 版）"><summary><span>螢幕顯示 Check J1 wire（基礎款 OLED 版）</span></summary><div class="fb" data-lab="螢幕顯示 Check J1 wire（基礎款 OLED 版）"><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>停止充電，關掉電源。</span></label></li><li><label><input type="checkbox"> <span>看電源的電壓、電流旋鈕有沒有開，電流是不是調到 0。</span></label></li><li><label><input type="checkbox"> <span>自己接線的話，檢查 J1 的 PSU−、GUN− 有沒有接反或鬆脫。</span></label></li></ol><p class="h">還是不行</p><p>這個狀況不會停止充電，但控制盒量不到電流，過電流保護也沒有作用，請先不要繼續充，聯絡我。</p></div></details>
+<details class="faq-item" data-q="完全沒有燈、螢幕不亮"><summary><span>完全沒有燈、螢幕不亮</span></summary><div class="fb" data-lab="完全沒有燈、螢幕不亮"><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>插別的電器，確認插座有電。</span></label></li><li><label><input type="checkbox"> <span>確認電源開關打開、插頭插緊。</span></label></li><li><label><input type="checkbox"> <span>剛開機要等 3 到 10 秒。</span></label></li><li><label><input type="checkbox"> <span>插頭或插座有發黑、融化就不要再用。</span></label></li></ol><p class="h">還是不行</p><p>插座有電還是不亮，可能是電源或控制盒故障，請送修。</p></div></details>
+<details class="faq-item" data-q="燈正常，但按開始沒有反應"><summary><span>燈正常，但按開始沒有反應</span></summary><div class="fb" data-lab="燈正常，但按開始沒有反應"><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>充電槍插到底再按。</span></label></li><li><label><input type="checkbox"> <span>螢幕如果停在選單，先離開選單。</span></label></li><li><label><input type="checkbox"> <span>關掉電源，等 10 秒再打開。</span></label></li></ol><p class="h">還是不行</p><p>基礎款一般版紅燈慢閃是電源電壓太高，請關掉電源並聯絡我。</p></div></details>
+<details class="faq-item" data-q="充電很慢"><summary><span>充電很慢</span></summary><div class="fb" data-lab="充電很慢"><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看控制盒的最大電流設定。</span></label></li><li><label><input type="checkbox"> <span>接近滿電時車輛會自己降低電流，屬正常。</span></label></li><li><label><input type="checkbox"> <span>天氣冷或電池很熱時，車輛也會降低電流。</span></label></li></ol><p class="h">還是不行</p><p>電量不高、電流設定正常，卻比以前慢很多，請把充電紀錄截圖傳給我。</p></div></details>
+<details class="faq-item" data-q="連不上裝置的網頁或 app（高階款）"><summary><span>連不上裝置的網頁或 App（高階款）</span></summary><div class="fb" data-lab="連不上裝置的網頁或 App（高階款）"><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>手機和控制盒要連同一個 WiFi。</span></label></li><li><label><input type="checkbox"> <span>在螢幕選單「網路」看 IP 位址，用瀏覽器直接打開。</span></label></li><li><label><input type="checkbox"> <span>控制盒連不上家裡 WiFi 時會開自己的熱點，名稱是 TES-Charger 開頭；密碼在螢幕選單「網路」。</span></label></li><li><label><input type="checkbox"> <span>WiFi 要用 2.4 GHz。</span></label></li></ol><p class="h">還是不行</p><p>沒有連上網也能用按鍵充電，不影響功能。</p></div></details>
+<details class="faq-item" data-q="充電中自己重新開機"><summary><span>充電中自己重新開機</span></summary><div class="fb" data-lab="充電中自己重新開機"><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看插頭有沒有鬆，延長線不要串接。</span></label></li><li><label><input type="checkbox"> <span>不要和大電器共用同一個插座。</span></label></li></ol><p class="h">還是不行</p><p>重複發生請聯絡我。</p></div></details>
+</section>
+
+<section id="ask">
+  <h2>試過了還是不行</h2>
+  <p>把下面這段複製給我，再附上螢幕照片或充電紀錄截圖，可以少問幾個問題。</p>
+  <div id="sum">（先在上面選一個故障碼或狀況）</div>
+  <div class="btns">
+    <button class="btn primary" id="cp" type="button">複製說明</button>
+    <a class="btn ghost" href="../price.html#repairPanel">保固查詢與維修申請</a>
+    <a class="btn ghost" href="https://www.facebook.com/profile.php?id=61582382523577" target="_blank" rel="noopener">粉專私訊</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot">
+      <a href="../index.html">首頁</a><a href="../retrofit.html">充電器改裝</a><a href="../controllers.html">控制盒</a><a href="../basic.html">基礎款</a><a href="../board.html">高階款</a><a href="../shop.html">配件</a><a href="../price.html">線上填單</a><a href="../faq.html">常見問題</a><a href="../charger-broken.html">充電器壞掉怎麼辦</a><a href="../charge-safety.html">充電安全</a><a href="../app.html">App 與遠端監控</a><a href="../manual/">說明書</a><a href="../lab.html">研究中</a>
+    </nav>
+    <div>© 2026 海龜電能・新北中和・線上接單</div>
+    <div class="fine">「海龜電能」名稱與烏龜標誌為本工作室所有，請勿未經同意使用。</div>
+    <div class="fine">本站使用 Google Analytics（會用到 cookie）統計瀏覽人數與來源，不會取得你的姓名、電話等個人資料；線上填單送出的資料僅用於聯繫、寄送與保固服務。</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var all=[].slice.call(document.querySelectorAll('#codes details,#symptoms details')),box=document.getElementById('codes'),
+      q=document.getElementById('q'),msg=document.getElementById('msg'),sum=document.getElementById('sum'),base=msg.textContent,cur=null;
+  function text(){
+    if(!cur)return;
+    var b=cur.querySelector('.fb'),name=cur.querySelector('summary small')?b.dataset.lab+' '+cur.querySelector('summary span').childNodes[1].textContent.trim():b.dataset.lab,
+        done=[].map.call(b.querySelectorAll('input:checked'),function(i){return '・'+i.nextElementSibling.textContent;});
+    sum.textContent='狀況：'+name+'\n已經試過：'+(done.length?'\n'+done.join('\n'):'（還沒勾選）')+'\n型號與韌體版本：\n車款：';
+  }
+  document.addEventListener('toggle',function(ev){if(ev.target.tagName==='DETAILS'&&ev.target.open&&ev.target.querySelector('.fb')){cur=ev.target;text();}},true);
+  document.addEventListener('change',function(ev){var d=ev.target.closest&&ev.target.closest('details');if(d){cur=d;text();}});
+  function hash(){
+    var h=location.hash.slice(1);
+    if(!/^E?\d{1,3}$/i.test(h))return;
+    h=('00'+h.replace(/^e/i,'')).slice(-3);
+    q.value='';filter();
+    all.forEach(function(d){d.classList.remove('hit');});
+    var d=document.getElementById(h);
+    if(!d){msg.textContent='找不到故障碼 E'+h+'。請把螢幕拍下來傳給我。';return;}
+    msg.textContent='你的故障碼：E'+h;
+    box.insertBefore(d,box.firstChild);box.insertBefore(document.getElementById('stop'),d);d.classList.add('hit');d.open=true;
+    var go=function(){box.scrollIntoView();};go();setTimeout(go,60);
+  }
+  function filter(){
+    var s=q.value.trim().toLowerCase().replace(/^e(?=\d)/,''),n=0;
+    if(/^\d{1,2}$/.test(s)&&+s>9)s='0'+s;
+    all.forEach(function(d){var ok=!s||d.dataset.q.indexOf(s)>=0;d.hidden=!ok;if(ok)n++;});
+    msg.textContent=!s?base:n?'找到 '+n+' 項':'找不到，請把螢幕拍下來傳給我。';
+  }
+  q.addEventListener('input',filter);
+  window.addEventListener('hashchange',hash);hash();
+  document.getElementById('cp').addEventListener('click',function(){
+    var b=this,ok=function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製說明';},1500);};
+    if(navigator.clipboard)navigator.clipboard.writeText(sum.textContent).then(ok,function(){});
+  });
+})();
+</script>
+</body>
+</html>

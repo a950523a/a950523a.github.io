@@ -141,6 +141,7 @@ table.stview td:nth-child(2),table.stview td:nth-child(3){width:28%}
 td.ledimg{white-space:nowrap}
 td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
 @media screen and (max-width:600px){td.ledimg{white-space:normal}td.ledimg img{height:44px;display:block;margin:0 0 4px}}
+table.faults{table-layout:fixed;min-width:620px}table.faults th:nth-child(1){width:24%}table.faults th:nth-child(2){width:21%}table.faults th:nth-child(4){width:20%}table.faults li{margin:.1em 0}table.faults td{vertical-align:top}table.faults tr{break-inside:avoid}table.faults small{display:block;white-space:normal;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -388,22 +389,25 @@ td.ledimg img{height:64px;width:auto;margin-right:4px;vertical-align:middle}
 
 <h2 id="fault"><span class="n">7</span>故障與排除</h2>
 <p>故障時充電停止。<span class="ver o">OLED 版</span>顯示原因：第二行是發生什麼事、第三行是怎麼辦、第四行是當下的數值，左下角 <code>0x..</code> 是故障代碼（回報問題時請拍照）。控制盒回到待機後原因仍留在畫面上，下一次開始時清掉。<span class="ver">一般版</span>只能靠指示燈判斷，原因不明時依下表逐項檢查。</p>
-<div class="tablewrap"><table class="stview">
-  <tr><th>OLED 畫面</th><th>意思</th><th>怎麼處理</th><th>回到待機</th></tr>
-  <tr><td><img class="oled" src="img/oled/f_no_permit.png" alt="No CAN permit" width="512" height="256"></td><td>按了開始，15 秒內沒收到車子的充電許可</td><td>確認槍插好、車子狀態；檢查 CAN 線</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_can_lost.png" alt="Car CAN lost" width="512" height="256"></td><td>充電流程中超過 1 秒收不到車子訊號</td><td>檢查充電槍與 CAN 線</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_voltage.png" alt="PSU volt too low" width="512" height="256"></td><td>車子要的電壓比電源高</td><td>換輸出電壓更高的電源，改完重開</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_precharge.png" alt="Pre-charge timeout" width="512" height="256"></td><td>20 秒內沒完成準備充電</td><td>重新插好再試</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_contactor.png" alt="Car contactor open" width="512" height="256"></td><td>車上的接觸器沒有閉合</td><td>車輛端問題，重試；持續發生請聯絡我</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_bms_supply.png" alt="Car blames charger" width="512" height="256"></td><td>車子回報供電端異常</td><td>檢查電源與接線，重試</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_bms_batt.png" alt="Vehicle battery fault" width="512" height="256"></td><td>車子的電池回報故障</td><td>看車輛儀表，必要時找車廠</td><td>10 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_cp_lost.png" alt="Connector loose" width="512" height="256"></td><td>充電中 CP 訊號斷了（槍鬆脫）</td><td>重新插好並鎖緊</td><td>1 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_overcurrent.png" alt="Over current" width="512" height="256"></td><td>電流超過上限＋1.5 A 連續 5 秒（<a href="#oc">5.4</a>）</td><td>把電源電流調低，按一下清除，再按一下開始</td><td>10 秒（紅燈續閃）</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_psu_lost.png" alt="No PSU output" width="512" height="256"></td><td>充電到一半電源沒有輸出：車子要電流，實際電流卻連續 10 秒幾乎是 0</td><td>檢查插座有沒有電、電源有沒有開、插頭有沒有鬆；電恢復後按一下重新開始</td><td>10 秒（控制盒沒電了就直接關機）</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_estop.png" alt="E-STOP pressed" width="512" height="256"></td><td>按住按鍵 3 秒緊急停止</td><td>確認安全後按一下（放開就重新開始）</td><td>按鍵</td></tr>
-  <tr><td><img class="oled" src="img/oled/f_vehicle_estop.png" alt="Vehicle E-stop" width="512" height="256"></td><td>車子送出緊急停止</td><td>剛充完時出現屬正常</td><td>5 秒</td></tr>
-  <tr><td><img class="oled" src="img/oled/check_j1.png" alt="Check J1 wire" width="512" height="256"></td><td>開始充電後一直沒量到電流：車子要電流、控制盒卻連續 10 秒讀到 0（不停止充電，但<b>這段期間沒有過電流保護</b>）</td><td>停止、關電源，檢查 J1 的 PSU−／GUN− 有沒有接反，電源電壓、電流旋鈕有沒有開</td><td>讀到電流後自動解除</td></tr>
+<!--faults-->
+<div class="tablewrap"><table class="stview faults">
+<tr><th>OLED 畫面</th><th>發生什麼事</th><th>先檢查什麼</th><th>還是不行</th></tr>
+<tr><td><img class="oled" src="img/oled/f_no_permit.png" alt="No CAN permit" width="512" height="256"><small>回到待機：10 秒</small></td><td>按了開始，15 秒內沒有收到車輛的充電許可。可能是槍沒插到底、訊號線沒接好，或車輛還不能充。</td><td><ol style="margin:0;padding-left:1.3em"><li>把充電槍拔出來，重新插到底，確認卡榫有扣住。</li><li>看槍頭的小端子有沒有歪掉、縮進去或髒污。</li><li>如果槍是最近才接的或自己接線，請在斷電後檢查 CAN H、CAN L 有沒有接反或鬆脫。</li><li>看儀表上的電量，接近滿電時車輛可能不接受充電。</li><li>剛騎完或曬過太陽，先讓車降溫 30 分鐘再試。</li></ol></td><td>別的 TES 充電站能充、這支不行，多半是槍線或控制盒，請送修。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_can_lost.png" alt="Car CAN lost" width="512" height="256"><small>回到待機：10 秒</small></td><td>充電過程中超過 1 秒收不到車輛的訊號，已經停止輸出。通常是充電槍接觸不良。</td><td><ol style="margin:0;padding-left:1.3em"><li>把充電槍重新插到底，確認卡榫扣住，線不要拉扯。</li><li>看槍頭小端子有沒有歪掉或髒污。</li><li>重新開始充電，注意動到槍線時會不會又中斷。</li></ol></td><td>動到線就中斷，表示槍線內部可能快斷了，請停止使用並送修。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_voltage.png" alt="PSU volt too low" width="512" height="256"><small>回到待機：10 秒</small></td><td>車輛要求的電壓，比電源能提供的還高。</td><td><ol style="margin:0;padding-left:1.3em"><li>確認電源的輸出電壓設定有沒有被動過。</li><li>電源電壓剛調整過的話，關掉電源再重開一次。</li><li>換過車充電的話，確認這台電源的電壓適合這台車。</li></ol></td><td>需要換輸出電壓更高的電源，換完重開。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_precharge.png" alt="Pre-charge timeout" width="512" height="256"><small>回到待機：10 秒</small></td><td>和車輛交握到一半，20 秒內沒有完成準備。</td><td><ol style="margin:0;padding-left:1.3em"><li>把充電槍拔出來重新插到底，確認卡榫扣住。</li><li>看槍頭端子有沒有髒污或歪掉。</li><li>看儀表有沒有故障燈或警告訊息。</li></ol></td><td>一直出現的話，可能是 CP 線接觸不良，請送修。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_contactor.png" alt="Car contactor open" width="512" height="256"><small>回到待機：10 秒</small></td><td>車輛同意充電了，但車上的接觸器沒有接通，也就是沒聽到「喀」一聲。</td><td><ol style="margin:0;padding-left:1.3em"><li>拔出充電槍，等 10 秒再插，重新開始，注意聽車子有沒有「喀」一聲。</li><li>看儀表有沒有故障燈或警告訊息。</li><li>剛騎完的話，先讓車降溫 30 分鐘再試。</li></ol></td><td>這是車輛端的動作。別的 TES 充電站也一樣，請找車廠檢查。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_bms_supply.png" alt="Car blames charger" width="512" height="256"><small>回到待機：10 秒</small></td><td>車輛認為充電這一端的電壓或電流不正常，所以停止了。</td><td><ol style="margin:0;padding-left:1.3em"><li>看插座有沒有鬆、有沒有和冷氣或電熱器等大電器共用。</li><li>電源的電壓、電流旋鈕有沒有被動過；電流設定要和電源實際的電流一樣。</li><li>拔出充電槍，等 10 秒重插再開始。</li><li>把最大電流調低一點再試。</li></ol></td><td>電流調低還是一樣，請拍下畫面傳給我。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_bms_batt.png" alt="Vehicle battery fault" width="512" height="256"><small>回到待機：10 秒</small></td><td>車輛回報電池故障：電壓過高或過低、溫度過高，或讀值不一致。</td><td><ol style="margin:0;padding-left:1.3em"><li>看儀表有沒有警告訊息。</li><li>停止充電，把車移到陰涼通風的地方，等 30 分鐘以上。</li><li>有異味、冒煙或電池外殼變形，離開車輛並通報 119，不要再充電。</li><li>拔出充電槍，等 10 秒重插再開始。</li></ol></td><td>重複出現請找車廠檢查電池。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_cp_lost.png" alt="Connector loose" width="512" height="256"><small>回到待機：1 秒</small></td><td>充電中偵測不到充電槍，已經停止輸出。可能是槍被拔出、沒扣好，或接觸不良。</td><td><ol style="margin:0;padding-left:1.3em"><li>把充電槍重新插到底，確認卡榫扣住。</li><li>槍線不要懸空拉扯，讓線有餘裕。</li><li>看槍頭端子有沒有髒污、歪掉或變色。</li><li>以後要停止時，先按停止再拔槍。</li></ol></td><td>沒動到槍也常常出現，請送修檢查槍線。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_overcurrent.png" alt="Over current" width="512" height="256"><small>回到待機：10 秒（紅燈續閃）</small></td><td>電流超過上限＋1.5 A 連續 5 秒，已經停止輸出（<a href="#oc">5.4</a>）。</td><td><ol style="margin:0;padding-left:1.3em"><li>把電源的電流旋鈕調低。</li><li>按一下清除，再按一下開始。</li><li>摸一下充電槍線和插頭附近，如果燙手就先停用。</li></ol></td><td>電流旋鈕調到最低還是過大，請停止使用並送修。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_psu_lost.png" alt="No PSU output" width="512" height="256"><small>回到待機：10 秒（控制盒沒電了就直接關機）</small></td><td>車輛要求充電，但連續 10 秒幾乎量不到電流。多半是電源沒電或停止輸出。</td><td><ol style="margin:0;padding-left:1.3em"><li>看插座有沒有電（插別的電器試試），延長線和插頭有沒有鬆。</li><li>看電源的開關、指示燈和風扇是否正常。</li><li>摸插頭之前先看有沒有發黑或融化；有的話不要碰，關掉該迴路的無熔絲開關。</li><li>電恢復後，再重新開始充電。</li></ol></td><td>插座有電但電源沒有反應，可能是電源故障，請送修。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_estop.png" alt="E-STOP pressed" width="512" height="256"><small>回到待機：按鍵</small></td><td>按住按鍵 3 秒緊急停止，輸出已經切斷。</td><td><ol style="margin:0;padding-left:1.3em"><li>先確認現場安全，沒有異味、冒煙或過熱。</li><li>按一下按鍵。放開後可能會重新開始充電，先確認可以充再按。</li></ol></td><td>沒有人按卻出現，請停止使用並送修。</td></tr>
+<tr><td><img class="oled" src="img/oled/f_vehicle_estop.png" alt="Vehicle E-stop" width="512" height="256"><small>回到待機：5 秒</small></td><td>有些車在充電結束後會送出這個訊號，剛充完時出現是正常的，5 秒後會自己恢復。</td><td><ol style="margin:0;padding-left:1.3em"><li>看儀表電量，充電完成就可以拔槍。</li></ol></td><td>電量還沒到目標就停，請看儀表有沒有警告訊息，再重新開始一次。</td></tr>
+<tr><td><img class="oled" src="img/oled/check_j1.png" alt="Check J1 wire" width="512" height="256"><small>回到待機：讀到電流後自動解除</small></td><td>開始充電後一直沒量到電流：車輛要電流，控制盒卻連續 10 秒讀到 0。不會停止充電，但<b>這段期間沒有過電流保護</b>。</td><td><ol style="margin:0;padding-left:1.3em"><li>停止充電，關掉電源。</li><li>檢查 J1 的 PSU−、GUN− 有沒有接反或鬆脫。</li><li>看電源的電壓、電流旋鈕有沒有開。</li></ol></td><td>不要繼續充，聯絡我。</td></tr>
 </table></div>
+<!--/faults-->
+<p>這些步驟網站上也有：<code>a950523a.github.io/e</code>，輸入螢幕上的英文就找得到。</p>
 <h3>其他狀況</h3>
 <div class="tablewrap"><table>
   <tr><th>狀況</th><th>檢查</th></tr>
