@@ -7,13 +7,13 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JX60J5KY4P");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>故障碼查詢：充電停止怎麼排除｜海龜電能</title>
+<title>故障排除與故障碼查詢｜海龜電能</title>
 <meta name="description" content="海龜電能充電控制盒的故障碼說明：車輛沒有回應、充電槍鬆脫、電源沒有輸出等狀況，每個故障碼該先檢查什麼、什麼時候該送修。">
 <link rel="canonical" href="https://a950523a.github.io/e/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="海龜電能">
-<meta property="og:title" content="故障碼查詢：充電停止怎麼排除｜海龜電能">
+<meta property="og:title" content="故障排除與故障碼查詢｜海龜電能">
 <meta property="og:description" content="海龜電能充電控制盒的故障碼說明：車輛沒有回應、充電槍鬆脫、電源沒有輸出等狀況，每個故障碼該先檢查什麼、什麼時候該送修。">
 <meta property="og:url" content="https://a950523a.github.io/e/">
 <meta property="og:image" content="https://a950523a.github.io/img/og-cover.jpg">
@@ -53,14 +53,15 @@ details.hit{border:2px solid var(--accent)}
 <main class="wrap">
 
 <section>
-  <h2>故障碼查詢</h2>
+  <h2>故障排除</h2>
+  <p>高階款和基礎款共用同一套故障碼。</p>
   <div class="note" id="stop"><b>有焦味、冒煙、插頭或槍頭燙手：</b>直接關掉電源，不要再試。不要打開外殼，裡面有高壓直流電。</div>
   <div class="find"><label for="q">輸入螢幕上的故障碼或文字</label><input id="q" type="search" autocomplete="off" placeholder="例如 E013 或 充電槍鬆脫"></div>
-  <p class="fine" id="msg" aria-live="polite">掃螢幕上的 QR Code 會直接打開對應的說明。螢幕沒有 E 開頭的故障碼（基礎款、舊版韌體）時，用顯示的文字找。</p>
+  <p class="fine" id="msg" aria-live="polite">掃螢幕上的 QR Code 會直接打開對應的說明。螢幕沒有 E 開頭的故障碼（較早的韌體）時，用顯示的文字找。</p>
 </section>
 
 <section id="codes">
-<details class="faq-item" id="011" data-q="011 沒有偵測到車輛 no vehicle found 車輛沒有回應 no can permit"><summary><span><b class="cd">E011</b> 沒有偵測到車輛<small>No vehicle found</small></span></summary><div class="fb" data-lab="E011"><p>按了開始，15 秒內沒有偵測到車輛。最常見的原因是充電槍沒有插到底。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>把充電槍拔出來，重新插到底，確認卡榫有扣住。</span></label></li><li><label><input type="checkbox"> <span>看槍頭和車上充電座的端子有沒有髒污、歪掉或變色。有焦痕或變色就不要再用。</span></label></li><li><label><input type="checkbox"> <span>照平常充電的方式準備好車輛，再按一次開始。</span></label></li></ol><p class="h">還是不行</p><p>重插幾次都一樣，可能是充電槍的 CP／VP 線或控制盒的接頭鬆了，請送修。</p></div></details>
+<details class="faq-item" id="011" data-q="011 沒有偵測到車輛 no vehicle found 車輛沒有回應 no can permit"><summary><span><b class="cd">E011</b> 沒有偵測到車輛<small>No vehicle found</small></span></summary><div class="fb" data-lab="E011"><p>按了開始，15 秒內沒有偵測到車輛。最常見的原因是充電槍沒有插到底。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>把充電槍拔出來，重新插到底，確認卡榫有扣住。</span></label></li><li><label><input type="checkbox"> <span>看槍頭和車上充電座的端子有沒有髒污、歪掉或變色。有焦痕或變色就不要再用。</span></label></li><li><label><input type="checkbox"> <span>照平常充電的方式準備好車輛，再按一次開始。</span></label></li></ol><p class="h">還是不行</p><p>重插幾次都一樣，可能是充電槍的 CP／VP 線或 CAN 線不通，或控制盒的接頭鬆了，請送修。自己接線的話，先斷電檢查這幾條線。</p></div></details>
 <details class="faq-item" id="012" data-q="012 收不到車輛訊號 no can from car 車輛沒有回應 no can permit"><summary><span><b class="cd">E012</b> 收不到車輛訊號<small>No CAN from car</small></span></summary><div class="fb" data-lab="E012"><p>充電槍有插到，但完全收不到車輛的通訊（CAN）訊號。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>停止後拔出充電槍，等 10 秒再插到底，重新開始。</span></label></li><li><label><input type="checkbox"> <span>看槍頭的小端子有沒有歪掉、縮進去或髒污。</span></label></li><li><label><input type="checkbox"> <span>如果槍是最近才接的或自己接線，請在斷電後檢查 CAN H、CAN L 有沒有接反或鬆脫。</span></label></li><li><label><input type="checkbox"> <span>可以的話換一台車，或把車騎去別的 TES 充電站試，看問題跟著哪一邊。</span></label></li></ol><p class="h">還是不行</p><p>別的 TES 充電站能充、這支不行，多半是槍線或控制盒，請送修。</p></div></details>
 <details class="faq-item" id="013" data-q="013 車輛不同意充電 car refuses 車輛沒有回應 no can permit"><summary><span><b class="cd">E013</b> 車輛不同意充電<small>Car refuses</small></span></summary><div class="fb" data-lab="E013"><p>車輛有回應，但 15 秒內沒有允許充電。決定權在車輛的電池管理系統，常見原因是電量已經很高、電池太熱或太冷，或車輛還沒準備好。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看儀表上的電量，接近滿電時車輛可能不接受充電。</span></label></li><li><label><input type="checkbox"> <span>剛騎完或曬過太陽，先讓車降溫 30 分鐘再試。</span></label></li><li><label><input type="checkbox"> <span>確認車子停穩，照平常充電的方式準備好。</span></label></li><li><label><input type="checkbox"> <span>看儀表有沒有故障燈或警告訊息。</span></label></li><li><label><input type="checkbox"> <span>拔出充電槍，等 10 秒重插再開始。</span></label></li></ol><p class="h">還是不行</p><p>別的 TES 充電站也不能充，就是車輛端的問題，請找車廠檢查。</p></div></details>
 <details class="faq-item" id="014" data-q="014 車輛can中斷 car can lost"><summary><span><b class="cd">E014</b> 車輛CAN中斷<small>Car CAN lost</small></span></summary><div class="fb" data-lab="E014"><p>充電過程中超過 1 秒收不到車輛的訊號，已經停止輸出。通常是充電槍接觸不良。</p><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>把充電槍重新插到底，確認卡榫扣住，線不要拉扯。</span></label></li><li><label><input type="checkbox"> <span>看槍頭小端子有沒有歪掉或髒污。</span></label></li><li><label><input type="checkbox"> <span>重新開始充電，注意動到槍線時會不會又中斷。</span></label></li></ol><p class="h">還是不行</p><p>動到線就中斷，表示槍線內部可能快斷了，請停止使用並送修。</p></div></details>
@@ -93,6 +94,11 @@ details.hit{border:2px solid var(--accent)}
 <details class="faq-item" data-q="充電中自己重新開機"><summary><span>充電中自己重新開機</span></summary><div class="fb" data-lab="充電中自己重新開機"><p class="h">照順序檢查，做完打勾</p><ol class="ck"><li><label><input type="checkbox"> <span>看插頭有沒有鬆，延長線不要串接。</span></label></li><li><label><input type="checkbox"> <span>不要和大電器共用同一個插座。</span></label></li></ol><p class="h">還是不行</p><p>重複發生請聯絡我。</p></div></details>
 </section>
 
+<section id="manuals">
+  <h2>操作與接線</h2>
+  <p>平常的操作、設定和燈號在說明書：<a href="../manual/">高階款說明書</a>、<a href="../manual/basic/">基礎款說明書</a>。</p>
+</section>
+
 <section id="ask">
   <h2>試過了還是不行</h2>
   <p>把下面這段複製給我，再附上螢幕照片或充電紀錄截圖，可以少問幾個問題。</p>
@@ -109,7 +115,7 @@ details.hit{border:2px solid var(--accent)}
 <footer>
   <div class="wrap">
     <nav class="foot">
-      <a href="../index.html">首頁</a><a href="../retrofit.html">充電器改裝</a><a href="../controllers.html">控制盒</a><a href="../basic.html">基礎款</a><a href="../board.html">高階款</a><a href="../shop.html">配件</a><a href="../price.html">線上填單</a><a href="../faq.html">常見問題</a><a href="../charger-broken.html">充電器壞掉怎麼辦</a><a href="../charge-safety.html">充電安全</a><a href="../app.html">App 與遠端監控</a><a href="../manual/">說明書</a><a href="../lab.html">研究中</a>
+      <a href="../index.html">首頁</a><a href="../retrofit.html">充電器改裝</a><a href="../controllers.html">控制盒</a><a href="../basic.html">基礎款</a><a href="../board.html">高階款</a><a href="../shop.html">配件</a><a href="../price.html">線上填單</a><a href="../faq.html">常見問題</a><a href="../charger-broken.html">充電器壞掉怎麼辦</a><a href="../charge-safety.html">充電安全</a><a href="../app.html">App 與遠端監控</a><a href="../e/">故障排除</a><a href="../manual/">說明書</a><a href="../lab.html">研究中</a>
     </nav>
     <div>© 2026 海龜電能・新北中和・線上接單</div>
     <div class="fine">「海龜電能」名稱與烏龜標誌為本工作室所有，請勿未經同意使用。</div>

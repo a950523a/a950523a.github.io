@@ -1,4 +1,5 @@
 """故障碼排除頁：codes.json → index.html。在網站 repo 根目錄執行 python e/build.py。
+網址 /e/、#故障碼、每個碼的意思都不能改：QR Code 已經寫在出貨機器的韌體裡，有的機器不會再更新。
 內容只改 codes.json；頁首頁尾取自 help.html，所以那邊改了導覽列，這裡重跑一次就好。"""
 import json, re, html
 d = json.load(open('e/codes.json', encoding='utf-8'))
@@ -9,7 +10,7 @@ ga = src[src.index('<!-- Google Analytics'):src.index('<meta charset')]
 header = up(src[src.index('<header class="top">'):src.index('</header>') + 9]).replace('aria-current="page"', 'aria-current="true"')
 footer = up(src[src.index('<footer>'):src.index('</footer>') + 9])
 e = html.escape
-T = '故障碼查詢：充電停止怎麼排除｜海龜電能'
+T = '故障排除與故障碼查詢｜海龜電能'
 D = '海龜電能充電控制盒的故障碼說明：車輛沒有回應、充電槍鬆脫、電源沒有輸出等狀況，每個故障碼該先檢查什麼、什麼時候該送修。'
 
 def body(c):
@@ -65,10 +66,11 @@ details.hit{{border:2px solid var(--accent)}}
 <main class="wrap">
 
 <section>
-  <h2>故障碼查詢</h2>
+  <h2>故障排除</h2>
+  <p>高階款和基礎款共用同一套故障碼。</p>
   <div class="note" id="stop"><b>有焦味、冒煙、插頭或槍頭燙手：</b>直接關掉電源，不要再試。不要打開外殼，裡面有高壓直流電。</div>
   <div class="find"><label for="q">輸入螢幕上的故障碼或文字</label><input id="q" type="search" autocomplete="off" placeholder="例如 E013 或 充電槍鬆脫"></div>
-  <p class="fine" id="msg" aria-live="polite">掃螢幕上的 QR Code 會直接打開對應的說明。螢幕沒有 E 開頭的故障碼（基礎款、舊版韌體）時，用顯示的文字找。</p>
+  <p class="fine" id="msg" aria-live="polite">掃螢幕上的 QR Code 會直接打開對應的說明。螢幕沒有 E 開頭的故障碼（較早的韌體）時，用顯示的文字找。</p>
 </section>
 
 <section id="codes">
@@ -77,6 +79,11 @@ details.hit{{border:2px solid var(--accent)}}
 <section id="symptoms">
   <h2>沒有故障碼的狀況</h2>
 {sym}</section>
+
+<section id="manuals">
+  <h2>操作與接線</h2>
+  <p>平常的操作、設定和燈號在說明書：<a href="../manual/">高階款說明書</a>、<a href="../manual/basic/">基礎款說明書</a>。</p>
+</section>
 
 <section id="ask">
   <h2>試過了還是不行</h2>
