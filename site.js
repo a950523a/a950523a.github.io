@@ -19,6 +19,16 @@ try {
 
 // 共用：主電源即時報價與填單後指引（由後台設定頁 public/config 同步）
 var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
+var loadPublicConfig = (function () {
+  var p = null;
+  return function () {
+    if (p) return p;
+    p = fbDb ? fbDb.collection("public").doc("config").get().then(function (doc) {
+      return doc.exists ? (doc.data() || null) : null;
+    }).catch(function () { return null; }) : Promise.resolve(null);
+    return p;
+  };
+})();
 
 (function () {
   var form = document.getElementById("orderForm");
@@ -130,22 +140,19 @@ var liveConfig = { psuPrice: null, lead: "", shipGuide: "" };
   }
 
   // 讀取後台設定的公開電源報價與交期指引
-  if (fbDb) {
-    fbDb.collection("public").doc("config").get().then(function (doc) {
-      if (!doc.exists) return;
-      var d = doc.data() || {};
-      if (typeof d.psuPrice === "number" && d.psuPrice > 0) {
-        liveConfig.psuPrice = d.psuPrice;
-        var lbl = document.getElementById("psuPriceLabel");
-        var hint = document.getElementById("psuHint");
-        if (lbl) lbl.textContent = nt(d.psuPrice);
-        if (hint) hint.textContent = "目前主電源實價 " + nt(d.psuPrice) + "（已直接計入總金額，不需另外私訊詢價）。";
-      }
-      if (d.lead) liveConfig.lead = String(d.lead);
-      if (d.shipGuide) liveConfig.shipGuide = String(d.shipGuide);
-      renderSum();
-    }).catch(function () {});
-  }
+  loadPublicConfig().then(function (d) {
+    if (!d) return;
+    if (typeof d.psuPrice === "number" && d.psuPrice > 0) {
+      liveConfig.psuPrice = d.psuPrice;
+      var lbl = document.getElementById("psuPriceLabel");
+      var hint = document.getElementById("psuHint");
+      if (lbl) lbl.textContent = nt(d.psuPrice);
+      if (hint) hint.textContent = "目前主電源實價 " + nt(d.psuPrice) + "（已直接計入總金額，不需另外私訊詢價）。";
+    }
+    if (d.lead) liveConfig.lead = String(d.lead);
+    if (d.shipGuide) liveConfig.shipGuide = String(d.shipGuide);
+    renderSum();
+  });
 
   form.addEventListener("change", syncOrderFields);
   var qBox = new URLSearchParams(location.search).get("box");
@@ -840,6 +847,20 @@ var loadStock = (function () {
       if (show) { el.hidden = show.split(" ").indexOf(st) < 0; return; }
       el.textContent = el.getAttribute("data-" + st) || TXT[st];
       el.hidden = false;
+    });
+  });
+})();
+
+// [data-psu-price]：從 Firebase public/config 帶入目前主電源實價（未設定或離線則維持原本預設文字）
+(function () {
+  var els = document.querySelectorAll("[data-psu-price]");
+  if (!els.length) return;
+  loadPublicConfig().then(function (d) {
+    if (!d || typeof d.psuPrice !== "number" || d.psuPrice <= 0) return;
+    var priceStr = "NT$" + Math.round(d.psuPrice).toLocaleString("en-US");
+    Array.prototype.forEach.call(els, function (el) {
+      var fmt = el.getAttribute("data-fmt") || "{price}";
+      el.textContent = fmt.replace("{price}", priceStr);
     });
   });
 })();
