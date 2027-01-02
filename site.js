@@ -33,7 +33,7 @@ var loadPublicConfig = (function () {
 (function () {
   var form = document.getElementById("orderForm");
   if (!form) return;
-  var PLAN = { retrofit: "原廠充電器改裝（鑽孔費 NT$300）", xt90: "XT90 版（免施工費）" };
+  var PLAN = { retrofit: "改裝・一體版（控制盒鎖在電源上，鑽孔費 NT$300）", xt90: "改裝・分離版（插頭 XT90 接電源，免施工費）" };
   var BOX_NAME = { hw: "高階款", basic: "基礎款", basicOled: "基礎款 OLED 版" };
   var BOX_PRICE = { retrofit: { hw: 3200, basic: 2000, basicOled: 2400 }, xt90: { hw: 3300, basic: 2100, basicOled: 2500 } };
   function boxPrice(k) { return "NT$" + BOX_PRICE[val("plan")][k].toLocaleString("en-US"); }
@@ -101,7 +101,7 @@ var loadPublicConfig = (function () {
   function sumParts() {
     var rows = [], fixed = 0, plan = val("plan");
     var box = BOX_PRICE[plan][val("box")];
-    rows.push([BOX_NAME[val("box")] + "控制盒" + (plan === "xt90" ? "（XT90 版）" : ""), nt(box)]); fixed += box;
+    rows.push([BOX_NAME[val("box")] + "控制盒" + (plan === "xt90" ? "（分離版）" : ""), nt(box)]); fixed += box;
     if (plan === "retrofit") { rows.push(["鑽孔費", nt(300)]); fixed += 300; }
     ADDONS.forEach(function (a) { if (document.getElementById(a[0]).checked) { rows.push([a[1], nt(a[2])]); fixed += a[2]; } });
     if (isStore() && val("pay") === "famistore") { rows.push(["寄回運費（好賣+）", nt(60)]); fixed += 60; }
@@ -448,7 +448,7 @@ var loadPublicConfig = (function () {
 (function () {
   var form = document.getElementById("trackForm");
   if (!form) return;
-  var PRODUCTS = { retrofit: "原廠充電器改裝", xt90: "XT90 版", board: "控制盒（單買）", sensor: "輪速感應器", holder: "TES 充電槍掛座", plateLed: "牌照燈 LED", repair: "維修／移植電源", other: "其他" };
+  var PRODUCTS = { retrofit: "改裝・一體版", xt90: "改裝・分離版", board: "控制盒（單買）", sensor: "輪速感應器", holder: "TES 充電槍掛座", plateLed: "牌照燈 LED", repair: "維修／移植電源", other: "其他" };
   var SHIP = { store: "店到店寄送", home: "宅配到府", meet: "新北中和面交" };
   var PAY = { transfer: "轉帳（寄回免運）", famistore: "好賣+下單", cash: "面交付現" };
   var CARRIERS = {
